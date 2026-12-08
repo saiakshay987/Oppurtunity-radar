@@ -1,0 +1,66 @@
+{
+  "github_username": "demo-dev-fake",
+  "resume_filename": "demo_resume.pdf",
+  "resume_uploaded_at": "2026-12-06T00:00:00Z",
+  "resume_text_preview": "Demo Student — B.Tech Computer Science (2027). Projects: RAG chatbot (FastAPI, PyTorch), expense tracker (React, TypeScript). Skills: Python, PyTorch, SQL, Docker, React. (FAKE fixture)",
+  "skills": [
+    "docker",
+    "fastapi",
+    "flask",
+    "git",
+    "javascript",
+    "llm",
+    "machine-learning",
+    "node",
+    "pandas",
+    "python",
+    "pytorch",
+    "react",
+    "sql",
+    "typescript"
+  ],
+  "github_languages": [
+    "python",
+    "typescript",
+    "javascript",
+    "jupyter-notebook"
+  ],
+  "github_topics": [
+    "machine-learning",
+    "fastapi",
+    "react",
+    "llm"
+  ],
+  "preferences": {
+    "roles": [
+      "ML engineer intern",
+      "backend intern",
+      "full-stack intern"
+    ],
+    "types": [
+      "hackathon",
+      "internship",
+      "event"
+    ],
+    "countries": [
+      "IN"
+    ],
+    "locations": [
+      "Bengaluru",
+      "Hyderabad",
+      "Remote"
+    ],
+    "remote_ok": true,
+    "remote_only": false,
+    "keywords": [
+      "llm",
+      "machine-learning",
+      "python"
+    ],
+    "exclude_keywords": [
+      "unpaid"
+    ],
+    "graduation_year": 2027
+  },
+  "updated_at": "2026-12-08T00:00:00Z"
+}

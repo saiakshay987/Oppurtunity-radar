@@ -1,0 +1,2012 @@
+{
+  "anchor": "2026-12-09T00:00:00Z",
+  "items": [
+    {
+      "id": "0bd5bc46ece2fd5e99b100d33563d498629c181d",
+      "source": "devfolio",
+      "type": "hackathon",
+      "title": "BuildForBharat AI Hackathon 2027",
+      "org": "Kaveri Dev Collective (Fake Co)",
+      "org_logo": null,
+      "url": "https://devfolio-example.co/kaveri/register/1000",
+      "contact": {
+        "email": "hello@kaveridev.example",
+        "website": "https://kaveri.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "BuildForBharat AI Hackathon 2027 is a 48-hour build event run by Kaveri Dev Collective (Fake Co). Build something useful around ai, llm, python, agents. Mentors, workshops and judging by industry engineers. This is a FAKE fixture for OppRadar development.",
+      "location": "Online",
+      "is_remote": true,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹5,00,000 prize pool",
+      "tags": [
+        "ai",
+        "llm",
+        "python",
+        "agents"
+      ],
+      "posted_at": "2026-11-18T00:00:00Z",
+      "deadline": "2026-12-13T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2026-12-19T04:30:00Z",
+      "ends_at": "2026-12-21T12:30:00Z",
+      "eligibility": "Students in India · teams of 2-4",
+      "fetched_at": "2026-12-08T22:00:00Z",
+      "match": {
+        "score": 72,
+        "reasons": [
+          "Matches your LLM, Python",
+          "Remote · open to India",
+          "Closes in 4 days",
+          "Hackathon matches your preferences"
+        ],
+        "missing_skills": [
+          "ai",
+          "agents"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "saved",
+        "notes": "Form team with Arjun",
+        "updated_at": "2026-12-08T00:00:00Z"
+      }
+    },
+    {
+      "id": "cd276151b6abbcfe188e44af73c8022e167e1698",
+      "source": "devpost",
+      "type": "hackathon",
+      "title": "Orbit Open Source Sprint",
+      "org": "Orbit Foundation (Fake Co)",
+      "org_logo": null,
+      "url": "https://devpost-example.com/orbit/register/1001",
+      "contact": null,
+      "description": "Orbit Open Source Sprint is a 24-hour build event run by Orbit Foundation (Fake Co). Build something useful around open-source, rust, go, devtools. Mentors, workshops and judging by industry engineers. This is a FAKE fixture for OppRadar development.",
+      "location": "Online",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "$12,000 in prizes",
+      "tags": [
+        "open-source",
+        "rust",
+        "go",
+        "devtools"
+      ],
+      "posted_at": "2026-11-30T00:00:00Z",
+      "deadline": "2026-12-21T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2026-12-24T04:30:00Z",
+      "ends_at": "2027-01-23T12:30:00Z",
+      "eligibility": "Open to everyone",
+      "fetched_at": "2026-12-08T18:00:00Z",
+      "match": {
+        "score": 51,
+        "reasons": [
+          "Remote · open to India",
+          "Closes in 12 days",
+          "Hackathon matches your preferences"
+        ],
+        "missing_skills": [
+          "open-source",
+          "rust",
+          "go",
+          "devtools"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "28a98d4c6b2eb5ac183c7efb71e1740b47091db2",
+      "source": "devfolio",
+      "type": "hackathon",
+      "title": "ClimateHack Hyderabad",
+      "org": "GreenGrid Labs (Fake Co)",
+      "org_logo": null,
+      "url": "https://devfolio-example.co/greengrid/register/1002",
+      "contact": {
+        "email": "events@greengrid.example",
+        "website": "https://greengrid.example",
+        "linkedin": null,
+        "person": "Ananya Iyer (Organizer)"
+      },
+      "description": "ClimateHack Hyderabad is a 48-hour build event run by GreenGrid Labs (Fake Co). Build something useful around climate, iot, python, data-science. Mentors, workshops and judging by industry engineers. This is a FAKE fixture for OppRadar development.",
+      "location": "Hyderabad, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹2,00,000 prize pool",
+      "tags": [
+        "climate",
+        "iot",
+        "python",
+        "data-science"
+      ],
+      "posted_at": "2026-11-15T00:00:00Z",
+      "deadline": "2026-12-11T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2026-12-15T04:30:00Z",
+      "ends_at": "2026-12-17T12:30:00Z",
+      "eligibility": "College students · teams of 3-5",
+      "fetched_at": "2026-12-08T22:00:00Z",
+      "match": {
+        "score": 62,
+        "reasons": [
+          "Matches your Python",
+          "In India · Hyderabad",
+          "Closes in 2 days",
+          "Hackathon matches your preferences"
+        ],
+        "missing_skills": [
+          "climate",
+          "iot",
+          "data-science"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "d4be254fefb13f29d3be850c239a037fc493d13c",
+      "source": "devpost",
+      "type": "hackathon",
+      "title": "Quantum Leap Hack",
+      "org": "Qubit Works (Fake Co)",
+      "org_logo": null,
+      "url": "https://devpost-example.com/qubit/register/1003",
+      "contact": {
+        "email": null,
+        "website": "https://qubit.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Quantum Leap Hack is a 36-hour build event run by Qubit Works (Fake Co). Build something useful around quantum, python, qiskit. Mentors, workshops and judging by industry engineers. This is a FAKE fixture for OppRadar development.",
+      "location": "Online",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "$20,000 prize pool",
+      "tags": [
+        "quantum",
+        "python",
+        "qiskit"
+      ],
+      "posted_at": "2026-11-21T00:00:00Z",
+      "deadline": "2027-01-03T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2027-01-08T04:30:00Z",
+      "ends_at": "2027-01-11T12:30:00Z",
+      "eligibility": "18+ · solo or teams up to 4",
+      "fetched_at": "2026-12-08T22:00:00Z",
+      "match": {
+        "score": 64,
+        "reasons": [
+          "Matches your Python",
+          "Remote · open to India",
+          "Hackathon matches your preferences"
+        ],
+        "missing_skills": [
+          "quantum",
+          "qiskit"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "aad85fe2b04d6474b2658a440f697faaae86bf71",
+      "source": "unstop",
+      "type": "hackathon",
+      "title": "FinStack Buildathon",
+      "org": "Ledgerly (Fake Co)",
+      "org_logo": null,
+      "url": "https://unstop-example.com/ledgerly/register/1004",
+      "contact": {
+        "email": "buildathon@ledgerly.example",
+        "website": "https://ledgerly.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "FinStack Buildathon is a 24-hour build event run by Ledgerly (Fake Co). Build something useful around fintech, react, node, upi. Mentors, workshops and judging by industry engineers. This is a FAKE fixture for OppRadar development.",
+      "location": "Mumbai, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹3,00,000 + PPIs",
+      "tags": [
+        "fintech",
+        "react",
+        "node",
+        "upi"
+      ],
+      "posted_at": "2026-12-07T00:00:00Z",
+      "deadline": "2026-12-18T18:29:59Z",
+      "deadline_source": "inferred",
+      "starts_at": "2026-12-18T04:30:00Z",
+      "ends_at": "2026-12-20T12:30:00Z",
+      "eligibility": "Students and recent grads in India",
+      "fetched_at": "2026-12-08T22:00:00Z",
+      "match": {
+        "score": 65,
+        "reasons": [
+          "Matches your React, Node",
+          "In India · Mumbai",
+          "Closes in 9 days",
+          "Hackathon matches your preferences"
+        ],
+        "missing_skills": [
+          "fintech",
+          "upi"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "39acee5acc61b237d77646ca73fa3992f33208fa",
+      "source": "devpost",
+      "type": "hackathon",
+      "title": "HealthTech Global Challenge",
+      "org": "Medisphere (Fake Co)",
+      "org_logo": null,
+      "url": "https://devpost-example.com/medisphere/register/1005",
+      "contact": null,
+      "description": "HealthTech Global Challenge is a 24-hour build event run by Medisphere (Fake Co). Build something useful around healthcare, machine-learning, computer-vision. Mentors, workshops and judging by industry engineers. This is a FAKE fixture for OppRadar development.",
+      "location": "Online",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "$15,000 prize pool",
+      "tags": [
+        "healthcare",
+        "machine-learning",
+        "computer-vision"
+      ],
+      "posted_at": "2026-12-01T00:00:00Z",
+      "deadline": "2027-01-18T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2027-01-23T04:30:00Z",
+      "ends_at": "2027-02-13T12:30:00Z",
+      "eligibility": "Open globally · teams of 1-5",
+      "fetched_at": "2026-12-06T22:00:00Z",
+      "match": {
+        "score": 64,
+        "reasons": [
+          "Matches your Machine Learning",
+          "Remote · open to India",
+          "Hackathon matches your preferences"
+        ],
+        "missing_skills": [
+          "healthcare",
+          "computer-vision"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "1177b2be44344ea53a2ca18f7a9cc2aadac7a2ec",
+      "source": "devfolio",
+      "type": "hackathon",
+      "title": "Web3 Weekend (Bengaluru)",
+      "org": "ChainCraft (Fake Co)",
+      "org_logo": null,
+      "url": "https://devfolio-example.co/chaincraft/register/1006",
+      "contact": {
+        "email": null,
+        "website": "https://chaincraft.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Web3 Weekend (Bengaluru) is a 48-hour build event run by ChainCraft (Fake Co). Build something useful around web3, solidity, typescript. Mentors, workshops and judging by industry engineers. This is a FAKE fixture for OppRadar development.",
+      "location": "Bengaluru, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "$10,000 in bounties",
+      "tags": [
+        "web3",
+        "solidity",
+        "typescript"
+      ],
+      "posted_at": "2026-11-21T00:00:00Z",
+      "deadline": "2026-12-15T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2026-12-17T04:30:00Z",
+      "ends_at": "2026-12-19T12:30:00Z",
+      "eligibility": "Anyone in India",
+      "fetched_at": "2026-12-08T18:00:00Z",
+      "match": {
+        "score": 63,
+        "reasons": [
+          "Matches your Typescript",
+          "In India · Bengaluru",
+          "Closes in 6 days",
+          "Hackathon matches your preferences"
+        ],
+        "missing_skills": [
+          "web3",
+          "solidity"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "f3943b622d1ac16e50348c011f6e6f27c78ae437",
+      "source": "devpost",
+      "type": "hackathon",
+      "title": "GameJam: Tiny Worlds",
+      "org": "PixelForge (Fake Co)",
+      "org_logo": null,
+      "url": "https://devpost-example.com/pixelforge/register/1007",
+      "contact": null,
+      "description": "GameJam: Tiny Worlds is a 24-hour build event run by PixelForge (Fake Co). Build something useful around gamedev, unity, godot, c#. Mentors, workshops and judging by industry engineers. This is a FAKE fixture for OppRadar development.",
+      "location": "Online",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "Swag + $3,000",
+      "tags": [
+        "gamedev",
+        "unity",
+        "godot",
+        "c#"
+      ],
+      "posted_at": "2026-11-16T00:00:00Z",
+      "deadline": null,
+      "deadline_source": "none",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Open to all",
+      "fetched_at": "2026-12-06T22:00:00Z",
+      "match": {
+        "score": 49,
+        "reasons": [
+          "Remote · open to India",
+          "Hackathon matches your preferences"
+        ],
+        "missing_skills": [
+          "gamedev",
+          "unity",
+          "godot",
+          "c#"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "hidden",
+        "notes": "",
+        "updated_at": "2026-12-08T00:00:00Z"
+      }
+    },
+    {
+      "id": "13887b6e34500b230d67fab565145ee0239c1cd3",
+      "source": "unstop",
+      "type": "hackathon",
+      "title": "Smart Cities Hackathon",
+      "org": "UrbanByte (Fake Co)",
+      "org_logo": null,
+      "url": "https://unstop-example.com/urbanbyte/register/1008",
+      "contact": {
+        "email": "team@urbanbyte.example",
+        "website": "https://urbanbyte.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Smart Cities Hackathon is a 24-hour build event run by UrbanByte (Fake Co). Build something useful around iot, maps, python, flask. Mentors, workshops and judging by industry engineers. This is a FAKE fixture for OppRadar development.",
+      "location": "Pune, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹1,50,000 prize pool",
+      "tags": [
+        "iot",
+        "maps",
+        "python",
+        "flask"
+      ],
+      "posted_at": "2026-11-24T00:00:00Z",
+      "deadline": "2026-12-27T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2026-12-29T04:30:00Z",
+      "ends_at": "2026-12-31T12:30:00Z",
+      "eligibility": "Engineering students in India",
+      "fetched_at": "2026-12-06T22:00:00Z",
+      "match": {
+        "score": 63,
+        "reasons": [
+          "Matches your Python, Flask",
+          "In India · Pune",
+          "Hackathon matches your preferences"
+        ],
+        "missing_skills": [
+          "iot",
+          "maps"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "8a577b1614e28a5a7350c9751f430a2814ee9a8d",
+      "source": "mlh",
+      "type": "hackathon",
+      "title": "LLM Agents Hack Night",
+      "org": "Promptly (Fake Co)",
+      "org_logo": null,
+      "url": "https://mlh-example.io/promptly/register/1009",
+      "contact": {
+        "email": null,
+        "website": "https://promptly.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "LLM Agents Hack Night is a 36-hour build event run by Promptly (Fake Co). Build something useful around llm, agents, python, langchain. Mentors, workshops and judging by industry engineers. This is a FAKE fixture for OppRadar development.",
+      "location": "San Francisco, USA",
+      "is_remote": false,
+      "countries": [
+        "US"
+      ],
+      "compensation": "$5,000 + API credits",
+      "tags": [
+        "llm",
+        "agents",
+        "python",
+        "langchain"
+      ],
+      "posted_at": "2026-11-14T00:00:00Z",
+      "deadline": "2026-12-10T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2026-12-12T04:30:00Z",
+      "ends_at": "2026-12-13T12:30:00Z",
+      "eligibility": "Bay Area · 18+",
+      "fetched_at": "2026-12-08T18:00:00Z",
+      "match": {
+        "score": 44,
+        "reasons": [
+          "Matches your LLM, Python",
+          "Closes in 1 day",
+          "Hackathon matches your preferences"
+        ],
+        "missing_skills": [
+          "agents",
+          "langchain"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "1d2c9b3c8b2b9fe5610e23b264d92224944718f7",
+      "source": "devpost",
+      "type": "hackathon",
+      "title": "Accessibility First Hackathon",
+      "org": "OpenAccess (Fake Co)",
+      "org_logo": null,
+      "url": "https://devpost-example.com/openaccess/register/1010",
+      "contact": null,
+      "description": "Accessibility First Hackathon is a 24-hour build event run by OpenAccess (Fake Co). Build something useful around accessibility, react, frontend. Mentors, workshops and judging by industry engineers. This is a FAKE fixture for OppRadar development.",
+      "location": "Online",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "$8,000 prize pool",
+      "tags": [
+        "accessibility",
+        "react",
+        "frontend"
+      ],
+      "posted_at": "2026-11-28T00:00:00Z",
+      "deadline": "2026-12-04T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2026-12-07T04:30:00Z",
+      "ends_at": "2026-12-09T12:30:00Z",
+      "eligibility": "Open to all",
+      "fetched_at": "2026-12-08T04:00:00Z",
+      "match": {
+        "score": 57,
+        "reasons": [
+          "Matches your React",
+          "Remote · open to India",
+          "Hackathon matches your preferences"
+        ],
+        "missing_skills": [
+          "accessibility",
+          "frontend"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "abbba04498fd87ac300e9654ab3df6b5eb1851e7",
+      "source": "greenhouse",
+      "type": "internship",
+      "title": "Machine Learning Intern (Summer 2027)",
+      "org": "Nimbus Labs (Fake Co)",
+      "org_logo": null,
+      "url": "https://boards.example.com/nimbuslabs/apply/1011",
+      "contact": {
+        "email": "campus@nimbuslabs.example",
+        "website": "https://nimbuslabs.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Nimbus Labs (Fake Co) is hiring a Machine Learning Intern (Summer 2027). You will work closely with a senior engineer on python, pytorch, machine-learning. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Bengaluru, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹60,000/month",
+      "tags": [
+        "python",
+        "pytorch",
+        "machine-learning"
+      ],
+      "posted_at": "2026-11-14T00:00:00Z",
+      "deadline": "2026-12-13T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Students graduating 2027-2028",
+      "fetched_at": "2026-12-08T04:00:00Z",
+      "match": {
+        "score": 77,
+        "reasons": [
+          "Matches your Python, Pytorch, Machine Learning",
+          "In India · Bengaluru",
+          "Closes in 4 days"
+        ],
+        "missing_skills": [],
+        "llm_summary": "Strong fit: your PyTorch projects map directly to this team's work."
+      },
+      "state": {
+        "status": "saved",
+        "notes": "Ask Ravi for referral",
+        "updated_at": "2026-12-07T20:00:00Z"
+      }
+    },
+    {
+      "id": "466bcbd31e5b6faa506e64380c35c1cc7be4b487",
+      "source": "lever",
+      "type": "internship",
+      "title": "Backend Engineering Intern",
+      "org": "Parcelly (Fake Co)",
+      "org_logo": null,
+      "url": "https://jobs.lever-example.com/parcelly/apply/1012",
+      "contact": {
+        "email": "jobs@parcelly.example",
+        "website": "https://parcelly.example",
+        "linkedin": null,
+        "person": "Rohit Menon (Eng Manager)"
+      },
+      "description": "Parcelly (Fake Co) is hiring a Backend Engineering Intern. You will work closely with a senior engineer on python, fastapi, postgresql, docker. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Remote (India)",
+      "is_remote": true,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹40,000/month",
+      "tags": [
+        "python",
+        "fastapi",
+        "postgresql",
+        "docker"
+      ],
+      "posted_at": "2026-11-26T00:00:00Z",
+      "deadline": "2026-12-19T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Pre-final / final year students",
+      "fetched_at": "2026-12-08T22:00:00Z",
+      "match": {
+        "score": 89,
+        "reasons": [
+          "Matches your Python, Fastapi, Docker",
+          "Remote · open to India",
+          "Closes in 10 days"
+        ],
+        "missing_skills": [
+          "postgresql"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "applied",
+        "notes": "Applied 2 Dec via careers page",
+        "updated_at": "2026-12-07T19:00:00Z"
+      }
+    },
+    {
+      "id": "84018b291fd64bea2f4c143938b6fd7df24fa7ef",
+      "source": "greenhouse",
+      "type": "internship",
+      "title": "Software Engineering Intern, Summer 2027",
+      "org": "Stratus Cloud (Fake Co)",
+      "org_logo": null,
+      "url": "https://boards.example.com/stratus/apply/1013",
+      "contact": null,
+      "description": "Stratus Cloud (Fake Co) is hiring a Software Engineering Intern, Summer 2027. You will work closely with a senior engineer on java, distributed-systems, aws. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Seattle, USA",
+      "is_remote": false,
+      "countries": [
+        "US"
+      ],
+      "compensation": "$9,500/month",
+      "tags": [
+        "java",
+        "distributed-systems",
+        "aws"
+      ],
+      "posted_at": "2026-11-19T00:00:00Z",
+      "deadline": "2027-01-08T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "US work authorization required",
+      "fetched_at": "2026-12-08T04:00:00Z",
+      "match": {
+        "score": 21,
+        "reasons": [],
+        "missing_skills": [
+          "java",
+          "distributed-systems",
+          "aws"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "5cc4f48cc0565d23ea78dc4e732dc8100f809d84",
+      "source": "ashby",
+      "type": "internship",
+      "title": "Frontend Intern (React)",
+      "org": "Doodlebox (Fake Co)",
+      "org_logo": null,
+      "url": "https://jobs.ashby-example.com/doodlebox/apply/1014",
+      "contact": {
+        "email": "hiring@doodlebox.example",
+        "website": "https://doodlebox.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Doodlebox (Fake Co) is hiring a Frontend Intern (React). You will work closely with a senior engineer on react, typescript, tailwind. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Remote",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "$2,000/month",
+      "tags": [
+        "react",
+        "typescript",
+        "tailwind"
+      ],
+      "posted_at": "2026-11-15T00:00:00Z",
+      "deadline": null,
+      "deadline_source": "none",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Students worldwide",
+      "fetched_at": "2026-12-07T18:00:00Z",
+      "match": {
+        "score": 75,
+        "reasons": [
+          "Matches your React, Typescript",
+          "Remote · open to India"
+        ],
+        "missing_skills": [
+          "tailwind"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "6b9afbaaa6a6f402ef5be639149e56ecb2ab4ffd",
+      "source": "internshala",
+      "type": "internship",
+      "title": "Data Science Intern",
+      "org": "Krishi Analytics (Fake Co)",
+      "org_logo": null,
+      "url": "https://internshala-example.com/krishi/apply/1015",
+      "contact": {
+        "email": null,
+        "website": "https://krishi.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Krishi Analytics (Fake Co) is hiring a Data Science Intern. You will work closely with a senior engineer on python, pandas, sql, statistics. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Hyderabad, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹35,000/month",
+      "tags": [
+        "python",
+        "pandas",
+        "sql",
+        "statistics"
+      ],
+      "posted_at": "2026-11-26T00:00:00Z",
+      "deadline": "2026-12-16T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Students in India",
+      "fetched_at": "2026-12-08T22:00:00Z",
+      "match": {
+        "score": 84,
+        "reasons": [
+          "Matches your Python, Pandas, SQL",
+          "In India · Hyderabad",
+          "Closes in 7 days"
+        ],
+        "missing_skills": [
+          "statistics"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "oa",
+        "notes": "OA link received, due Friday",
+        "updated_at": "2026-12-07T23:00:00Z"
+      }
+    },
+    {
+      "id": "55e9c5f24af4163681f4d7cc1eb30277dbf239f3",
+      "source": "ashby",
+      "type": "internship",
+      "title": "AI Research Intern (LLMs)",
+      "org": "Cortex Research (Fake Co)",
+      "org_logo": null,
+      "url": "https://jobs.ashby-example.com/cortex/apply/1016",
+      "contact": {
+        "email": "research@cortex.example",
+        "website": "https://cortex.example",
+        "linkedin": null,
+        "person": "Dr. Mei Lin (Research Lead)"
+      },
+      "description": "Cortex Research (Fake Co) is hiring a AI Research Intern (LLMs). You will work closely with a senior engineer on llm, pytorch, nlp, research. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Remote",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "$4,000/month",
+      "tags": [
+        "llm",
+        "pytorch",
+        "nlp",
+        "research"
+      ],
+      "posted_at": "2026-11-18T00:00:00Z",
+      "deadline": "2026-12-30T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "MS/PhD or exceptional undergrads",
+      "fetched_at": "2026-12-06T22:00:00Z",
+      "match": {
+        "score": 72,
+        "reasons": [
+          "Matches your LLM, Pytorch",
+          "Remote · open to India"
+        ],
+        "missing_skills": [
+          "nlp",
+          "research"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "0e28eebf81ee65744219f3ad1a0aa4a03a7b7603",
+      "source": "lever",
+      "type": "internship",
+      "title": "DevOps Intern",
+      "org": "Shipyard Systems (Fake Co)",
+      "org_logo": null,
+      "url": "https://jobs.lever-example.com/shipyard/apply/1017",
+      "contact": null,
+      "description": "Shipyard Systems (Fake Co) is hiring a DevOps Intern. You will work closely with a senior engineer on kubernetes, docker, linux, terraform. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Chennai, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹30,000/month",
+      "tags": [
+        "kubernetes",
+        "docker",
+        "linux",
+        "terraform"
+      ],
+      "posted_at": "2026-12-02T00:00:00Z",
+      "deadline": "2026-12-23T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "B.Tech students 2027 batch",
+      "fetched_at": "2026-12-05T16:00:00Z",
+      "match": {
+        "score": 53,
+        "reasons": [
+          "Matches your Docker",
+          "In India · Chennai",
+          "Closes in 14 days"
+        ],
+        "missing_skills": [
+          "kubernetes",
+          "linux",
+          "terraform"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "2fa05ce5d3eb8d30fc9f8340f15d10eee499db9c",
+      "source": "internshala",
+      "type": "internship",
+      "title": "Mobile Developer Intern (Flutter)",
+      "org": "Tapgo (Fake Co)",
+      "org_logo": null,
+      "url": "https://internshala-example.com/tapgo/apply/1018",
+      "contact": {
+        "email": "careers@tapgo.example",
+        "website": "https://tapgo.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Tapgo (Fake Co) is hiring a Mobile Developer Intern (Flutter). You will work closely with a senior engineer on flutter, dart, firebase. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Remote (India)",
+      "is_remote": true,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹25,000/month",
+      "tags": [
+        "flutter",
+        "dart",
+        "firebase"
+      ],
+      "posted_at": "2026-11-17T00:00:00Z",
+      "deadline": "2026-12-12T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Students in India",
+      "fetched_at": "2026-12-08T18:00:00Z",
+      "match": {
+        "score": 60,
+        "reasons": [
+          "Remote · open to India",
+          "Closes in 3 days"
+        ],
+        "missing_skills": [
+          "flutter",
+          "dart",
+          "firebase"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "34b8fc0e7fa968a9e9b4b729375be3a6377d6ec0",
+      "source": "greenhouse",
+      "type": "internship",
+      "title": "Security Engineering Intern",
+      "org": "Bastion Sec (Fake Co)",
+      "org_logo": null,
+      "url": "https://boards.example.com/bastion/apply/1019",
+      "contact": null,
+      "description": "Bastion Sec (Fake Co) is hiring a Security Engineering Intern. You will work closely with a senior engineer on security, python, networking. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "London, UK",
+      "is_remote": false,
+      "countries": [
+        "GB"
+      ],
+      "compensation": "£2,800/month",
+      "tags": [
+        "security",
+        "python",
+        "networking"
+      ],
+      "posted_at": "2026-12-06T00:00:00Z",
+      "deadline": "2027-01-13T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Right to work in UK",
+      "fetched_at": "2026-12-08T18:00:00Z",
+      "match": {
+        "score": 22,
+        "reasons": [
+          "Matches your Python"
+        ],
+        "missing_skills": [
+          "security",
+          "networking"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "interview",
+        "notes": "Round 1 on Monday",
+        "updated_at": "2026-12-07T19:00:00Z"
+      }
+    },
+    {
+      "id": "b23799503fdcef129feb650f5d087234a853feb9",
+      "source": "ashby",
+      "type": "internship",
+      "title": "Product Engineering Intern",
+      "org": "Loop Commerce (Fake Co)",
+      "org_logo": null,
+      "url": "https://jobs.ashby-example.com/loopcommerce/apply/1020",
+      "contact": {
+        "email": "talent@loopcommerce.example",
+        "website": "https://loopcommerce.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Loop Commerce (Fake Co) is hiring a Product Engineering Intern. You will work closely with a senior engineer on typescript, node, react, graphql. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Bengaluru, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹50,000/month",
+      "tags": [
+        "typescript",
+        "node",
+        "react",
+        "graphql"
+      ],
+      "posted_at": "2026-11-30T00:00:00Z",
+      "deadline": "2026-12-25T18:29:59Z",
+      "deadline_source": "inferred",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Final year students",
+      "fetched_at": "2026-12-07T18:00:00Z",
+      "match": {
+        "score": 81,
+        "reasons": [
+          "Matches your Typescript, Node, React",
+          "In India · Bengaluru"
+        ],
+        "missing_skills": [
+          "graphql"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "e069780fd57e6204278712323f2ac45708a03fc8",
+      "source": "lever",
+      "type": "internship",
+      "title": "Computer Vision Intern",
+      "org": "Optiq Robotics (Fake Co)",
+      "org_logo": null,
+      "url": "https://jobs.lever-example.com/optiq/apply/1021",
+      "contact": {
+        "email": null,
+        "website": "https://optiq.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Optiq Robotics (Fake Co) is hiring a Computer Vision Intern. You will work closely with a senior engineer on computer-vision, opencv, pytorch, c++. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Remote",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "$3,000/month",
+      "tags": [
+        "computer-vision",
+        "opencv",
+        "pytorch",
+        "c++"
+      ],
+      "posted_at": "2026-12-03T00:00:00Z",
+      "deadline": "2026-12-18T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Students worldwide",
+      "fetched_at": "2026-12-08T04:00:00Z",
+      "match": {
+        "score": 65,
+        "reasons": [
+          "Matches your Pytorch",
+          "Remote · open to India",
+          "Closes in 9 days"
+        ],
+        "missing_skills": [
+          "computer-vision",
+          "opencv",
+          "c++"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "cdbce6f2f17d8b401b22e9ae3c52c419b7a9371a",
+      "source": "rss",
+      "type": "internship",
+      "title": "Open Source Fellowship (12 weeks)",
+      "org": "Commons Fellowship (Fake Co)",
+      "org_logo": null,
+      "url": "https://feeds.example.org/commonsfellow/apply/1022",
+      "contact": {
+        "email": "fellowship@commons.example",
+        "website": "https://commonsfellow.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Commons Fellowship (Fake Co) is hiring a Open Source Fellowship (12 weeks). You will work closely with a senior engineer on open-source, git, python, javascript. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Remote",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "$6,000 stipend",
+      "tags": [
+        "open-source",
+        "git",
+        "python",
+        "javascript"
+      ],
+      "posted_at": "2026-11-17T00:00:00Z",
+      "deadline": "2027-01-23T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Students 18+ worldwide",
+      "fetched_at": "2026-12-08T04:00:00Z",
+      "match": {
+        "score": 90,
+        "reasons": [
+          "Matches your Git, Python, Javascript",
+          "Remote · open to India"
+        ],
+        "missing_skills": [
+          "open-source"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "332f35037d33f6cd40927ddbd2fa9f04f51ac28e",
+      "source": "greenhouse",
+      "type": "internship",
+      "title": "Data Engineering Intern (Staff Mentorship Track)",
+      "org": "Datawell (Fake Co)",
+      "org_logo": null,
+      "url": "https://boards.example.com/datawell/apply/1023",
+      "contact": null,
+      "description": "Datawell (Fake Co) is hiring a Data Engineering Intern (Staff Mentorship Track). You will work closely with a senior engineer on spark, airflow, sql, python. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Gurugram, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹45,000/month",
+      "tags": [
+        "spark",
+        "airflow",
+        "sql",
+        "python"
+      ],
+      "posted_at": "2026-11-18T00:00:00Z",
+      "deadline": "2026-12-20T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Students in India",
+      "fetched_at": "2026-12-08T22:00:00Z",
+      "match": {
+        "score": 58,
+        "reasons": [
+          "Matches your SQL, Python",
+          "In India · Gurugram",
+          "Closes in 11 days"
+        ],
+        "missing_skills": [
+          "spark",
+          "airflow"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "rejected",
+        "notes": "",
+        "updated_at": "2026-12-07T22:00:00Z"
+      }
+    },
+    {
+      "id": "c48df2739e4c140115a4b2b23e8614c645b11182",
+      "source": "greenhouse",
+      "type": "internship",
+      "title": "Quant Research Intern",
+      "org": "Theta Capital (Fake Co)",
+      "org_logo": null,
+      "url": "https://boards.example.com/theta/apply/1024",
+      "contact": {
+        "email": null,
+        "website": "https://theta.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Theta Capital (Fake Co) is hiring a Quant Research Intern. You will work closely with a senior engineer on c++, statistics, python, probability. Expect code reviews, a real project shipped to production and a final demo. This is a FAKE fixture for OppRadar development.",
+      "location": "Mumbai, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹1,20,000/month",
+      "tags": [
+        "c++",
+        "statistics",
+        "python",
+        "probability"
+      ],
+      "posted_at": "2026-12-03T00:00:00Z",
+      "deadline": "2026-12-06T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "Final year students",
+      "fetched_at": "2026-12-06T22:00:00Z",
+      "match": {
+        "score": 58,
+        "reasons": [
+          "Matches your Python",
+          "In India · Mumbai"
+        ],
+        "missing_skills": [
+          "c++",
+          "statistics",
+          "probability"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "0d609074c720689f49aadd20b716b39cc358eb24",
+      "source": "yc",
+      "type": "job",
+      "title": "Founding Engineer (Remote)",
+      "org": "Tinkerstack (Fake Co)",
+      "org_logo": null,
+      "url": "https://workatastartup-example.com/tinkerstack/apply/1025",
+      "contact": {
+        "email": "founders@tinkerstack.example",
+        "website": "https://tinkerstack.example",
+        "linkedin": null,
+        "person": "Sam Okafor (CEO)"
+      },
+      "description": "Tinkerstack (Fake Co) is looking for a Founding Engineer (Remote). You will own features end-to-end across python, react, postgresql, aws. Small team, high ownership. This is a FAKE fixture for OppRadar development.",
+      "location": "Remote",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "$70k–$100k + equity",
+      "tags": [
+        "python",
+        "react",
+        "postgresql",
+        "aws"
+      ],
+      "posted_at": "2026-12-03T00:00:00Z",
+      "deadline": null,
+      "deadline_source": "none",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "0-2 years experience",
+      "fetched_at": "2026-12-07T18:00:00Z",
+      "match": {
+        "score": 73,
+        "reasons": [
+          "Matches your Python, React",
+          "Remote · open to India"
+        ],
+        "missing_skills": [
+          "postgresql",
+          "aws"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "applied",
+        "notes": "Referral from alumni",
+        "updated_at": "2026-12-07T20:00:00Z"
+      }
+    },
+    {
+      "id": "aa296e443111972567c63ec409e37b9720d7b0b9",
+      "source": "ashby",
+      "type": "job",
+      "title": "Junior ML Engineer",
+      "org": "Vectorize (Fake Co)",
+      "org_logo": null,
+      "url": "https://jobs.ashby-example.com/vectorize/apply/1026",
+      "contact": null,
+      "description": "Vectorize (Fake Co) is looking for a Junior ML Engineer. You will own features end-to-end across python, pytorch, mlops, docker. Small team, high ownership. This is a FAKE fixture for OppRadar development.",
+      "location": "Remote (India)",
+      "is_remote": true,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹14–18 LPA",
+      "tags": [
+        "python",
+        "pytorch",
+        "mlops",
+        "docker"
+      ],
+      "posted_at": "2026-11-18T00:00:00Z",
+      "deadline": "2026-12-29T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "0-1 years",
+      "fetched_at": "2026-12-05T16:00:00Z",
+      "match": {
+        "score": 87,
+        "reasons": [
+          "Matches your Python, Pytorch, Docker",
+          "Remote · open to India"
+        ],
+        "missing_skills": [
+          "mlops"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "hidden",
+        "notes": "",
+        "updated_at": "2026-12-07T19:00:00Z"
+      }
+    },
+    {
+      "id": "d6d55220edc2fee3e9b1c5e198777e01589c7719",
+      "source": "greenhouse",
+      "type": "job",
+      "title": "Senior Staff Platform Engineer",
+      "org": "Hyperion Cloud (Fake Co)",
+      "org_logo": null,
+      "url": "https://boards.example.com/hyperion/apply/1027",
+      "contact": {
+        "email": null,
+        "website": "https://hyperion.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Hyperion Cloud (Fake Co) is looking for a Senior Staff Platform Engineer. You will own features end-to-end across kubernetes, go, distributed-systems. Small team, high ownership. This is a FAKE fixture for OppRadar development.",
+      "location": "Remote (US)",
+      "is_remote": true,
+      "countries": [
+        "US"
+      ],
+      "compensation": "$240k–$300k",
+      "tags": [
+        "kubernetes",
+        "go",
+        "distributed-systems"
+      ],
+      "posted_at": "2026-11-17T00:00:00Z",
+      "deadline": null,
+      "deadline_source": "none",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "8+ years experience",
+      "fetched_at": "2026-12-08T04:00:00Z",
+      "match": {
+        "score": 14,
+        "reasons": [],
+        "missing_skills": [
+          "kubernetes",
+          "go",
+          "distributed-systems"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "243c6a00576fd3b3aa74831961d50091fa4f8388",
+      "source": "lever",
+      "type": "job",
+      "title": "Graduate Software Engineer 2027",
+      "org": "Meridian Bank Tech (Fake Co)",
+      "org_logo": null,
+      "url": "https://jobs.lever-example.com/meridian/apply/1028",
+      "contact": {
+        "email": "gradhiring@meridian.example",
+        "website": "https://meridian.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Meridian Bank Tech (Fake Co) is looking for a Graduate Software Engineer 2027. You will own features end-to-end across java, spring, sql. Small team, high ownership. This is a FAKE fixture for OppRadar development.",
+      "location": "Bengaluru, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹22 LPA",
+      "tags": [
+        "java",
+        "spring",
+        "sql"
+      ],
+      "posted_at": "2026-12-01T00:00:00Z",
+      "deadline": "2027-01-06T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "2026-2027 graduates",
+      "fetched_at": "2026-12-08T22:00:00Z",
+      "match": {
+        "score": 59,
+        "reasons": [
+          "Matches your SQL",
+          "In India · Bengaluru"
+        ],
+        "missing_skills": [
+          "java",
+          "spring"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "20d575a99b235000b68dbe51fb7e0ace34c5a327",
+      "source": "ashby",
+      "type": "job",
+      "title": "Full-Stack Developer (Early Career)",
+      "org": "Brightpath EdTech (Fake Co)",
+      "org_logo": null,
+      "url": "https://jobs.ashby-example.com/brightpath/apply/1029",
+      "contact": null,
+      "description": "Brightpath EdTech (Fake Co) is looking for a Full-Stack Developer (Early Career). You will own features end-to-end across typescript, next.js, node, postgresql. Small team, high ownership. This is a FAKE fixture for OppRadar development.",
+      "location": "Remote",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "$45k–$60k",
+      "tags": [
+        "typescript",
+        "next.js",
+        "node",
+        "postgresql"
+      ],
+      "posted_at": "2026-11-26T00:00:00Z",
+      "deadline": "2026-12-17T18:29:59Z",
+      "deadline_source": "inferred",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "0-2 years",
+      "fetched_at": "2026-12-08T04:00:00Z",
+      "match": {
+        "score": 73,
+        "reasons": [
+          "Matches your Typescript, Node",
+          "Remote · open to India",
+          "Closes in 8 days"
+        ],
+        "missing_skills": [
+          "next.js",
+          "postgresql"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "saved",
+        "notes": "",
+        "updated_at": "2026-12-07T23:00:00Z"
+      }
+    },
+    {
+      "id": "5cb61f8ed727ec484ebc7ddff743acb2e7834694",
+      "source": "yc",
+      "type": "job",
+      "title": "Developer Advocate",
+      "org": "Forge APIs (Fake Co)",
+      "org_logo": null,
+      "url": "https://workatastartup-example.com/forgeapis/apply/1030",
+      "contact": {
+        "email": "devrel@forgeapis.example",
+        "website": "https://forgeapis.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Forge APIs (Fake Co) is looking for a Developer Advocate. You will own features end-to-end across devrel, javascript, python, writing. Small team, high ownership. This is a FAKE fixture for OppRadar development.",
+      "location": "Remote",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": "$80k–$110k",
+      "tags": [
+        "devrel",
+        "javascript",
+        "python",
+        "writing"
+      ],
+      "posted_at": "2026-11-20T00:00:00Z",
+      "deadline": null,
+      "deadline_source": "none",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "1-3 years",
+      "fetched_at": "2026-12-05T16:00:00Z",
+      "match": {
+        "score": 72,
+        "reasons": [
+          "Matches your Javascript, Python",
+          "Remote · open to India"
+        ],
+        "missing_skills": [
+          "devrel",
+          "writing"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "39fba226c1d50b4e6aafcbddb489c51f3e49cc7d",
+      "source": "lever",
+      "type": "job",
+      "title": "Backend Engineer (5+ years)",
+      "org": "Quanta Logistics (Fake Co)",
+      "org_logo": null,
+      "url": "https://jobs.lever-example.com/quanta/apply/1031",
+      "contact": null,
+      "description": "Quanta Logistics (Fake Co) is looking for a Backend Engineer (5+ years). You will own features end-to-end across go, kafka, postgresql. Small team, high ownership. This is a FAKE fixture for OppRadar development.",
+      "location": "Pune, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹35–45 LPA",
+      "tags": [
+        "go",
+        "kafka",
+        "postgresql"
+      ],
+      "posted_at": "2026-11-18T00:00:00Z",
+      "deadline": "2026-12-24T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": null,
+      "ends_at": null,
+      "eligibility": "5+ years experience",
+      "fetched_at": "2026-12-07T18:00:00Z",
+      "match": {
+        "score": 26,
+        "reasons": [
+          "In India · Pune"
+        ],
+        "missing_skills": [
+          "go",
+          "kafka",
+          "postgresql"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "4f00bb75da8431de5420d1a0303b665f8a2ef22f",
+      "source": "meetup",
+      "type": "event",
+      "title": "PyCon-style Community Day Bengaluru",
+      "org": "PyBLR Community (Fake Co)",
+      "org_logo": null,
+      "url": "https://meetup-example.com/pyblr/register/1032",
+      "contact": {
+        "email": "hello@pyblr.example",
+        "website": "https://pyblr.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "PyCon-style Community Day Bengaluru — talks, lightning demos and networking hosted by PyBLR Community (Fake Co). Topics: python, community, networking. This is a FAKE fixture for OppRadar development.",
+      "location": "Bengaluru, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": null,
+      "tags": [
+        "python",
+        "community",
+        "networking"
+      ],
+      "posted_at": "2026-11-24T00:00:00Z",
+      "deadline": "2026-12-14T18:29:59Z",
+      "deadline_source": "inferred",
+      "starts_at": "2026-12-14T04:30:00Z",
+      "ends_at": "2026-12-15T12:30:00Z",
+      "eligibility": "Free · registration required",
+      "fetched_at": "2026-12-08T18:00:00Z",
+      "match": {
+        "score": 56,
+        "reasons": [
+          "Matches your Python",
+          "In India · Bengaluru",
+          "Closes in 5 days"
+        ],
+        "missing_skills": [
+          "community",
+          "networking"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "saved",
+        "notes": "Bring laptop + resume",
+        "updated_at": "2026-12-07T20:00:00Z"
+      }
+    },
+    {
+      "id": "53a1f58362672e7650ad0c4c4d8b00fd4c98b0e1",
+      "source": "meetup",
+      "type": "event",
+      "title": "AI Builders Meetup — Agents in Production",
+      "org": "Hyderabad AI Circle (Fake Co)",
+      "org_logo": null,
+      "url": "https://meetup-example.com/hydai/register/1033",
+      "contact": {
+        "email": null,
+        "website": "https://hydai.example",
+        "linkedin": null,
+        "person": "Kiran Rao (Host)"
+      },
+      "description": "AI Builders Meetup — Agents in Production — talks, lightning demos and networking hosted by Hyderabad AI Circle (Fake Co). Topics: llm, agents, networking. This is a FAKE fixture for OppRadar development.",
+      "location": "Hyderabad, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": null,
+      "tags": [
+        "llm",
+        "agents",
+        "networking"
+      ],
+      "posted_at": "2026-12-01T00:00:00Z",
+      "deadline": "2026-12-11T18:29:59Z",
+      "deadline_source": "inferred",
+      "starts_at": "2026-12-11T04:30:00Z",
+      "ends_at": "2026-12-12T12:30:00Z",
+      "eligibility": "Free",
+      "fetched_at": "2026-12-05T16:00:00Z",
+      "match": {
+        "score": 60,
+        "reasons": [
+          "Matches your LLM",
+          "In India · Hyderabad",
+          "Closes in 2 days"
+        ],
+        "missing_skills": [
+          "agents",
+          "networking"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "5aced613e72a04ba179134e08eaa52ab210efcdc",
+      "source": "eventbrite",
+      "type": "event",
+      "title": "Women in Tech Career Fair (Virtual)",
+      "org": "TechHer (Fake Co)",
+      "org_logo": null,
+      "url": "https://eventbrite-example.com/techher/register/1034",
+      "contact": {
+        "email": "fair@techher.example",
+        "website": "https://techher.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Women in Tech Career Fair (Virtual) — talks, lightning demos and networking hosted by TechHer (Fake Co). Topics: careers, networking, hiring. This is a FAKE fixture for OppRadar development.",
+      "location": "Online",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": null,
+      "tags": [
+        "careers",
+        "networking",
+        "hiring"
+      ],
+      "posted_at": "2026-11-30T00:00:00Z",
+      "deadline": "2026-12-22T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2026-12-23T04:30:00Z",
+      "ends_at": "2026-12-24T12:30:00Z",
+      "eligibility": "Open to all genders, focus on women",
+      "fetched_at": "2026-12-05T16:00:00Z",
+      "match": {
+        "score": 57,
+        "reasons": [
+          "Remote · open to India",
+          "Closes in 13 days"
+        ],
+        "missing_skills": [
+          "careers",
+          "networking",
+          "hiring"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "052b8826466d55f4ee3e68c84c7d5f141d4c1e76",
+      "source": "eventbrite",
+      "type": "event",
+      "title": "Startup Founders x Students Mixer",
+      "org": "LaunchPad Mumbai (Fake Co)",
+      "org_logo": null,
+      "url": "https://eventbrite-example.com/launchpad/register/1035",
+      "contact": null,
+      "description": "Startup Founders x Students Mixer — talks, lightning demos and networking hosted by LaunchPad Mumbai (Fake Co). Topics: startups, networking. This is a FAKE fixture for OppRadar development.",
+      "location": "Mumbai, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "₹299 entry",
+      "tags": [
+        "startups",
+        "networking"
+      ],
+      "posted_at": "2026-11-20T00:00:00Z",
+      "deadline": "2026-12-15T18:29:59Z",
+      "deadline_source": "inferred",
+      "starts_at": "2026-12-15T04:30:00Z",
+      "ends_at": "2026-12-16T12:30:00Z",
+      "eligibility": "Students & founders",
+      "fetched_at": "2026-12-07T18:00:00Z",
+      "match": {
+        "score": 45,
+        "reasons": [
+          "In India · Mumbai",
+          "Closes in 6 days"
+        ],
+        "missing_skills": [
+          "startups",
+          "networking"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "95ea6a444d12a3996208ef116a94f784191651b5",
+      "source": "rss",
+      "type": "event",
+      "title": "Open Source Summit Lite (Online)",
+      "org": "Orbit Foundation (Fake Co)",
+      "org_logo": null,
+      "url": "https://feeds.example.org/orbitsummit/register/1036",
+      "contact": {
+        "email": null,
+        "website": "https://orbitsummit.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Open Source Summit Lite (Online) — talks, lightning demos and networking hosted by Orbit Foundation (Fake Co). Topics: open-source, talks, networking. This is a FAKE fixture for OppRadar development.",
+      "location": "Online",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": null,
+      "tags": [
+        "open-source",
+        "talks",
+        "networking"
+      ],
+      "posted_at": "2026-12-04T00:00:00Z",
+      "deadline": "2027-01-02T18:29:59Z",
+      "deadline_source": "inferred",
+      "starts_at": "2027-01-02T04:30:00Z",
+      "ends_at": "2027-01-04T12:30:00Z",
+      "eligibility": "Free",
+      "fetched_at": "2026-12-06T22:00:00Z",
+      "match": {
+        "score": 50,
+        "reasons": [
+          "Remote · open to India"
+        ],
+        "missing_skills": [
+          "open-source",
+          "talks",
+          "networking"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "8de72ddda7664b5aa7d87025d2d63450e649b738",
+      "source": "meetup",
+      "type": "event",
+      "title": "Cloud Native Day Chennai",
+      "org": "CNCF-style Chennai Group (Fake Co)",
+      "org_logo": null,
+      "url": "https://meetup-example.com/cnchennai/register/1037",
+      "contact": null,
+      "description": "Cloud Native Day Chennai — talks, lightning demos and networking hosted by CNCF-style Chennai Group (Fake Co). Topics: kubernetes, cloud, devops. This is a FAKE fixture for OppRadar development.",
+      "location": "Chennai, India",
+      "is_remote": false,
+      "countries": [
+        "IN"
+      ],
+      "compensation": "Free",
+      "tags": [
+        "kubernetes",
+        "cloud",
+        "devops"
+      ],
+      "posted_at": "2026-11-14T00:00:00Z",
+      "deadline": "2026-12-28T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2026-12-31T04:30:00Z",
+      "ends_at": "2027-01-01T12:30:00Z",
+      "eligibility": "Registration closes early",
+      "fetched_at": "2026-12-08T22:00:00Z",
+      "match": {
+        "score": 36,
+        "reasons": [
+          "In India · Chennai"
+        ],
+        "missing_skills": [
+          "kubernetes",
+          "cloud",
+          "devops"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "4bfde40a7bb230f0126dd39229cee59735890f7a",
+      "source": "rss",
+      "type": "event",
+      "title": "Research Paper Reading Club: Diffusion Models",
+      "org": "ML Readers Guild (Fake Co)",
+      "org_logo": null,
+      "url": "https://feeds.example.org/mlreaders/register/1038",
+      "contact": null,
+      "description": "Research Paper Reading Club: Diffusion Models — talks, lightning demos and networking hosted by ML Readers Guild (Fake Co). Topics: machine-learning, research, diffusion. This is a FAKE fixture for OppRadar development.",
+      "location": "Online",
+      "is_remote": true,
+      "countries": [
+        "GLOBAL"
+      ],
+      "compensation": null,
+      "tags": [
+        "machine-learning",
+        "research",
+        "diffusion"
+      ],
+      "posted_at": "2026-11-18T00:00:00Z",
+      "deadline": null,
+      "deadline_source": "none",
+      "starts_at": "2026-12-12T04:30:00Z",
+      "ends_at": "2026-12-12T12:30:00Z",
+      "eligibility": "Open, weekly",
+      "fetched_at": "2026-12-08T18:00:00Z",
+      "match": {
+        "score": 67,
+        "reasons": [
+          "Matches your Machine Learning",
+          "Remote · open to India"
+        ],
+        "missing_skills": [
+          "research",
+          "diffusion"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    },
+    {
+      "id": "d519be3d826a9197c4b3a884098b8bc4c6417c57",
+      "source": "greenhouse",
+      "type": "event",
+      "title": "Campus Hiring Info Session — Nimbus Labs",
+      "org": "Nimbus Labs (Fake Co)",
+      "org_logo": null,
+      "url": "https://boards.example.com/nimbusinfo/register/1039",
+      "contact": {
+        "email": "campus@nimbuslabs.example",
+        "website": "https://nimbusinfo.example",
+        "linkedin": null,
+        "person": null
+      },
+      "description": "Campus Hiring Info Session — Nimbus Labs — talks, lightning demos and networking hosted by Nimbus Labs (Fake Co). Topics: careers, machine-learning. This is a FAKE fixture for OppRadar development.",
+      "location": "Online",
+      "is_remote": true,
+      "countries": [
+        "IN"
+      ],
+      "compensation": null,
+      "tags": [
+        "careers",
+        "machine-learning"
+      ],
+      "posted_at": "2026-11-25T00:00:00Z",
+      "deadline": "2026-12-12T18:29:59Z",
+      "deadline_source": "explicit",
+      "starts_at": "2026-12-13T04:30:00Z",
+      "ends_at": "2026-12-13T12:30:00Z",
+      "eligibility": "Students in India",
+      "fetched_at": "2026-12-06T22:00:00Z",
+      "match": {
+        "score": 61,
+        "reasons": [
+          "Matches your Machine Learning",
+          "Remote · open to India",
+          "Closes in 3 days"
+        ],
+        "missing_skills": [
+          "careers"
+        ],
+        "llm_summary": null
+      },
+      "state": {
+        "status": "new",
+        "notes": "",
+        "updated_at": null
+      }
+    }
+  ]
+}

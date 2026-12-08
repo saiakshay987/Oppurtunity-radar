@@ -1,0 +1,7 @@
+# Company job boards to poll (owner: Agent A).
+# greenhouse: board token from https://boards.greenhouse.io/<token>
+# lever:      company slug from https://jobs.lever.co/<slug>
+# ashby:      org slug from https://jobs.ashbyhq.com/<slug>
+greenhouse: []
+lever: []
+ashby: []

@@ -1,0 +1,23 @@
+# Install the CPU torch wheel FIRST (scripts/setup.ps1 does this):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# torch is intentionally not listed here so pip never pulls the CUDA build.
+
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34
+sqlmodel==0.0.50
+pydantic==2.14.4
+pydantic-settings==2.16.4
+httpx==0.29.0
+selectolax==1.0.2
+pypdf==7.3.1
+dateparser==1.5.1
+APScheduler==3.11.3
+PyYAML==6.0.4
+RapidFuzz==3.14.7
+sentence-transformers==6.3.0
+scikit-learn==1.9.1
+
+# tests
+pytest==9.2.0
+pytest-asyncio==1.5.0

@@ -1,0 +1,5 @@
+# Skills taxonomy (owner: Agent B).
+# canonical-skill:
+#   aliases: [alias1, alias2]
+#   category: language | framework | ml | data | cloud | devops | domain | soft
+skills: {}
