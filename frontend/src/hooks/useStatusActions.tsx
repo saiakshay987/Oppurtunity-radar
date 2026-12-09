@@ -7,7 +7,8 @@ import { STATUS_LABEL } from "@/lib/meta";
 export function useStatusActions() {
   const { mutate } = useUpdateState();
 
-  const fail = (e: unknown) => toast.error(e instanceof ApiError ? e.detail : "Could not update - try again");
+  const fail = (e: unknown) =>
+    toast.error("Couldn't update status", { description: e instanceof ApiError ? e.detail : "Couldn't reach the backend. Is it running?" });
 
   function setStatus(o: Pick<OpportunityWithMatch, "id" | "title" | "state">, next: Status, opts: { silent?: boolean } = {}) {
     const prev = o.state.status;

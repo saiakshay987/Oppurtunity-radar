@@ -14,25 +14,15 @@ const itemCls =
   "flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm text-fg-muted aria-selected:bg-white/8 aria-selected:text-fg";
 const headingCls = "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-fg-subtle [&_[cmdk-group-heading]]:uppercase";
 
-/** Ctrl/⌘+K palette: jump to pages, any opportunity, or run quick actions. */
-export function CommandPalette() {
+/** Ctrl/⌘+K palette: jump to pages, any opportunity, or run quick actions.
+ *  Lazy-loaded by <CommandPaletteHost/> (AppShell) the first time it opens - keeps cmdk off the startup path. */
+export default function CommandPalette() {
   const open = useUi((s) => s.paletteOpen);
   const setOpen = useUi((s) => s.setPaletteOpen);
   const navigate = useNavigate();
   const { open: openDrawer } = useDrawerId();
   const [search, setSearch] = useState("");
   const { data } = useOpportunities({ limit: 200, sort: "score" });
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        useUi.getState().setPaletteOpen(!useUi.getState().paletteOpen);
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
 
   useEffect(() => {
     if (!open) setSearch("");

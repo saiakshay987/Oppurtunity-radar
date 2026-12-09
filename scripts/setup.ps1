@@ -33,11 +33,20 @@ if (-not (Test-Path $EnvFile)) {
     Write-Host "    created backend\.env from .env.example"
 }
 
-Write-Host "==> Frontend: npm install" -ForegroundColor Cyan
+Write-Host "==> Frontend: npm packages" -ForegroundColor Cyan
+if (-not (Get-Command npm -ErrorAction SilentlyContinue)) {
+    throw "npm not found. Install Node.js 20+ from https://nodejs.org and open a new terminal."
+}
 Push-Location $Frontend
 try {
-    npm install
-    Assert-LastExit "npm install"
+    # npm ci = exact versions from package-lock.json, never rewrites the lockfile
+    if (Test-Path (Join-Path $Frontend "package-lock.json")) {
+        npm ci
+        Assert-LastExit "npm ci (close any running 'npm run dev' window first: it locks node_modules)"
+    } else {
+        npm install
+        Assert-LastExit "npm install"
+    }
 } finally {
     Pop-Location
 }

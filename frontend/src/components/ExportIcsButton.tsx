@@ -25,7 +25,7 @@ export function ExportIcsButton() {
       downloadText("oppradar.ics", buildIcs(withDeadline));
       toast.success(`Exported ${withDeadline.length} deadline${withDeadline.length > 1 ? "s" : ""}`);
     } catch {
-      toast.error("Export failed");
+      toast.error("Export failed", { description: "Couldn't build the calendar file. Try again." });
     } finally {
       setBusy(false);
     }

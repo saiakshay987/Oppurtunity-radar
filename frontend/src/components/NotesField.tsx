@@ -26,7 +26,7 @@ export function NotesField({ id, initial }: { id: string; initial: string }) {
         onError: (e) => {
           lastSaved.current = "\u0000failed"; // force a retry on next edit
           setPhase("idle");
-          toast.error(e instanceof ApiError ? e.detail : "Couldn't save notes");
+          toast.error("Couldn't save notes", { description: e instanceof ApiError ? e.detail : "Couldn't reach the backend. Is it running?" });
         },
       },
     );
@@ -68,7 +68,7 @@ export function NotesField({ id, initial }: { id: string; initial: string }) {
         }}
         rows={4}
         placeholder="Referral contacts, interview prep, follow-ups…"
-        className="w-full resize-y rounded-xl border border-line bg-white/3 px-3 py-2.5 text-sm text-fg placeholder:text-fg-subtle focus:border-hackathon/50 focus:outline-none"
+        className="w-full resize-y rounded-xl border border-line bg-white/3 px-3 py-2.5 text-sm text-fg placeholder:text-fg-subtle field-focus focus:outline-none"
       />
     </div>
   );

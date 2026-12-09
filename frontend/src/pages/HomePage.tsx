@@ -11,6 +11,7 @@ import { StatTile } from "@/components/StatTile";
 import { CountUp } from "@/components/ui/CountUp";
 import { EmptyState, ErrorState } from "@/components/ui/States";
 import { useDrawerId } from "@/hooks/useDrawerId";
+import { useIdleReady } from "@/hooks/useIdleReady";
 import { relative } from "@/lib/format";
 import { TYPE_LABEL_PLURAL, TYPE_STYLE } from "@/lib/meta";
 
@@ -48,8 +49,13 @@ export default function HomePage() {
   const { id: selectedId, open } = useDrawerId();
   const [filterType, setFilterType] = useState<OppType | undefined>();
   const stats = useStats();
-  const all = useOpportunities({ limit: 200, sort: "score" });
-  const closing = useOpportunities({ due_within_days: 7, sort: "deadline", limit: 12 });
+  // three.js (~175 kB gz + shader compiles) starts after load + idle + first interaction (or 8 s):
+  // cards, stats and the first tap are never blocked by it. The 2D gradient holds the hero until then.
+  const idle = useIdleReady();
+  // The 200-item galaxy payload is only fetched once the galaxy is about to mount.
+  const all = useOpportunities({ limit: 200, sort: "score" }, { enabled: idle });
+  // ~4 cards are visible at 1440px; "View all" covers the rest, so 8 keeps the DOM light.
+  const closing = useOpportunities({ due_within_days: 7, sort: "deadline", limit: 8 });
   const top = useOpportunities({ sort: "score", limit: 6, status: ["new", "saved"] });
 
   // The galaxy re-computes its layout whenever this array's identity changes, so keep it stable between renders.
@@ -67,8 +73,11 @@ export default function HomePage() {
       >
         <GalaxyBoundary>
           <Suspense fallback={<GalaxyFallback />}>
-            {galaxyItems ? (
-              <OpportunityGalaxy items={galaxyItems} selectedId={selectedId ?? undefined} onSelect={open} filterType={filterType} />
+            {galaxyItems && idle ? (
+              // fades in over the 2D gradient; the section already draws the border, so drop the galaxy's own
+              <div className="animate-fade-in absolute inset-0 [&>div]:rounded-none [&>div]:border-0">
+                <OpportunityGalaxy items={galaxyItems} selectedId={selectedId ?? undefined} onSelect={open} filterType={filterType} />
+              </div>
             ) : (
               <GalaxyFallback />
             )}
@@ -81,7 +90,7 @@ export default function HomePage() {
               Mission control
             </p>
             {s?.last_refresh_at && (
-              <p className="tabular glass hidden rounded-full px-3 py-1 text-[11px] text-fg-subtle sm:block">
+              <p className="tabular glass mr-6 hidden rounded-full px-3 py-1 text-[11px] text-fg-muted sm:block">
                 synced {relative(s.last_refresh_at)}
               </p>
             )}
@@ -108,7 +117,7 @@ export default function HomePage() {
                   >
                     <span className={`size-2 rounded-full ${TYPE_STYLE[t].dot}`} aria-hidden />
                     {TYPE_LABEL_PLURAL[t]}
-                    {s && <span className="tabular opacity-70">{s.by_type[t]}</span>}
+                    {s && <span className={`tabular ${on ? "opacity-80" : "text-fg-subtle"}`}>{s.by_type[t]}</span>}
                   </button>
                 );
               })}
@@ -185,7 +194,7 @@ export default function HomePage() {
             title="No matches yet"
             body="Upload your resume and set preferences so OppRadar can rank things for you."
             action={
-              <Link to="/profile" className="bg-accent-gradient inline-flex h-9 items-center rounded-lg px-4 text-sm font-semibold text-white">
+              <Link to="/profile" className="bg-accent-gradient inline-flex h-9 items-center rounded-lg px-4 text-sm font-semibold text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.98]">
                 Set up profile
               </Link>
             }

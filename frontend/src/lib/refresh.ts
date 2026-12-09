@@ -18,7 +18,7 @@ export async function startRefresh(sources?: string[]): Promise<void> {
       // Someone else (scheduler, another tab) started it: follow that run instead of just complaining.
       if (e.runId) useUi.getState().setRunId(e.runId);
       toast.info("A refresh is already running", { description: e.runId ? "Following its progress." : undefined });
-    } else toast.error(e instanceof ApiError ? `Refresh failed: ${e.detail}` : "Refresh failed - is the backend running?");
+    } else toast.error("Refresh failed", { description: e instanceof ApiError ? e.detail : "Couldn't reach the backend. Is it running?" });
   } finally {
     useUi.getState().setRefreshStarting(false);
   }

@@ -146,8 +146,13 @@ export const qk = {
 };
 
 // ---- hooks
-export function useOpportunities(q: OpportunityQuery = {}) {
-  return useQuery({ queryKey: qk.opportunities(q), queryFn: () => api.opportunities(q), placeholderData: keepPreviousData });
+export function useOpportunities(q: OpportunityQuery = {}, opts: { enabled?: boolean } = {}) {
+  return useQuery({
+    queryKey: qk.opportunities(q),
+    queryFn: () => api.opportunities(q),
+    placeholderData: keepPreviousData,
+    enabled: opts.enabled ?? true,
+  });
 }
 
 /** Anything that can sit in the "opportunities" cache namespace. */

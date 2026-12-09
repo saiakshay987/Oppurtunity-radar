@@ -139,7 +139,7 @@ export default function TrackerPage() {
             onDragEnd={onDragEnd}
             onDragCancel={() => setActiveId(null)}
           >
-            <div className="thin-scrollbar -mx-3 grid snap-x snap-mandatory auto-cols-[minmax(264px,1fr)] lg:auto-cols-[minmax(232px,1fr)] grid-flow-col gap-3 overflow-x-auto px-3 pb-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
+            <div className="thin-scrollbar -mx-3 grid snap-x snap-mandatory auto-cols-[minmax(264px,1fr)] lg:auto-cols-[minmax(232px,1fr)] grid-flow-col scroll-px-3 gap-3 overflow-x-auto px-3 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:scroll-px-0 lg:px-0">
               {LANES.map((lane) => (
                 <div key={lane.join()} className="flex snap-start flex-col gap-3">
                   {lane.map((s) => (

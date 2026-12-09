@@ -19,7 +19,7 @@ export function ResumeDropzone({ profile }: { profile: Profile }) {
   function handle(file: File | undefined) {
     if (!file) return;
     if (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf") return void toast.error("That's not a PDF", { description: "Please choose a .pdf resume." });
-    if (file.size > MAX_BYTES) return void toast.error("File too large", { description: "Max size is 10 MB." });
+    if (file.size > MAX_BYTES) return void toast.error("File too large", { description: "Resumes can be up to 10 MB." });
     setPct(0);
     upload.mutate(
       { file, onProgress: setPct },
@@ -28,7 +28,7 @@ export function ResumeDropzone({ profile }: { profile: Profile }) {
           toast.success("Resume parsed", { description: `${p.skills.length} skills detected from ${file.name}` });
           rescoreToast(qc);
         },
-        onError: (e) => toast.error(e instanceof ApiError ? e.detail : "Upload failed - is the backend running?"),
+        onError: (e) => toast.error("Upload failed", { description: e instanceof ApiError ? e.detail : "Couldn't reach the backend. Is it running?" }),
       },
     );
   }

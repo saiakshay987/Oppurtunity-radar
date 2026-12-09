@@ -175,7 +175,7 @@ function DrawerContent({ item }: { item: OpportunityWithMatch }) {
 
   function addToCalendar() {
     downloadText(`oppradar-${slugify(item.title)}.ics`, buildIcs([item]));
-    toast.success("Calendar file downloaded", { description: "Open it to add the deadline + 1-day reminder." });
+    toast.success("Calendar file downloaded", { description: "Open it to add the deadline, with a reminder the day before." });
   }
 
   return (

@@ -15,7 +15,7 @@ export function Switch({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className={`inline-flex h-8 items-center gap-2 rounded-xl border px-2.5 text-xs font-medium transition-colors ${checked ? "border-hackathon/40 bg-hackathon/12 text-fg" : "border-line bg-white/3 text-fg-muted hover:text-fg"} ${className}`}
+      className={`inline-flex h-8 items-center gap-2 rounded-xl border px-2.5 text-xs font-medium transition-[background-color,border-color,color,transform] active:scale-[0.97] ${checked ? "border-hackathon/40 bg-hackathon/12 text-fg" : "border-line bg-white/3 text-fg-muted hover:text-fg"} ${className}`}
     >
       <span
         aria-hidden

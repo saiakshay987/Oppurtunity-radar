@@ -68,7 +68,7 @@ export default function SourcesPage() {
           <button
             onClick={() => void startRefresh()}
             disabled={busy}
-            className="bg-accent-gradient inline-flex h-9 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-white disabled:opacity-60"
+            className="bg-accent-gradient inline-flex h-9 items-center gap-2 rounded-xl px-4 text-sm font-semibold text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
           >
             <RefreshCw className={`size-4 ${busy ? "animate-spin" : ""}`} aria-hidden /> Refresh all
           </button>
@@ -84,7 +84,7 @@ export default function SourcesPage() {
           ))}
         </div>
       ) : items.length === 0 ? (
-        <EmptyState icon={<Database className="size-8" />} title="No sources registered" body="Collectors appear here once the backend registers them." />
+        <EmptyState icon={<Database className="size-8" />} title="No sources registered" body="Collectors show up here once the backend is running. Start it with scripts\dev.ps1, then reload this page." />
       ) : (
         <>
           <div className="mb-5 grid grid-cols-3 gap-3">
@@ -103,7 +103,9 @@ export default function SourcesPage() {
             ))}
           </div>
 
-          <div className="glass thin-scrollbar overflow-x-auto rounded-2xl">
+          {/* `relative` makes this the containing block for the sr-only (position:absolute) header labels;
+              without it they escape the scroller and widen the whole page to ~690px on phones */}
+          <div className="glass thin-scrollbar relative overflow-x-auto rounded-2xl">
             <table className="w-full min-w-[720px] text-left text-sm">
               <caption className="sr-only">Collector status</caption>
               <thead>
@@ -125,7 +127,7 @@ export default function SourcesPage() {
                 {items.map((s) => {
                   const h = healthOf(s);
                   return (
-                    <tr key={s.key} className={s.enabled ? "" : "opacity-55"}>
+                    <tr key={s.key} className={s.enabled ? "" : "opacity-75"}>
                       <td className="py-3 pr-0 pl-4">
                         <span className={`block size-2.5 rounded-full ${DOT[h].cls}`} role="img" aria-label={DOT[h].label} title={DOT[h].label} />
                       </td>

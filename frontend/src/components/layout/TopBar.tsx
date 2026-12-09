@@ -57,7 +57,7 @@ export function TopBar() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search opportunities…"
           aria-label="Search opportunities"
-          className="h-9 w-full rounded-xl border border-line bg-white/4 pr-3 pl-9 text-sm placeholder:text-fg-subtle focus:border-hackathon/50 focus:outline-none"
+          className="h-9 w-full rounded-xl border border-line bg-white/4 pr-3 pl-9 text-sm field-focus placeholder:text-fg-subtle focus:outline-none"
         />
       </form>
 
@@ -73,8 +73,10 @@ export function TopBar() {
         <button
           type="button"
           onClick={() => setPaletteOpen(true)}
-          aria-label="Open command palette"
-          className="inline-flex h-9 items-center gap-2 rounded-xl border border-line bg-white/4 px-2.5 text-sm text-fg-muted hover:bg-white/8 hover:text-fg"
+          // the accessible name must contain the visible "Ctrl K" text (WCAG 2.5.3 label-in-name)
+          aria-label={`${isMac ? "⌘" : "Ctrl"} K, open command palette`}
+          title="Command palette"
+          className="inline-flex h-9 items-center gap-2 rounded-xl border border-line bg-white/4 px-2.5 text-sm text-fg-muted transition-colors hover:bg-white/8 hover:text-fg active:bg-white/12"
         >
           <Command className="size-4" aria-hidden />
           <kbd className="tabular hidden rounded border border-line-strong px-1.5 py-px text-[10px] sm:inline">

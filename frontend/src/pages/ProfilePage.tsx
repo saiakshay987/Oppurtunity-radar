@@ -80,7 +80,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
           toast.success("Profile saved");
           rescoreToast(qc);
         },
-        onError: (e) => toast.error(e instanceof ApiError ? e.detail : "Couldn't save profile"),
+        onError: (e) => toast.error("Couldn't save profile", { description: e instanceof ApiError ? e.detail : "Couldn't reach the backend. Is it running?" }),
       },
     );
   }
@@ -151,7 +151,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
             <label htmlFor="gh" className="mb-1.5 block text-xs font-medium text-fg-muted">
               Username
             </label>
-            <div className="flex items-center rounded-xl border border-line bg-white/3 focus-within:border-hackathon/50">
+            <div className="flex items-center rounded-xl border border-line bg-white/3 field-focus">
               <span className="pl-3 text-sm text-fg-subtle">github.com/</span>
               <input
                 id="gh"
@@ -257,7 +257,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
                 onChange={(e) => patch({ min_stipend: e.target.value })}
                 placeholder="e.g. ₹20,000/month"
                 maxLength={60}
-                className="h-10 w-full max-w-xs rounded-xl border border-line bg-white/3 px-3 text-sm placeholder:text-fg-subtle focus:border-hackathon/50 focus:outline-none"
+                className="h-10 w-full max-w-xs rounded-xl border border-line bg-white/3 px-3 text-sm placeholder:text-fg-subtle field-focus focus:outline-none"
               />
               <p className="mt-1 text-xs text-fg-subtle">Internships and jobs paying less rank lower. Leave empty to ignore.</p>
             </div>
@@ -274,7 +274,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
                 max={2100}
                 value={prefs.graduation_year ?? ""}
                 onChange={(e) => patch({ graduation_year: e.target.value ? Number(e.target.value) : null })}
-                className="tabular h-10 w-32 rounded-xl border border-line bg-white/3 px-3 text-sm focus:border-hackathon/50 focus:outline-none"
+                className="tabular h-10 w-32 rounded-xl border border-line bg-white/3 px-3 text-sm field-focus focus:outline-none"
               />
             </div>
           </div>
@@ -304,7 +304,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
               <button
                 onClick={onSave}
                 disabled={save.isPending || !!ghError}
-                className="bg-accent-gradient inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-sm font-semibold text-white disabled:opacity-60"
+                className="bg-accent-gradient inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-sm font-semibold text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
               >
                 <Save className="size-4" aria-hidden /> {save.isPending ? "Saving…" : "Save & rescore"}
               </button>

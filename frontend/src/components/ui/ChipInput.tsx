@@ -52,7 +52,7 @@ export function ChipInput({
         {label}
       </label>
       <div
-        className={`flex min-h-10 flex-wrap items-center gap-1.5 rounded-xl border bg-white/3 px-2 py-1.5 focus-within:border-hackathon/50 ${error ? "border-deadline-urgent/50" : "border-line"}`}
+        className={`flex min-h-10 flex-wrap items-center gap-1.5 rounded-xl border bg-white/3 px-2 py-1.5 ${error ? "border-deadline-urgent/50" : "field-focus border-line"}`}
       >
         {value.map((v) => (
           <span key={v} className="inline-flex items-center gap-1 rounded-full border border-line-strong bg-white/8 py-0.5 pr-1 pl-2.5 text-xs">

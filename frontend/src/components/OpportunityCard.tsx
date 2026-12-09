@@ -73,7 +73,7 @@ function OpportunityCardImpl({ item, layout = false, className = "" }: Props) {
         style={reduce ? undefined : { rotateX: rx, rotateY: ry }}
         whileHover={reduce ? undefined : { y: -2 }}
         aria-label={`${item.title} at ${item.org}`}
-        className={`glass group relative flex h-full min-h-[292px] flex-col gap-3 overflow-hidden rounded-[var(--radius-card)] p-4 transition-colors hover:border-line-strong hover:shadow-glow focus-within:border-line-strong ${dimmed ? "opacity-60" : ""}`}
+        className={`glass group relative flex h-full min-h-[292px] flex-col gap-3 overflow-hidden rounded-[var(--radius-card)] p-4 transition-colors hover:border-line-strong hover:shadow-glow focus-within:border-line-strong ${dimmed ? "opacity-80 saturate-[.35]" : ""}`}
       >
         {/* cursor glare */}
         {!reduce && <motion.div aria-hidden style={{ background: glare }} className="pointer-events-none absolute inset-0" />}
@@ -156,7 +156,7 @@ function OpportunityCardImpl({ item, layout = false, className = "" }: Props) {
               href={contact.href}
               {...(contact.kind === "email" ? {} : { target: "_blank", rel: "noopener noreferrer" })}
               title={`Contact via ${contact.kind}: ${contact.label}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-strong bg-white/4 px-3 text-sm font-medium text-fg hover:bg-white/10"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line-strong bg-white/4 px-3 text-sm font-medium text-fg transition-colors hover:bg-white/10 active:bg-white/14"
             >
               <ContactIcon kind={contact.kind} />
               Contact
@@ -169,7 +169,7 @@ function OpportunityCardImpl({ item, layout = false, className = "" }: Props) {
             aria-label={saved ? `Unsave ${item.title}` : `Save ${item.title}`}
             title={saved ? "Saved - click to unsave" : "Save"}
             onClick={() => setStatus(item, saved ? "new" : "saved", { silent: false })}
-            className={`grid size-9 shrink-0 place-items-center rounded-lg border transition-colors ${saved ? "border-hackathon/40 bg-hackathon/15 text-hackathon" : "border-line-strong bg-white/4 text-fg-muted hover:bg-white/10 hover:text-fg"}`}
+            className={`grid size-9 shrink-0 place-items-center rounded-lg border transition-[background-color,color,transform] active:scale-95 ${saved ? "border-hackathon/40 bg-hackathon/15 text-hackathon" : "border-line-strong bg-white/4 text-fg-muted hover:bg-white/10 hover:text-fg"}`}
           >
             {saved ? <BookmarkCheck className="size-4" aria-hidden /> : <Bookmark className="size-4" aria-hidden />}
           </button>

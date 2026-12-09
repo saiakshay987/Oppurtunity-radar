@@ -229,7 +229,7 @@ export default function TimelinePage() {
               <EmptyState
                 icon={<CalendarX2 className="size-8" />}
                 title={selected ? "No deadlines that day" : "No deadlines in the next 60 days"}
-                body="Hit Refresh to pull the latest opportunities."
+                body={selected ? "Pick another day on the strip, or show the full agenda." : "Hit Refresh to pull the latest opportunities."}
               />
             ) : (
               <ol className="space-y-5">
@@ -249,17 +249,20 @@ export default function TimelinePage() {
                             <button
                               type="button"
                               onClick={() => open(o.id)}
-                              className="min-w-0 flex-1 text-left"
+                              // min width: on phones the status + countdown wrap below instead of crushing the title to "Full-Sta…"
+                              className="min-w-[11rem] flex-1 text-left"
                             >
                               <span className="block truncate text-sm font-medium hover:underline">{o.title}</span>
                               <span className="block truncate text-xs text-fg-muted">{o.org}</span>
                             </button>
-                            {o.state.status !== "new" && (
-                              <span className="rounded-full border border-line px-2 py-0.5 text-[11px] text-fg-muted">
-                                {STATUS_SHORT[o.state.status]}
-                              </span>
-                            )}
-                            <DeadlineBadge deadline={o.deadline} source={o.deadline_source} tipAlign="right" />
+                            <div className="ml-auto flex items-center gap-2">
+                              {o.state.status !== "new" && (
+                                <span className="rounded-full border border-line px-2 py-0.5 text-[11px] text-fg-muted">
+                                  {STATUS_SHORT[o.state.status]}
+                                </span>
+                              )}
+                              <DeadlineBadge deadline={o.deadline} source={o.deadline_source} tipAlign="right" />
+                            </div>
                           </li>
                         ))}
                       </ul>

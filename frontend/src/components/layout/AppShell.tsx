@@ -2,7 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { DetailDrawer } from "../DetailDrawer";
 import { ErrorBoundary } from "../ui/ErrorBoundary";
-import { CommandPalette } from "./CommandPalette";
+import { CommandPaletteHost } from "./CommandPaletteHost";
 import { Rail } from "./Rail";
 import { TopBar } from "./TopBar";
 
@@ -36,7 +36,7 @@ export function AppShell() {
         </ErrorBoundary>
       </main>
       <DetailDrawer />
-      <CommandPalette />
+      <CommandPaletteHost />
     </div>
   );
 }

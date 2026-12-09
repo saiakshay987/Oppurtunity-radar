@@ -35,7 +35,7 @@ export function RefreshButton() {
   useEffect(() => {
     if (!runId) return;
     if (isError) {
-      toast.error("Lost track of the refresh run", { id: TOAST_ID });
+      toast.error("Lost track of the refresh", { id: TOAST_ID, description: "It may still be running — check Sources in a minute." });
       setRunId(null);
       return;
     }
@@ -46,13 +46,20 @@ export function RefreshButton() {
       handled.current = key;
       const errors = Object.values(run.per_source).filter((s) => s.status === "error").length;
       toast.success(
-        run.new_count > 0 ? `${run.new_count} new ${run.new_count === 1 ? "opportunity" : "opportunities"}` : "Up to date - nothing new",
-        { id: TOAST_ID, description: errors ? `${errors} source${errors > 1 ? "s" : ""} had errors - see Sources` : undefined },
+        run.new_count > 0 ? `${run.new_count} new ${run.new_count === 1 ? "opportunity" : "opportunities"}` : "You're up to date",
+        {
+          id: TOAST_ID,
+          description: errors
+            ? `${errors} source${errors > 1 ? "s" : ""} failed — details on the Sources page.`
+            : run.new_count > 0
+              ? "Ranked and waiting in your feed."
+              : "No new opportunities this time.",
+        },
       );
       setRunId(null);
     } else if (run.status === "failed") {
       handled.current = key;
-      toast.error("Refresh failed", { id: TOAST_ID, description: "Check the Sources page for details." });
+      toast.error("Refresh failed", { id: TOAST_ID, description: "Details on the Sources page." });
       setRunId(null);
     }
   }, [run, runId, isError, setRunId]);
@@ -66,7 +73,7 @@ export function RefreshButton() {
       disabled={running}
       aria-busy={running}
       title={last ? `Last refreshed ${relative(last)}` : "Fetch the latest opportunities"}
-      className="relative inline-flex h-9 items-center gap-2 overflow-hidden rounded-xl border border-line-strong bg-white/5 px-3 text-sm font-medium hover:bg-white/10 disabled:opacity-90"
+      className="relative inline-flex h-9 items-center gap-2 overflow-hidden rounded-xl border border-line-strong bg-white/5 px-3 text-sm font-medium transition-colors hover:bg-white/10 active:bg-white/14 disabled:opacity-90"
     >
       <RefreshCw className={`size-4 ${running ? "animate-spin" : ""}`} aria-hidden />
       <span className="hidden sm:inline">

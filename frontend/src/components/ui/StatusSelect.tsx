@@ -32,7 +32,7 @@ export function StatusSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as Status)}
-        className={`h-8 cursor-pointer appearance-none rounded-lg border border-line bg-white/4 pr-7 pl-2.5 text-xs font-medium hover:bg-white/8 ${TONE[value]}`}
+        className={`h-8 cursor-pointer appearance-none rounded-lg border border-line bg-white/4 pr-7 pl-2.5 text-xs font-medium transition-colors hover:bg-white/8 ${TONE[value]}`}
       >
         {STATUSES.map((s) => (
           <option key={s} value={s}>
