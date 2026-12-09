@@ -22,31 +22,38 @@ function badge(card: HTMLElement): HTMLElement {
 const contact = (c: Partial<Contact>): Contact => ({ email: null, website: null, linkedin: null, person: null, ...c });
 
 describe("OpportunityCard deadline badge", () => {
+  // urgent = red fill + white text, soon = white outline + blinking dot, ok = plain outline (same 3 / 7 day boundaries as before)
   it.each([
-    ["red when under 3 days", 1.5, "text-deadline-urgent", "bg-deadline-urgent/12"],
-    ["red just before the 3-day boundary", 2.9, "text-deadline-urgent", "bg-deadline-urgent/12"],
-    ["amber from 3 to under 7 days", 3.1, "text-deadline-soon", "bg-deadline-soon/12"],
-    ["amber at 6.5 days", 6.5, "text-deadline-soon", "bg-deadline-soon/12"],
-    ["green at 7 days and beyond", 7.2, "text-deadline-ok", "bg-deadline-ok/12"],
-    ["green far out", 40, "text-deadline-ok", "bg-deadline-ok/12"],
-  ])("is %s", (_name, days, text, bg) => {
+    ["urgent (red fill) when under 3 days", 1.5, "urgent", ["bg-red", "text-white"]],
+    ["urgent just before the 3-day boundary", 2.9, "urgent", ["bg-red", "text-white"]],
+    ["soon (outline + blinking dot) from 3 to under 7 days", 3.1, "soon", ["border-fg", "text-fg"]],
+    ["soon at 6.5 days", 6.5, "soon", ["border-fg", "text-fg"]],
+    ["ok (plain outline) at 7 days and beyond", 7.2, "ok", ["border-line-strong", "text-fg"]],
+    ["ok far out", 40, "ok", ["border-line-strong", "text-fg"]],
+  ])("is %s", (_name, days, level, classes) => {
     const { card } = renderCard({ deadline: inDays(days) });
     const el = badge(card);
-    expect(el).toHaveClass(text, bg);
+    expect(el).toHaveAttribute("data-level", level);
+    expect(el).toHaveClass(...(classes as string[]));
     expect(el).toHaveTextContent(/left$/);
+    // only the urgent badge is red; only the soon badge blinks
+    expect(el.className.includes("bg-red")).toBe(level === "urgent");
+    expect(!!el.querySelector(".animate-blink")).toBe(level === "soon");
   });
 
-  it("is grey 'Rolling' when there is no deadline", () => {
+  it("is a dotted-outline 'Rolling' when there is no deadline", () => {
     const { card } = renderCard({ deadline: null, deadline_source: "none" });
     const el = within(card).getByLabelText("Rolling deadline");
     expect(el).toHaveTextContent("Rolling");
-    expect(el).toHaveClass("text-fg-muted", "bg-white/5");
-    expect(el.className).not.toMatch(/deadline-(urgent|soon|ok)/);
+    expect(el).toHaveAttribute("data-level", "rolling");
+    expect(el).toHaveClass("border-dotted", "text-fg-muted");
+    expect(el.className).not.toMatch(/bg-red/);
   });
 
   it("says Closed for a past deadline", () => {
     const { card } = renderCard({ deadline: inDays(-1) });
     expect(badge(card)).toHaveTextContent("Closed");
+    expect(badge(card)).toHaveAttribute("data-level", "expired");
     expect(badge(card)).toHaveClass("text-fg-subtle");
   });
 

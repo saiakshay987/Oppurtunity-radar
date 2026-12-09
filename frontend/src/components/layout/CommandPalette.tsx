@@ -4,15 +4,16 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, USE_MOCKS, useOpportunities } from "@/api/client";
 import { useDrawerId } from "@/hooks/useDrawerId";
+import { TypeGlyph } from "../ui/TypeGlyph";
 import { buildIcs, downloadText } from "@/lib/ics";
 import { startRefresh } from "@/lib/refresh";
-import { TYPE_ICON, TYPE_STYLE } from "@/lib/meta";
 import { useUi } from "@/store/ui";
 import { NAV } from "./nav";
 
+// selected row = inverted (cmdk sets aria-selected on the highlighted item)
 const itemCls =
-  "flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm text-fg-muted aria-selected:bg-white/8 aria-selected:text-fg";
-const headingCls = "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-fg-subtle [&_[cmdk-group-heading]]:uppercase";
+  "group flex cursor-pointer items-center gap-3 px-3 py-2 text-[13px] text-fg-muted aria-selected:bg-fg aria-selected:text-bg";
+const headingCls = "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-[10.5px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-fg-subtle [&_[cmdk-group-heading]]:uppercase";
 
 /** Ctrl/⌘+K palette: jump to pages, any opportunity, or run quick actions.
  *  Lazy-loaded by <CommandPaletteHost/> (AppShell) the first time it opens - keeps cmdk off the startup path. */
@@ -51,21 +52,21 @@ export default function CommandPalette() {
       open={open}
       onOpenChange={setOpen}
       label="Command palette"
-      overlayClassName="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
-      contentClassName="glass-strong fixed top-[12vh] left-1/2 z-[61] w-[min(640px,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden rounded-2xl shadow-2xl"
+      overlayClassName="fixed inset-0 z-[60] bg-black/70"
+      contentClassName="fixed top-[12vh] left-1/2 z-[61] w-[min(640px,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden border border-fg bg-bg text-fg"
     >
-      <div className="flex items-center gap-3 border-b border-line px-4">
-        <Search className="size-4 text-fg-subtle" aria-hidden />
+      <div className="flex items-center gap-3 border-b border-dotted border-line-strong px-4">
+        <Search className="size-4 text-fg-muted" aria-hidden />
         <Command.Input
           value={search}
           onValueChange={setSearch}
           placeholder="Jump to a page or opportunity…"
-          className="h-12 flex-1 bg-transparent text-sm text-fg placeholder:text-fg-subtle focus:outline-none"
+          className="h-12 flex-1 bg-transparent text-[13px] text-fg placeholder:text-fg-subtle focus:outline-none"
         />
-        <kbd className="tabular rounded border border-line-strong px-1.5 py-px text-[10px] text-fg-subtle">Esc</kbd>
+        <kbd className="tabular border border-line-strong px-1.5 py-px text-[10px] text-fg-subtle">Esc</kbd>
       </div>
       <Command.List className="thin-scrollbar max-h-[min(60vh,420px)] overflow-y-auto p-2">
-        <Command.Empty className="px-3 py-8 text-center text-sm text-fg-muted">Nothing matches that.</Command.Empty>
+        <Command.Empty className="px-3 py-8 text-center text-[13px] text-fg-muted">Nothing matches that.</Command.Empty>
 
         <Command.Group heading="Go to" className={headingCls}>
           {NAV.map(({ to, label, icon: Icon, keywords }) => (
@@ -88,7 +89,6 @@ export default function CommandPalette() {
         {items.length > 0 && (
           <Command.Group heading={search.trim() ? "Opportunities" : "Top matches"} className={headingCls}>
             {items.map((o) => {
-              const Icon = TYPE_ICON[o.type];
               return (
                 <Command.Item
                   key={o.id}
@@ -97,12 +97,12 @@ export default function CommandPalette() {
                   onSelect={run(() => openDrawer(o.id))}
                   className={itemCls}
                 >
-                  <Icon className={`size-4 shrink-0 ${TYPE_STYLE[o.type].text}`} aria-hidden />
+                  <TypeGlyph type={o.type} className="size-2.5" />
                   <span className="min-w-0 flex-1 truncate">
-                    <span className="text-fg">{o.title}</span> <span className="text-fg-subtle">· {o.org}</span>
+                    <span className="font-bold text-fg group-aria-selected:text-bg">{o.title}</span> <span className="text-fg-subtle group-aria-selected:text-bg">· {o.org}</span>
                   </span>
-                  <span className="tabular text-xs text-fg-subtle">{o.match.score}</span>
-                  <CornerDownLeft className="hidden size-3.5 text-fg-subtle aria-selected:block" aria-hidden />
+                  <span className="dm text-[15px]">{o.match.score}</span>
+                  <CornerDownLeft className="hidden size-3.5 group-aria-selected:block" aria-hidden />
                 </Command.Item>
               );
             })}

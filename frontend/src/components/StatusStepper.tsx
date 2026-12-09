@@ -2,7 +2,8 @@ import { Check } from "lucide-react";
 import type { Status } from "@/api/types";
 import { PIPELINE, STATUS_SHORT } from "@/lib/meta";
 
-/** Clickable progress stepper: New → Saved → Applied → OA → Interview → Offer. */
+/** Clickable progress stepper: New → Saved → Applied → OA → Interview → Offer.
+ *  Done steps are outlined with a check, the current step is filled and carries the red "selected" dot. */
 export function StatusStepper({ value, onChange }: { value: Status; onChange: (s: Status) => void }) {
   const idx = PIPELINE.indexOf(value);
   const offPath = idx === -1; // rejected / hidden
@@ -16,7 +17,7 @@ export function StatusStepper({ value, onChange }: { value: Status; onChange: (s
             {i > 0 && (
               <span
                 aria-hidden
-                className={`absolute top-3.5 right-1/2 h-px w-full ${done || current ? "bg-accent-gradient" : "bg-line-strong"}`}
+                className={`absolute top-3.5 right-1/2 w-full border-t border-dotted ${done || current ? "border-fg" : "border-line-strong"}`}
               />
             )}
             <button
@@ -24,17 +25,14 @@ export function StatusStepper({ value, onChange }: { value: Status; onChange: (s
               onClick={() => onChange(s)}
               aria-current={current ? "step" : undefined}
               aria-label={`Set status to ${STATUS_SHORT[s]}`}
-              className={`relative z-10 grid size-7 place-items-center rounded-full border text-[11px] font-semibold transition-all ${
-                current
-                  ? "bg-accent-gradient border-transparent text-white shadow-[0_0_16px_rgb(139_92_246/0.6)]"
-                  : done
-                    ? "border-hackathon/50 bg-hackathon/20 text-hackathon"
-                    : "border-line-strong bg-surface text-fg-subtle hover:text-fg"
+              className={`tabular relative z-10 grid size-7 place-items-center border text-[11px] font-bold hover:bg-fg hover:text-bg ${
+                current ? "border-fg bg-fg text-bg" : done ? "border-fg bg-bg text-fg" : "border-line-strong bg-bg text-fg-subtle"
               }`}
             >
               {done ? <Check className="size-3.5" aria-hidden /> : i + 1}
+              {current && <span aria-hidden className="absolute -top-1 -right-1 size-2 rounded-full bg-red" />}
             </button>
-            <span className={`mt-1.5 text-[10.5px] ${current ? "font-semibold text-fg" : "text-fg-subtle"}`}>
+            <span className={`caps mt-2 text-[9px] tracking-[0.04em] sm:text-[10px] ${current ? "font-bold text-fg" : "text-fg-subtle"}`}>
               {STATUS_SHORT[s]}
             </span>
           </li>

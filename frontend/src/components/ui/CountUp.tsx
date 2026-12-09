@@ -1,8 +1,9 @@
 import { animate, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { stepEase } from "@/lib/motion";
 
-/** Animates an integer from its previous value to `value`. Instant under reduced motion. */
-export function CountUp({ value, duration = 1 }: { value: number; duration?: number }) {
+/** Counts an integer from its previous value to `value` in ~12 discrete steps (mechanical, like a counter). Instant under reduced motion. */
+export function CountUp({ value, duration = 0.6 }: { value: number; duration?: number }) {
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(reduce ? value : 0);
   const from = useRef(0);
@@ -15,7 +16,7 @@ export function CountUp({ value, duration = 1 }: { value: number; duration?: num
     }
     const controls = animate(from.current, value, {
       duration,
-      ease: "easeOut",
+      ease: stepEase(12),
       onUpdate: (v) => setShown(Math.round(v)),
       onComplete: () => {
         from.current = value;

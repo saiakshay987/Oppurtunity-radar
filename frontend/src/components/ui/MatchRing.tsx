@@ -1,50 +1,50 @@
-import { useId, type CSSProperties } from "react";
+const DOTS = 20;
 
-/** Circular 0-100 match score with a violet -> cyan arc.
- *  The arc draws in with a CSS keyframe (no JS per frame; the global reduced-motion rule makes it instant)
- *  and later score changes ease via a CSS transition. */
-export function MatchRing({ score, size = 44, stroke = 4 }: { score: number; size?: number; stroke?: number }) {
-  const gid = useId();
-  const r = (size - stroke) / 2;
-  const c = 2 * Math.PI * r;
+/** Match score 0-100 as dots, number in the dot-matrix font.
+ *  Large (>= 40 px): a ring of 20 dots, filled clockwise from the top (score / 5 dots).
+ *  Compact (< 40 px): a 10-dot bar (score / 10 dots) with the number beside it.
+ *  Dots appear in a stepped reveal (CSS; instant under reduced motion). */
+export function MatchRing({ score, size = 44 }: { score: number; size?: number }) {
   const pct = Math.max(0, Math.min(100, score)) / 100;
-  const dim = score < 40;
-  const offset = c * (1 - pct);
+  const label = `Match score ${score} out of 100`;
+
+  if (size < 40) {
+    const lit = Math.round(pct * 10);
+    return (
+      <div className="flex shrink-0 items-center gap-2" role="img" aria-label={label} title={`Match score ${score}/100`}>
+        <span className="flex gap-[3px]" aria-hidden>
+          {Array.from({ length: 10 }, (_, i) => (
+            <span key={i} style={{ "--i": i } as React.CSSProperties} className={`dot-in size-1.5 rounded-full ${i < lit ? "bg-fg" : "bg-line-strong"}`} />
+          ))}
+        </span>
+        <span className="dm min-w-[2ch] text-right text-[16px]" style={{ fontWeight: 900 }} aria-hidden>
+          {score}
+        </span>
+      </div>
+    );
+  }
+
+  const lit = Math.round(pct * DOTS);
+  const r = size / 2 - 3;
+  const dotR = Math.max(1.3, size / 29);
   return (
-    <div
-      className="relative shrink-0"
-      style={{ width: size, height: size }}
-      role="img"
-      aria-label={`Match score ${score} out of 100`}
-      title={`Match score ${score}/100`}
-    >
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" aria-hidden>
-        <defs>
-          <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={dim ? "#6b7280" : "#8b5cf6"} />
-            <stop offset="100%" stopColor={dim ? "#9ca3af" : "#22d3ee"} />
-          </linearGradient>
-        </defs>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(255 255 255 / .09)" strokeWidth={stroke} />
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          fill="none"
-          stroke={`url(#${gid})`}
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={c}
-          strokeDashoffset={offset}
-          className="match-arc"
-          style={{ "--ring-c": c, "--ring-o": offset } as CSSProperties}
-        />
+    <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={label} title={`Match score ${score}/100`}>
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
+        {Array.from({ length: DOTS }, (_, i) => {
+          const a = (i / DOTS) * Math.PI * 2 - Math.PI / 2;
+          return (
+            <circle
+              key={i}
+              cx={size / 2 + Math.cos(a) * r}
+              cy={size / 2 + Math.sin(a) * r}
+              r={dotR}
+              className={`dot-in ${i < lit ? "fill-fg" : "fill-line-strong"}`}
+              style={{ "--i": i } as React.CSSProperties}
+            />
+          );
+        })}
       </svg>
-      <span
-        className="tabular absolute inset-0 grid place-items-center font-semibold text-fg"
-        style={{ fontSize: size * 0.3 }}
-        aria-hidden
-      >
+      <span className="dm absolute inset-0 grid place-items-center text-fg" style={{ fontSize: size * 0.36, fontWeight: 900 }} aria-hidden>
         {score}
       </span>
     </div>

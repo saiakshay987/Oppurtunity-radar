@@ -1,10 +1,12 @@
-import { CheckCircle2, FileText, Loader2, UploadCloud } from "lucide-react";
+import { Check, FileText } from "lucide-react";
 import { useRef, useState, type DragEvent, type KeyboardEvent } from "react";
 import { toast } from "sonner";
 import { ApiError, useUploadResume } from "@/api/client";
 import type { Profile } from "@/api/types";
 import { relative } from "@/lib/format";
 import { rescoreToast } from "@/lib/rescore";
+import { DotSpinner } from "./ui/DotSpinner";
+import { PixelArt } from "./ui/PixelArt";
 import { useQueryClient } from "@tanstack/react-query";
 
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -63,7 +65,7 @@ export function ResumeDropzone({ profile }: { profile: Profile }) {
         }}
         onDragLeave={() => setOver(false)}
         onDrop={onDrop}
-        className={`relative flex min-h-[168px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-4 py-6 text-center transition-colors ${over ? "border-hackathon bg-hackathon/10" : "border-line-strong bg-white/[0.02] hover:bg-white/5"}`}
+        className={`relative flex min-h-[184px] cursor-pointer flex-col items-center justify-center gap-2.5 border border-dashed px-4 py-6 text-center ${over ? "border-fg bg-fg text-bg" : "border-fg-subtle bg-bg hover:bg-fg hover:text-bg"}`}
       >
         <input
           ref={input}
@@ -78,42 +80,45 @@ export function ResumeDropzone({ profile }: { profile: Profile }) {
         />
         {busy ? (
           <div className="w-full max-w-xs">
-            <Loader2 className="mx-auto mb-3 size-7 animate-spin text-hackathon" aria-hidden />
-            <p className="text-sm font-medium">{pct < 100 ? "Uploading…" : "Extracting skills…"}</p>
+            <DotSpinner className="mx-auto mb-3" />
+            <p className="caps text-[11px] font-bold">{pct < 100 ? "Uploading…" : "Extracting skills…"}</p>
+            {/* segmented progress: 20 blocks */}
             <div
               role="progressbar"
               aria-label="Upload progress"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={pct}
-              className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10"
+              className="mt-3 flex gap-[3px]"
             >
-              <div className="bg-accent-gradient h-full rounded-full transition-[width] duration-200" style={{ width: `${pct}%` }} />
+              {Array.from({ length: 20 }, (_, i) => (
+                <span key={i} className={`h-2.5 flex-1 ${i < Math.round(pct / 5) ? "bg-current" : "border border-current opacity-40"}`} />
+              ))}
             </div>
-            <p className="tabular mt-1.5 text-xs text-fg-subtle">{pct}%</p>
+            <p className="dm mt-2 text-[20px]">{pct}%</p>
           </div>
         ) : (
           <>
-            <UploadCloud className={`size-8 ${over ? "text-hackathon" : "text-fg-muted"}`} aria-hidden />
-            <p className="text-sm font-medium">{over ? "Drop it!" : "Drag & drop your resume PDF"}</p>
-            <p className="text-xs text-fg-subtle">or click to browse · PDF up to 10 MB</p>
+            <PixelArt name="upload" cell={5} />
+            <p className="mt-1 text-[13px] font-bold">{over ? "Drop it!" : "Drag & drop your resume PDF"}</p>
+            <p className={`text-[12px] ${over ? "text-bg" : "text-fg-subtle"}`}>or click to browse · PDF up to 10 MB</p>
           </>
         )}
       </div>
 
       {profile.resume_filename && (
-        <div className="mt-3 flex items-start gap-3 rounded-xl border border-line bg-white/3 p-3">
+        <div className="mt-4 flex items-start gap-3 border border-line p-3">
           <FileText className="mt-0.5 size-5 shrink-0 text-fg-muted" aria-hidden />
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1.5 truncate text-sm font-medium">
+            <p className="flex items-center gap-1.5 truncate text-[13px] font-bold">
               {profile.resume_filename}
-              <CheckCircle2 className="size-3.5 shrink-0 text-deadline-ok" aria-label="Parsed" />
+              <Check className="size-3.5 shrink-0" aria-label="Parsed" />
             </p>
             {profile.resume_uploaded_at && (
-              <p className="text-xs text-fg-subtle">Uploaded {relative(profile.resume_uploaded_at)}</p>
+              <p className="text-[12px] text-fg-subtle">Uploaded {relative(profile.resume_uploaded_at)}</p>
             )}
             {profile.resume_text_preview && (
-              <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-fg-muted">{profile.resume_text_preview}</p>
+              <p className="mt-1.5 line-clamp-3 text-[12px] leading-relaxed text-fg-muted">{profile.resume_text_preview}</p>
             )}
           </div>
         </div>

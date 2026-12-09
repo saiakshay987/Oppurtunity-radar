@@ -7,7 +7,8 @@ export interface SegOption<T extends string> {
   title?: string;
 }
 
-/** Segmented control (single choice). Buttons with aria-pressed - keyboard friendly, no roving needed. */
+/** Segmented control (single choice). Buttons with aria-pressed: keyboard friendly, no roving needed.
+ *  The selected segment is inverted and carries the red "selected" dot. */
 export function Segmented<T extends string>({
   options,
   value,
@@ -22,26 +23,19 @@ export function Segmented<T extends string>({
   className?: string;
 }) {
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className={`no-scrollbar inline-flex max-w-full gap-0.5 overflow-x-auto rounded-xl border border-line bg-white/3 p-0.5 ${className}`}
-    >
-      {options.map((o) => {
-        const on = o.value === value;
-        return (
-          <button
-            key={o.value}
-            type="button"
-            aria-pressed={on}
-            title={o.title}
-            onClick={() => onChange(o.value)}
-            className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-[10px] px-3 text-xs font-medium whitespace-nowrap transition-[background-color,color,transform] active:scale-[0.97] ${on ? "bg-white/12 text-fg shadow-sm" : "text-fg-muted hover:text-fg"}`}
-          >
-            {o.label}
-          </button>
-        );
-      })}
+    <div role="group" aria-label={label} className={`no-scrollbar inline-flex max-w-full overflow-x-auto border border-line-strong ${className}`}>
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          aria-pressed={o.value === value}
+          title={o.title}
+          onClick={() => onChange(o.value)}
+          className="tog inline-flex h-8 shrink-0 items-center gap-1.5 border-r border-line-strong px-3 text-[11px] font-bold tracking-[0.08em] whitespace-nowrap text-fg-muted uppercase last:border-r-0 hover:bg-fg hover:text-bg aria-pressed:pr-4"
+        >
+          {o.label}
+        </button>
+      ))}
     </div>
   );
 }

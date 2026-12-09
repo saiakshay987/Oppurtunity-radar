@@ -141,12 +141,29 @@ LLM is **optional**: OpenAI-compatible endpoint via env `LLM_BASE_URL`, `LLM_API
 (works with Groq, Gemini's OpenAI-compat endpoint, OpenRouter, or local Ollama). If unset, skip it.
 
 ## UI direction
-Dark, modern "mission control" look. Near-black background (#07080c), glass panels
-(backdrop-blur, 1px white/8% borders), one accent gradient (electric violet → cyan),
-type colors: hackathon = violet, internship = cyan, job = blue, event = amber.
-Deadline badge: red < 3 days, amber < 7, green otherwise, grey "Rolling".
-Font: Inter for UI, JetBrains Mono for numbers/countdowns. Motion via framer-motion,
-respect `prefers-reduced-motion`. 3D must lazy-load and degrade to a 2D gradient if WebGL is unavailable.
+"Nothing OS / Nothing Phone" visual language: pixelated, dot-matrix, strictly black and white.
+Visual change only: routes, layout structure, behaviour, keyboard support and data flow are unchanged.
+- **Palette:** pure black `#000` background, white `#fff` text, greys only (`#111 #1a1a1a #333 #666 #999 #ccc`).
+  ONE accent, signal red `#D71921`, used ONLY for urgency (deadline < 3 days), the selected/active state dot, and error
+  states. No gradients, no glass, no blur, no shadows, no glow, no coloured type chips.
+- **Themes:** dark (default) and a white theme (white bg, black text, same red). Toggle in the top bar, persisted in
+  `localStorage` (try/catch). Everything comes from CSS variables behind the same Tailwind tokens (`bg-bg`, `text-fg`, `border-line`...).
+- **Shapes:** 1px solid borders (`#333` dark / `#ccc` light), square corners (radius 0) on cards, panels, inputs and buttons.
+  Pills and perfect circles only for chips and dots. Dense, grid-based layout with generous spacing between blocks.
+- **Type:** dot-matrix display font **Doto** for big numbers, headings, the logo and countdowns; **Space Mono** for body/UI text;
+  small-caps, letter-spaced section labels (`// CLOSING SOON`). Fonts are self-hosted via `@fontsource` (no Google Fonts links).
+- **Pixel texture:** faint dot-grid page background (24px pitch, ~6%), dotted dividers, blinking dot-grid skeletons, a 3x3
+  dot-matrix spinner, hover = invert (fg/bg swap), not glow.
+- **Type without colour:** hackathon = ◆, internship = ●, job = ■, event = ▲ (inline SVG glyph + text label, `TYPE_GLYPH` in `lib/theme.ts`).
+  Wherever colour used to be the only signal, use the glyph shape plus a text label.
+- **Match score:** segmented dot ring (or 10-dot bar when compact) with the number in Doto.
+- **Deadline badge:** < 3 days = red filled + white text; < 7 days = white outline + blinking dot; otherwise plain outline;
+  Rolling = dotted outline. Countdown digits in Doto. (The old red/amber/green rule is retired; `deadlineLevel()` still returns the same levels.)
+- **Motion:** stepped, mechanical (`steps()` easing, no springs, nothing softer than 150 ms). `prefers-reduced-motion` respected.
+- **Contrast:** WCAG AA (text >= 4.5:1) in both themes. Red `#D71921` is 4.05:1 on black, so it is never used for small text on
+  dark: red is a fill/dot/border colour, and error text is white/black with a red marker.
+- 3D (`frontend/src/three/**`, owned by the 3D agent) must lazy-load and degrade to a 2D fallback if WebGL is unavailable.
+  The dashboard desaturates the canvas with a CSS filter so it fits the palette.
 
 ## Definition of done (every agent)
 - Code type-checks (`npx tsc --noEmit`) / imports cleanly (`python -c "import app.main"`).

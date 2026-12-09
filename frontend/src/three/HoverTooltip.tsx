@@ -1,45 +1,83 @@
-// Tooltip anchored to a node in 3D space (owner: Agent D).
+// Tooltip anchored to a node in 3D space (owner: 3D agent).
+// Square, 1px-bordered mono box: no glass, no blur, no shadow. Countdown in the dot-matrix face (Doto) when it
+// is loaded, otherwise mono. Red is only a small square marker for items closing in < 3 days (never red text).
 import { Html } from "@react-three/drei";
-import { useMemo } from "react";
+import { useThree } from "@react-three/fiber";
+import { useMemo, type CSSProperties } from "react";
+import { Vector3 } from "three";
 import type { OpportunityWithMatch } from "@/api/types";
-import { TYPE_COLORS, deadlineLevel } from "@/lib/theme";
-import { formatCountdown } from "./format";
-
-const LEVEL_COLOR = {
-  urgent: "var(--color-deadline-urgent)",
-  soon: "var(--color-deadline-soon)",
-  ok: "var(--color-deadline-ok)",
-  rolling: "var(--color-deadline-rolling)",
-  expired: "var(--color-deadline-rolling)",
-} as const;
+import { COLORS, FONT_DOT, FONT_MONO, TYPE_LABEL } from "./constants";
+import { countdownParts } from "./format";
+import { TypeGlyph } from "./TypeGlyph";
 
 interface Props {
   item: OpportunityWithMatch;
   position: [number, number, number];
 }
 
+const WIDTH = 232;
+const GAP = 18;
+
+const box: CSSProperties = {
+  width: WIDTH,
+  background: COLORS.bg,
+  color: COLORS.fg,
+  border: `1px solid ${COLORS.fg}`,
+  borderRadius: 0,
+  padding: "8px 10px 9px",
+  fontFamily: FONT_MONO,
+  textAlign: "left",
+  boxShadow: "none",
+};
+const label: CSSProperties = { fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: COLORS.dim };
+
 export function HoverTooltip({ item, position }: Props) {
-  const { text, color } = useMemo(() => {
-    const now = Date.now();
-    return { text: formatCountdown(item.deadline, now), color: LEVEL_COLOR[deadlineLevel(item.deadline, now)] };
-  }, [item.deadline]);
+  const cd = useMemo(() => countdownParts(item.deadline, Date.now()), [item.deadline]);
+  const camera = useThree((s) => s.camera);
+  const canvasW = useThree((s) => s.size.width);
+  const canvasH = useThree((s) => s.size.height);
+  const w = Math.min(WIDTH, canvasW - 12);
+  // Beside the node, flipped to its left near the right edge, clamped inside the canvas; when it is too narrow
+  // for either side (phones) it sits above / below the node instead.
+  const transform = useMemo(() => {
+    const v = new Vector3(...position).project(camera);
+    const x = (v.x * 0.5 + 0.5) * canvasW;
+    const y = (0.5 - v.y * 0.5) * canvasH;
+    let left = x + GAP;
+    if (left + w > canvasW - 6) left = x - GAP - w;
+    left = Math.max(6, Math.min(left, canvasW - w - 6));
+    const overlapsNode = x > left - 10 && x < left + w + 10;
+    if (!overlapsNode) return `translate(${left - x}px, -50%)`;
+    return y > 150 ? `translate(${left - x}px, calc(-100% - 16px))` : `translate(${left - x}px, 16px)`;
+  }, [position, camera, canvasW, canvasH, w]);
 
   return (
     <Html position={position} zIndexRange={[40, 0]} style={{ pointerEvents: "none" }}>
-      <div
-        className="glass-strong w-56 -translate-y-1/2 translate-x-4 rounded-xl px-3 py-2.5 text-left shadow-lg"
-        style={{ borderColor: `${TYPE_COLORS[item.type]}55` }}
-        role="tooltip"
-      >
-        <div className="mb-1 flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider" style={{ color: TYPE_COLORS[item.type] }}>
-          <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: TYPE_COLORS[item.type], boxShadow: `0 0 8px ${TYPE_COLORS[item.type]}` }} />
-          {item.type}
-          <span className="tabular ml-auto text-fg-muted">{Math.round(item.match.score)}%</span>
+      <div role="tooltip" style={{ ...box, width: w, transform }}>
+        <div style={{ ...label, display: "flex", alignItems: "center", gap: 6, color: COLORS.fg }}>
+          <TypeGlyph type={item.type} size={10} />
+          <span>{TYPE_LABEL[item.type]}</span>
+          <span style={{ marginLeft: "auto", color: COLORS.dim }}>MATCH {Math.round(item.match.score)}</span>
         </div>
-        <div className="line-clamp-2 text-[13px] font-semibold leading-snug text-fg">{item.title}</div>
-        <div className="mt-0.5 truncate text-xs text-fg-muted">{item.org}</div>
-        <div className="tabular mt-1.5 text-[11px]" style={{ color }}>
-          {text}
+        <div
+          style={{
+            margin: "7px 0 3px",
+            fontSize: 12,
+            fontWeight: 700,
+            lineHeight: 1.3,
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+          }}
+        >
+          {item.title}
+        </div>
+        <div style={{ ...label, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.org}</div>
+        <div style={{ marginTop: 8, paddingTop: 7, borderTop: `1px dotted ${COLORS.line}`, display: "flex", alignItems: "baseline", gap: 8 }}>
+          {cd.urgent ? <span aria-hidden style={{ width: 6, height: 6, background: COLORS.red, alignSelf: "center" }} /> : null}
+          <span style={label}>{cd.label}</span>
+          <span style={{ marginLeft: "auto", fontFamily: FONT_DOT, fontSize: 18, lineHeight: 1, letterSpacing: "0.04em" }}>{cd.value}</span>
         </div>
       </div>
     </Html>

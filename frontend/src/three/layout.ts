@@ -1,4 +1,4 @@
-// Pure layout maths for the galaxy (owner: Agent D). No React, no WebGL: unit-testable.
+// Pure layout maths for the galaxy (owner: 3D agent). No React, no WebGL: unit-testable.
 import { Euler, Vector3 } from "three";
 import type { OpportunityWithMatch } from "@/api/types";
 import {
@@ -10,6 +10,9 @@ import {
   R_ROLLING_MIN,
   R_ROLLING_SPAN,
   TYPE_INDEX,
+  URGENT_DAYS,
+  NODE_SIZE_MIN,
+  NODE_SIZE_SPAN,
 } from "./constants";
 
 export interface GalaxyLayout {
@@ -20,11 +23,13 @@ export interface GalaxyLayout {
   positions: Float32Array;
   /** Node radius in world units. */
   sizes: Float32Array;
-  /** HDR brightness multiplier (0.32 .. 1.12). */
+  /** Luminance multiplier (0.32 .. 1.12); the dither pass clamps it to 0..1. */
   brightness: Float32Array;
   /** Index into TYPE_ORDER. */
   types: Uint8Array;
-  /** Stable random 0..1 per node (twinkle phase + intro stagger). */
+  /** 1 when the deadline is 0..URGENT_DAYS days away (red centre dot). */
+  urgent: Uint8Array;
+  /** Stable random 0..1 per node. */
   phases: Float32Array;
   indexById: Map<string, number>;
 }
@@ -60,7 +65,7 @@ export function radiusForDays(days: number): number {
 
 export function nodeSize(score: number): number {
   const s = clamp01(score / 100);
-  return 0.16 + 0.34 * Math.pow(s, 1.4);
+  return NODE_SIZE_MIN + NODE_SIZE_SPAN * Math.pow(s, 1.4);
 }
 
 export function nodeBrightness(score: number): number {
@@ -83,6 +88,7 @@ export function computeLayout(items: readonly OpportunityWithMatch[], now: numbe
   const brightness = new Float32Array(n);
   const types = new Uint8Array(n);
   const phases = new Float32Array(n);
+  const urgent = new Uint8Array(n);
   const indexById = new Map<string, number>();
 
   for (let i = 0; i < n; i++) {
@@ -95,6 +101,7 @@ export function computeLayout(items: readonly OpportunityWithMatch[], now: numbe
     phases[i] = rand();
 
     const days = daysUntil(it.deadline, now);
+    urgent[i] = days !== null && days >= 0 && days < URGENT_DAYS ? 1 : 0;
     const r = days === null ? R_ROLLING_MIN + rand() * R_ROLLING_SPAN : Math.max(R_MIN * 0.9, radiusForDays(days) + rJit);
     const thickness = 0.25 + 0.025 * r;
     _v.set(Math.cos(theta) * r, yRaw * 2 * thickness, Math.sin(theta) * r);
@@ -112,5 +119,5 @@ export function computeLayout(items: readonly OpportunityWithMatch[], now: numbe
     types[i] = TYPE_INDEX[it.type] ?? 0;
   }
 
-  return { count: n, items, positions, sizes, brightness, types, phases, indexById };
+  return { count: n, items, positions, sizes, brightness, types, urgent, phases, indexById };
 }

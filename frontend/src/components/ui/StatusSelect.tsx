@@ -3,18 +3,7 @@ import type { Status } from "@/api/types";
 import { STATUSES } from "@/api/types";
 import { STATUS_LABEL } from "@/lib/meta";
 
-const TONE: Record<Status, string> = {
-  new: "text-fg-muted",
-  saved: "text-fg",
-  applied: "text-job",
-  oa: "text-hackathon",
-  interview: "text-internship",
-  offer: "text-deadline-ok",
-  rejected: "text-deadline-urgent",
-  hidden: "text-fg-subtle",
-};
-
-/** Native select (best a11y + mobile UX) styled to match. */
+/** Native select (best a11y + mobile UX), styled square. Shows the current status as plain text. */
 export function StatusSelect({
   value,
   onChange,
@@ -32,7 +21,7 @@ export function StatusSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as Status)}
-        className={`h-8 cursor-pointer appearance-none rounded-lg border border-line bg-white/4 pr-7 pl-2.5 text-xs font-medium transition-colors hover:bg-white/8 ${TONE[value]}`}
+        className={`peer h-8 max-w-[10.5rem] cursor-pointer appearance-none border border-line-strong bg-bg pr-7 pl-2.5 text-[11px] font-bold tracking-[0.08em] uppercase hover:bg-fg hover:text-bg ${value === "new" || value === "hidden" ? "text-fg-subtle hover:text-bg" : "text-fg"}`}
       >
         {STATUSES.map((s) => (
           <option key={s} value={s}>
@@ -40,7 +29,7 @@ export function StatusSelect({
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-2 size-3.5 text-fg-subtle" aria-hidden />
+      <ChevronDown className="pointer-events-none absolute right-2 size-3.5 text-fg peer-hover:text-bg" aria-hidden />
     </label>
   );
 }

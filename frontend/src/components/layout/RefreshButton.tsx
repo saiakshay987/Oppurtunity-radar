@@ -5,6 +5,7 @@ import { useRefreshRun, useStats } from "@/api/client";
 import { relative } from "@/lib/format";
 import { startRefresh } from "@/lib/refresh";
 import { useUi } from "@/store/ui";
+import { DotSpinner } from "../ui/DotSpinner";
 
 const TOAST_ID = "refresh";
 
@@ -73,9 +74,9 @@ export function RefreshButton() {
       disabled={running}
       aria-busy={running}
       title={last ? `Last refreshed ${relative(last)}` : "Fetch the latest opportunities"}
-      className="relative inline-flex h-9 items-center gap-2 overflow-hidden rounded-xl border border-line-strong bg-white/5 px-3 text-sm font-medium transition-colors hover:bg-white/10 active:bg-white/14 disabled:opacity-90"
+      className="btn relative overflow-hidden px-3 disabled:opacity-100"
     >
-      <RefreshCw className={`size-4 ${running ? "animate-spin" : ""}`} aria-hidden />
+      {running ? <DotSpinner /> : <RefreshCw className="size-4" aria-hidden />}
       <span className="hidden sm:inline">
         {running ? (sources.length ? `Refreshing ${finished}/${sources.length}` : "Starting…") : "Refresh"}
       </span>
@@ -83,7 +84,7 @@ export function RefreshButton() {
       {running && (
         <span
           aria-hidden
-          className="bg-accent-gradient absolute inset-x-0 bottom-0 h-0.5 origin-left transition-transform duration-500"
+          className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-fg transition-transform duration-150 ease-[steps(4,end)]"
           style={{ transform: `scaleX(${Math.max(0.06, pct / 100)})` }}
         />
       )}

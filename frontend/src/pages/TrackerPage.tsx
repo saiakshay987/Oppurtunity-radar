@@ -14,7 +14,6 @@ import {
   type DragEndEvent,
   type DragStartEvent,
 } from "@dnd-kit/core";
-import { Kanban } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useOpportunities } from "@/api/client";
@@ -40,19 +39,20 @@ function Section({ status, items }: { status: Status; items: OpportunityWithMatc
     <section
       ref={setNodeRef}
       aria-label={`${col.title}, ${items.length} items`}
-      className={`flex min-h-[140px] flex-1 flex-col rounded-2xl border p-2.5 transition-colors ${isOver ? "border-hackathon/50 bg-hackathon/8" : "border-line bg-white/[0.02]"}`}
+      className={`flex min-h-[140px] flex-1 flex-col border p-2.5 ${isOver ? "border-fg bg-surface" : "border-line bg-bg"}`}
     >
-      <header className="mb-2.5 flex items-center gap-2 px-1">
-        <span className={`size-2 rounded-full ${col.tone}`} aria-hidden />
-        <h2 className="text-sm font-semibold">{col.title}</h2>
-        <span className="tabular ml-auto rounded-full bg-white/8 px-2 py-px text-[11px] text-fg-muted">{items.length}</span>
+      <header className="mb-3 flex items-center gap-2 border-b border-dotted border-line-strong px-1 pb-2.5">
+        {/* hollow dot normally; the red "active" dot while a card is dragged over this column */}
+        <span className={`size-2 shrink-0 rounded-full ${isOver ? "bg-red" : "border border-fg-subtle"}`} aria-hidden />
+        <h2 className="caps slashes text-[11px] font-bold">{col.title}</h2>
+        <span className="dm ml-auto text-[20px]">{items.length}</span>
       </header>
       <div className="flex flex-1 flex-col gap-2.5">
         {items.map((o) => (
           <KanbanCard key={o.id} item={o} />
         ))}
         {items.length === 0 && (
-          <p className="grid flex-1 place-items-center rounded-xl border border-dashed border-line px-3 py-6 text-center text-xs text-fg-subtle">
+          <p className="grid flex-1 place-items-center border border-dashed border-line-strong px-3 py-6 text-center text-[11.5px] text-fg-subtle">
             Drop here · {col.hint}
           </p>
         )}
@@ -110,9 +110,9 @@ export default function TrackerPage() {
       {q.isError ? (
         <ErrorState error={q.error} onRetry={() => void q.refetch()} />
       ) : q.isLoading ? (
-        <div className="grid auto-cols-[minmax(240px,1fr)] grid-flow-col gap-3 overflow-hidden">
+        <div className="grid auto-cols-[minmax(240px,1fr)] grid-flow-col gap-4 overflow-hidden">
           {LANES.map((l) => (
-            <div key={l.join()} className="skeleton h-72 rounded-2xl" />
+            <div key={l.join()} className="skeleton h-72" />
           ))}
         </div>
       ) : (
@@ -120,11 +120,11 @@ export default function TrackerPage() {
           {tracked === 0 && (
             <div className="mb-5">
               <EmptyState
-                icon={<Kanban className="size-8" />}
+                art="board"
                 title="Your board is empty"
                 body="Save opportunities from the feed and they'll land in the first column."
                 action={
-                  <Link to="/feed" className="bg-accent-gradient inline-flex h-9 items-center rounded-lg px-4 text-sm font-semibold text-white">
+                  <Link to="/feed" className="btn-solid">
                     Browse the feed
                   </Link>
                 }
@@ -149,7 +149,7 @@ export default function TrackerPage() {
               ))}
             </div>
             <DragOverlay dropAnimation={{ duration: 180 }}>
-              {active ? <KanbanCardView item={active} className="rotate-2 border-hackathon/40! shadow-2xl" /> : null}
+              {active ? <KanbanCardView item={active} className="border-fg! bg-surface!" /> : null}
             </DragOverlay>
           </DndContext>
         </>

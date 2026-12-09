@@ -1,4 +1,4 @@
-// Environment detection + small hooks (owner: Agent D).
+// Environment detection + small hooks (owner: 3D agent).
 import { useEffect, useState, useSyncExternalStore, type RefObject } from "react";
 
 let webglCache: boolean | undefined;

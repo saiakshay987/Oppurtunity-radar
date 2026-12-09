@@ -1,4 +1,4 @@
-// Scene graph + interaction (hover, click, camera, auto-rotate) (owner: Agent D).
+// Scene graph + interaction (hover, click, camera, auto-rotate) (owner: 3D agent).
 import { CameraControls } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -8,16 +8,19 @@ import { Core } from "./Core";
 import { HoverTooltip } from "./HoverTooltip";
 import { Nodes } from "./Nodes";
 import { Rings } from "./Rings";
-import { SelectionRing } from "./SelectionRing";
 import { Starfield } from "./Starfield";
 import { DEFAULT_CAMERA, MAX_DISTANCE, MIN_DISTANCE, TYPE_INDEX } from "./constants";
 import type { GalaxyLayout } from "./layout";
 import { pickNode } from "./picking";
+import { usePixel } from "./pixelContext";
 
 const IDLE_BEFORE_ROTATE_MS = 2500;
 const AUTO_ROTATE_RAD_PER_S = 0.05;
 const CLICK_MAX_MOVE_PX = 6;
 const CLICK_MAX_MS = 600;
+/** Quantised snap at the end of a camera glide: fractions of the final distance, applied in discrete jumps. */
+const SETTLE_STEPS = [0.03, -0.022, 0.012, 0] as const;
+const SETTLE_STEP_MS = 70;
 
 interface Props {
   layout: GalaxyLayout;
@@ -36,6 +39,7 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   const invalidate = useThree((s) => s.invalidate);
+  const pixel = usePixel();
 
   const controls = useRef<CameraControls>(null);
   const intro = useRef(reducedMotion ? 1 : 0);
@@ -62,9 +66,9 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
     (x: number, y: number) => {
       if (intro.current < 0.98) return -1;
       const { layout: l, size: s } = live.current;
-      return pickNode(l, camera, s.width, s.height, x, y, isActive);
+      return pickNode(l, camera, s.width, s.height, x, y, isActive, pixel.grid.current.cellCss);
     },
-    [camera, isActive],
+    [camera, isActive, pixel],
   );
 
   const setHoverIdx = useCallback((idx: number) => {
@@ -75,18 +79,59 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
   }, [invalidate]);
 
   // ---- camera moves -------------------------------------------------------------------------
+  // Glides stay smooth (they are UX); when one ends the camera does a short quantised snap (3 stepped jumps).
+  const moveToken = useRef(0);
+  const settleTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(settleTimer.current), []);
+
+  const settle = useCallback(
+    (token: number) => {
+      const c = controls.current;
+      if (!c || live.current.reducedMotion) return;
+      const d0 = c.distance;
+      let i = 0;
+      const tick = () => {
+        if (token !== moveToken.current || interacting.current || !controls.current) return;
+        void c.dollyTo(d0 * (1 - SETTLE_STEPS[i]!), false);
+        invalidate();
+        if (++i < SETTLE_STEPS.length) settleTimer.current = window.setTimeout(tick, SETTLE_STEP_MS);
+      };
+      tick();
+    },
+    [invalidate],
+  );
+
+  const glideTo = useCallback(
+    (c: CameraControls, pos: readonly [number, number, number], target: readonly [number, number, number]) => {
+      const animate = !live.current.reducedMotion;
+      const token = ++moveToken.current;
+      window.clearTimeout(settleTimer.current);
+      const done = c.setLookAt(pos[0], pos[1], pos[2], target[0], target[1], target[2], animate);
+      if (animate) void done.then(() => settle(token));
+    },
+    [settle],
+  );
+
   const flyToOverview = useCallback((animate: boolean) => {
     const c = controls.current;
     if (!c) return;
     const p = DEFAULT_CAMERA.position;
     const t = DEFAULT_CAMERA.target;
-    void c.setLookAt(p[0], p[1], p[2], t[0], t[1], t[2], animate && !live.current.reducedMotion);
+    // Narrow / portrait canvases need the camera further back to keep the whole galaxy in view.
+    const { width, height } = live.current.size;
+    const k = Math.min(1.7, Math.max(1, 1.3 / Math.max(0.2, width / Math.max(1, height))));
+    const pos = [t[0] + (p[0] - t[0]) * k, t[1] + (p[1] - t[1]) * k, t[2] + (p[2] - t[2]) * k] as const;
+    if (animate) glideTo(c, pos, t);
+    else {
+      moveToken.current++;
+      void c.setLookAt(pos[0], pos[1], pos[2], t[0], t[1], t[2], false);
+    }
     focusedId.current = null;
-  }, []);
+  }, [glideTo]);
 
   const flyToNode = useCallback((idx: number) => {
     const c = controls.current;
-    const { layout: l, reducedMotion: rm } = live.current;
+    const { layout: l } = live.current;
     if (!c || idx < 0 || idx >= l.count) return;
     const x = l.positions[idx * 3]!;
     const y = l.positions[idx * 3 + 1]!;
@@ -95,9 +140,9 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
     const dir = new Vector3(x, y, z);
     if (dir.lengthSq() < 1e-4) dir.set(0, 0, 1);
     dir.normalize().multiplyScalar(8.5);
-    void c.setLookAt(x + dir.x, y + dir.y + 2.5, z + dir.z, x, y, z, !rm);
+    glideTo(c, [x + dir.x, y + dir.y + 2.5, z + dir.z], [x, y, z]);
     focusedId.current = l.items[idx]!.id;
-  }, []);
+  }, [glideTo]);
 
   // Initial camera: dolly in from far away (or jump when reduced motion is on).
   useEffect(() => {
@@ -249,9 +294,8 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
       />
       <Starfield reducedMotion={reducedMotion} />
       <Rings />
-      <Core reducedMotion={reducedMotion} />
+      <Core />
       <Nodes layout={layout} filterType={filterType} hoverIdx={hover} selectedIdx={selectedIdx} intro={intro} reducedMotion={reducedMotion} />
-      <SelectionRing layout={layout} selectedIdx={selectedIdx} intro={intro} reducedMotion={reducedMotion} />
       {hovered && hoverPos ? <HoverTooltip item={hovered} position={hoverPos} /> : null}
     </>
   );

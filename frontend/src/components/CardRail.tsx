@@ -25,7 +25,7 @@ export function CardRail({ children, label }: { children: ReactNode; label: stri
   }, [measure, children]);
 
   const btn =
-    "glass-strong absolute top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full text-fg-muted shadow-lg transition-opacity hover:text-fg md:grid";
+    "btn absolute top-1/2 z-10 hidden size-9 -translate-y-1/2 place-items-center bg-bg px-0 md:grid";
   return (
     <div className="relative">
       <button

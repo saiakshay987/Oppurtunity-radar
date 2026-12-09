@@ -9,23 +9,26 @@ import { CardSkeleton } from "@/components/CardSkeleton";
 import { OpportunityCard } from "@/components/OpportunityCard";
 import { StatTile } from "@/components/StatTile";
 import { CountUp } from "@/components/ui/CountUp";
+import { TypeGlyph } from "@/components/ui/TypeGlyph";
 import { EmptyState, ErrorState } from "@/components/ui/States";
 import { useDrawerId } from "@/hooks/useDrawerId";
 import { useIdleReady } from "@/hooks/useIdleReady";
 import { relative } from "@/lib/format";
-import { TYPE_LABEL_PLURAL, TYPE_STYLE } from "@/lib/meta";
+import { TYPE_LABEL_PLURAL } from "@/lib/meta";
 
 // three.js stays out of the main bundle; owned by Agent D.
 const OpportunityGalaxy = lazy(() => import("@/three").then((m) => ({ default: m.OpportunityGalaxy })));
 
 function GalaxyFallback() {
+  // 2D fallback: black screen with a dot grid (no WebGL needed)
   return (
     <div
       aria-hidden
-      className="absolute inset-0"
+      className="absolute inset-0 bg-bg"
       style={{
-        background:
-          "radial-gradient(ellipse at 30% 40%, rgb(139 92 246 / .28), transparent 60%), radial-gradient(ellipse at 72% 62%, rgb(34 211 238 / .2), transparent 55%), #07080c",
+        backgroundImage: "radial-gradient(circle, rgb(255 255 255 / .22) 1px, transparent 1.5px)",
+        backgroundSize: "14px 14px",
+        backgroundPosition: "7px 7px",
       }}
     />
   );
@@ -65,17 +68,19 @@ export default function HomePage() {
   const s = stats.data;
 
   return (
-    <div className="space-y-8">
-      {/* ---- hero / galaxy */}
+    <div className="space-y-12">
+      {/* ---- hero / galaxy: a black "screen" in both themes (data-theme=dark scopes the dark tokens) */}
       <section
         aria-label="Opportunity galaxy"
-        className="relative h-[420px] overflow-hidden rounded-3xl border border-line sm:h-[440px]"
+        data-theme="dark"
+        className="relative h-[440px] overflow-hidden border border-line-strong bg-bg text-fg sm:h-[460px]"
       >
         <GalaxyBoundary>
           <Suspense fallback={<GalaxyFallback />}>
             {galaxyItems && idle ? (
-              // fades in over the 2D gradient; the section already draws the border, so drop the galaxy's own
-              <div className="animate-fade-in absolute inset-0 [&>div]:rounded-none [&>div]:border-0">
+              // fades in over the 2D fallback; the section already draws the border, so drop the galaxy's own.
+              // The canvas is desaturated with a CSS filter so the scene sits inside the black-and-white palette.
+              <div className="animate-fade-in absolute inset-0 grayscale [&>div]:rounded-none [&>div]:border-0">
                 <OpportunityGalaxy items={galaxyItems} selectedId={selectedId ?? undefined} onSelect={open} filterType={filterType} />
               </div>
             ) : (
@@ -84,27 +89,25 @@ export default function HomePage() {
           </Suspense>
         </GalaxyBoundary>
 
-        <div className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-bg from-10% via-bg/45 via-45% to-bg/20 p-5 sm:from-bg/90 sm:via-transparent sm:to-bg/30 sm:p-7">
+        <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-3 sm:p-5">
           <div className="flex items-start justify-between gap-3">
-            <p className="glass rounded-full px-3 py-1 text-[11px] font-medium tracking-[0.18em] text-fg-muted uppercase">
-              Mission control
-            </p>
+            <p className="caps slashes border border-line-strong bg-bg px-2.5 py-1 text-[11px] font-bold text-fg">Mission control</p>
             {s?.last_refresh_at && (
-              <p className="tabular glass mr-6 hidden rounded-full px-3 py-1 text-[11px] text-fg-muted sm:block">
+              <p className="tabular mr-10 hidden border border-line-strong bg-bg px-2.5 py-1 text-[11px] text-fg-muted sm:block">
                 synced {relative(s.last_refresh_at)}
               </p>
             )}
           </div>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                <span className="text-accent-gradient">{total === undefined ? "—" : <CountUp value={total} />}</span> opportunities in orbit
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="max-w-xl border border-line-strong bg-bg p-4">
+              <h1 className="dm text-[26px] tracking-wide uppercase sm:text-[36px]">
+                {total === undefined ? "—" : <CountUp value={total} />} opportunities in orbit
               </h1>
-              <p className="mt-1.5 max-w-md text-sm text-fg-muted">
+              <p className="mt-3 max-w-md text-[12px] text-fg-muted">
                 Ranked against your resume, GitHub and preferences. Click a star to open it.
               </p>
             </div>
-            <div className="pointer-events-auto flex flex-wrap gap-1.5" role="group" aria-label="Filter galaxy by type">
+            <div className="pointer-events-auto flex flex-wrap gap-1.5 bg-bg p-1.5" role="group" aria-label="Filter galaxy by type">
               {OPP_TYPES.map((t) => {
                 const on = filterType === t;
                 return (
@@ -113,11 +116,11 @@ export default function HomePage() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => setFilterType(on ? undefined : t)}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur-xl transition-colors ${on ? `${TYPE_STYLE[t].bg} ${TYPE_STYLE[t].text} ${TYPE_STYLE[t].border}` : "border-line bg-white/5 text-fg-muted hover:text-fg"}`}
+                    className="btn tog h-8 rounded-full px-3 text-[10.5px] aria-pressed:pr-5"
                   >
-                    <span className={`size-2 rounded-full ${TYPE_STYLE[t].dot}`} aria-hidden />
+                    <TypeGlyph type={t} className="size-2" />
                     {TYPE_LABEL_PLURAL[t]}
-                    {s && <span className={`tabular ${on ? "opacity-80" : "text-fg-subtle"}`}>{s.by_type[t]}</span>}
+                    {s && <span className="tabular opacity-100">{s.by_type[t]}</span>}
                   </button>
                 );
               })}
@@ -127,20 +130,20 @@ export default function HomePage() {
       </section>
 
       {/* ---- stat tiles */}
-      <section aria-label="Stats" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatTile label="New today" value={s?.new_since_last_visit} hint="Fetched in the last 24h" icon={Inbox} to="/feed?sort=posted" tone="text-hackathon" loading={stats.isLoading} />
-        <StatTile label="Due this week" value={s?.due_this_week} hint="Deadlines in 7 days" icon={CalendarClock} to="/feed?due=7&sort=deadline" tone="text-deadline-soon" loading={stats.isLoading} />
-        <StatTile label="Applied" value={s?.by_status.applied} hint="Waiting to hear back" icon={Send} to="/tracker" tone="text-job" loading={stats.isLoading} />
-        <StatTile label="Interviews" value={s?.by_status.interview} hint="In the hot seat" icon={Users} to="/tracker" tone="text-internship" loading={stats.isLoading} />
+      <section aria-label="Stats" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <StatTile label="New today" value={s?.new_since_last_visit} hint="Fetched in the last 24h" icon={Inbox} to="/feed?sort=posted" loading={stats.isLoading} />
+        <StatTile label="Due this week" value={s?.due_this_week} hint="Deadlines in 7 days" icon={CalendarClock} to="/feed?due=7&sort=deadline" loading={stats.isLoading} />
+        <StatTile label="Applied" value={s?.by_status.applied} hint="Waiting to hear back" icon={Send} to="/tracker" loading={stats.isLoading} />
+        <StatTile label="Interviews" value={s?.by_status.interview} hint="In the hot seat" icon={Users} to="/tracker" loading={stats.isLoading} />
       </section>
 
       {/* ---- closing soon */}
       <section aria-labelledby="closing-h">
-        <div className="mb-3 flex items-end justify-between">
-          <h2 id="closing-h" className="text-lg font-semibold">
+        <div className="mb-5 flex items-end justify-between border-b border-dotted border-line-strong pb-2.5">
+          <h2 id="closing-h" className="caps slashes text-[12px] font-bold">
             Closing soon
           </h2>
-          <Link to="/feed?due=7&sort=deadline" className="text-sm text-fg-muted hover:text-fg">
+          <Link to="/feed?due=7&sort=deadline" className="caps text-[11px] text-fg-muted hover:bg-fg hover:text-bg">
             View all →
           </Link>
         </div>
@@ -161,17 +164,17 @@ export default function HomePage() {
             ))}
           </CardRail>
         ) : (
-          <EmptyState title="Nothing closing this week" body="Breathe. New deadlines will show up here as they get close." />
+          <EmptyState art="calendar" title="Nothing closing this week" body="Breathe. New deadlines will show up here as they get close." />
         )}
       </section>
 
       {/* ---- top matches */}
       <section aria-labelledby="top-h">
-        <div className="mb-3 flex items-end justify-between">
-          <h2 id="top-h" className="text-lg font-semibold">
+        <div className="mb-5 flex items-end justify-between border-b border-dotted border-line-strong pb-2.5">
+          <h2 id="top-h" className="caps slashes text-[12px] font-bold">
             Top matches
           </h2>
-          <Link to="/feed" className="text-sm text-fg-muted hover:text-fg">
+          <Link to="/feed" className="caps text-[11px] text-fg-muted hover:bg-fg hover:text-bg">
             Open feed →
           </Link>
         </div>
@@ -194,7 +197,7 @@ export default function HomePage() {
             title="No matches yet"
             body="Upload your resume and set preferences so OppRadar can rank things for you."
             action={
-              <Link to="/profile" className="bg-accent-gradient inline-flex h-9 items-center rounded-lg px-4 text-sm font-semibold text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.98]">
+              <Link to="/profile" className="btn-solid">
                 Set up profile
               </Link>
             }

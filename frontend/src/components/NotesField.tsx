@@ -1,8 +1,9 @@
-import { Check, Loader2 } from "lucide-react";
+import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ApiError, useUpdateState } from "@/api/client";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { DotSpinner } from "./ui/DotSpinner";
 
 /** Notes textarea with a debounced PATCH (700 ms) that also flushes when the drawer closes. */
 export function NotesField({ id, initial }: { id: string; initial: string }) {
@@ -43,18 +44,18 @@ export function NotesField({ id, initial }: { id: string; initial: string }) {
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between">
-        <label htmlFor={`notes-${id}`} className="text-xs font-medium tracking-wide text-fg-muted uppercase">
+        <label htmlFor={`notes-${id}`} className="caps slashes text-[11px] font-bold text-fg-muted">
           Notes
         </label>
-        <span className="flex items-center gap-1 text-[11px] text-fg-subtle" aria-live="polite">
+        <span className="caps flex items-center gap-1.5 text-[10.5px] text-fg-subtle" aria-live="polite">
           {phase === "saving" && (
             <>
-              <Loader2 className="size-3 animate-spin" aria-hidden /> Saving…
+              <DotSpinner /> Saving…
             </>
           )}
           {phase === "saved" && (
             <>
-              <Check className="size-3 text-deadline-ok" aria-hidden /> Saved
+              <Check className="size-3" aria-hidden /> Saved
             </>
           )}
         </span>
@@ -68,7 +69,7 @@ export function NotesField({ id, initial }: { id: string; initial: string }) {
         }}
         rows={4}
         placeholder="Referral contacts, interview prep, follow-ups…"
-        className="w-full resize-y rounded-xl border border-line bg-white/3 px-3 py-2.5 text-sm text-fg placeholder:text-fg-subtle field-focus focus:outline-none"
+        className="field-focus w-full resize-y px-3 py-2.5 text-[13px] text-fg placeholder:text-fg-subtle focus:outline-none"
       />
     </div>
   );

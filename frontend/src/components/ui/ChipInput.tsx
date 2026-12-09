@@ -48,20 +48,20 @@ export function ChipInput({
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-xs font-medium text-fg-muted">
+      <label htmlFor={id} className="caps mb-2 block text-[10.5px] font-bold text-fg-subtle">
         {label}
       </label>
       <div
-        className={`flex min-h-10 flex-wrap items-center gap-1.5 rounded-xl border bg-white/3 px-2 py-1.5 ${error ? "border-deadline-urgent/50" : "field-focus border-line"}`}
+        className={`flex min-h-10 flex-wrap items-center gap-1.5 px-2 py-1.5 ${error ? "border border-red bg-bg" : "field-focus"}`}
       >
         {value.map((v) => (
-          <span key={v} className="inline-flex items-center gap-1 rounded-full border border-line-strong bg-white/8 py-0.5 pr-1 pl-2.5 text-xs">
+          <span key={v} className="inline-flex items-center gap-1 rounded-full border border-line-strong py-0.5 pr-1 pl-2.5 text-[12px]">
             {v}
             <button
               type="button"
               onClick={() => onChange(value.filter((x) => x !== v))}
               aria-label={`Remove ${v}`}
-              className="grid size-4 place-items-center rounded-full text-fg-subtle hover:bg-white/15 hover:text-fg"
+              className="grid size-4 place-items-center rounded-full text-fg-subtle hover:bg-fg hover:text-bg"
             >
               <X className="size-3" aria-hidden />
             </button>
@@ -78,15 +78,16 @@ export function ChipInput({
           onBlur={() => draft && commit(draft)}
           placeholder={value.length ? "" : placeholder}
           aria-describedby={error ? `${id}-err` : hint ? `${id}-hint` : undefined}
-          className="min-w-[8ch] flex-1 bg-transparent px-1 py-0.5 text-sm placeholder:text-fg-subtle focus:outline-none"
+          className="min-w-[8ch] flex-1 bg-transparent px-1 py-0.5 text-[13px] placeholder:text-fg-subtle focus:outline-none"
         />
       </div>
       {error ? (
-        <p id={`${id}-err`} role="alert" className="mt-1 text-xs text-deadline-urgent">
+        <p id={`${id}-err`} role="alert" className="mt-1.5 flex items-center gap-1.5 text-[12px] text-fg">
+          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-red" />
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="mt-1 text-xs text-fg-subtle">
+        <p id={`${id}-hint`} className="mt-1.5 text-[12px] text-fg-subtle">
           {hint}
         </p>
       ) : null}

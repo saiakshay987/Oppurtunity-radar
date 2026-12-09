@@ -1,86 +1,312 @@
 @import "tailwindcss";
 
-/* ---- OppRadar theme tokens (CLAUDE.md "UI direction") ---------------------------------
-   Use as Tailwind utilities: bg-bg, bg-surface, text-fg-muted, border-line, text-hackathon,
-   bg-internship/15, font-mono, bg-accent-gradient (utility below), .glass, .glass-strong ... */
-@theme {
-  --color-bg: #07080c;
-  --color-surface: #0d0f16;
-  --color-surface-2: #141722;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-line-strong: rgb(255 255 255 / 0.14);
-  --color-fg: #e8eaf2;
-  --color-fg-muted: #9aa0b4;
-  --color-fg-subtle: #7d8399; /* was #5f6478 (3.4:1, fails AA); now ~5.2:1 on bg, ~4.7:1 on surface-2 */
+/* ---- OppRadar "Nothing" tokens (CLAUDE.md "UI direction") ------------------------------------
+   Black / white / greys + ONE signal red (#D71921: urgency, the selected-state dot, errors).
+   Every colour is a CSS variable, so the white theme is just a second set of values for the same
+   Tailwind tokens: bg-bg, bg-surface, text-fg, text-fg-muted, border-line, bg-red ...
+   `@theme static` keeps the variables on :root even when no utility reads them (they are overridden below). */
+@theme static {
+  --color-bg: #000;
+  --color-surface: #111;
+  --color-surface-2: #1a1a1a;
+  --color-line: #333;
+  --color-line-strong: #666;
+  --color-fg: #fff;
+  --color-fg-muted: #ccc;
+  --color-fg-subtle: #999;
+  --color-red: #d71921;
 
-  --color-accent-from: #8b5cf6; /* electric violet */
-  --color-accent-to: #22d3ee; /* cyan */
+  --font-sans: "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-mono: "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-display: "Doto Variable", "Doto", ui-monospace, Consolas, monospace;
 
-  /* opportunity types */
-  --color-hackathon: #a78bfa; /* violet */
-  --color-internship: #22d3ee; /* cyan */
-  --color-job: #60a5fa; /* blue */
-  --color-event: #fbbf24; /* amber */
-
-  /* deadline badges */
-  --color-deadline-urgent: #f43f5e; /* < 3 days */
-  --color-deadline-soon: #f59e0b; /* < 7 days */
-  --color-deadline-ok: #22c55e; /* otherwise */
-  --color-deadline-rolling: #6b7280; /* no deadline */
-
-  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
-
-  --radius-card: 1rem;
-  --shadow-glow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 8px 40px -12px rgb(139 92 246 / 0.35);
+  --radius-card: 0px;
 }
 
-@utility glass {
-  background-color: rgb(255 255 255 / 0.03);
+/* Dark is the default and also a scope: <section data-theme="dark"> stays dark inside the white theme (the galaxy "screen"). */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #000;
+  --color-surface: #111;
+  --color-surface-2: #1a1a1a;
+  --color-line: #333;
+  --color-line-strong: #666; /* 3.7:1 on black: input / button borders must be >= 3:1 */
+  --color-fg: #fff;
+  --color-fg-muted: #ccc;
+  --color-fg-subtle: #999; /* 6.9:1 on black, 6.1:1 on #1a1a1a */
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #fff;
+  --color-surface: #f4f4f4;
+  --color-surface-2: #e9e9e9;
+  --color-line: #ccc;
+  --color-line-strong: #888; /* 3.5:1 on white */
+  --color-fg: #000;
+  --color-fg-muted: #333;
+  --color-fg-subtle: #666; /* 5.7:1 on white, 4.9:1 on #e9e9e9 */
+}
+
+/* Invert-on-hover: swap the token set inside the element, so everything in it (borders, buttons, glyphs) flips together. */
+[data-theme="dark"] .flip:hover {
+  --color-bg: #fff;
+  --color-surface: #f4f4f4;
+  --color-surface-2: #e9e9e9;
+  --color-line: #ccc;
+  --color-line-strong: #888;
+  --color-fg: #000;
+  --color-fg-muted: #333;
+  --color-fg-subtle: #666;
+}
+[data-theme="light"] .flip:hover {
+  --color-bg: #000;
+  --color-surface: #111;
+  --color-surface-2: #1a1a1a;
+  --color-line: #333;
+  --color-line-strong: #666;
+  --color-fg: #fff;
+  --color-fg-muted: #ccc;
+  --color-fg-subtle: #999;
+}
+
+/* ---- surfaces ---------------------------------------------------------------------------- */
+@utility panel {
+  background-color: var(--color-bg);
   border: 1px solid var(--color-line);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
-
+@utility panel-2 {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+}
+/* kept for the 3D layer (tooltip, reset button): flat bordered surfaces, no blur */
+@utility glass {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-line);
+}
 @utility glass-strong {
-  background-color: rgb(13 15 22 / 0.72);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-line-strong);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-}
-
-@utility bg-accent-gradient {
-  background-image: linear-gradient(135deg, var(--color-accent-from), var(--color-accent-to));
-}
-
-@utility text-accent-gradient {
-  background-image: linear-gradient(135deg, var(--color-accent-from), var(--color-accent-to));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 @utility tabular {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+/* small-caps label: letter-spaced, uppercase */
+@utility caps {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* "// SECTION" label prefix, drawn in CSS so the DOM text stays clean */
+@utility slashes {
+  &::before {
+    content: "// ";
+  }
+}
+/* dot-matrix display type */
+@utility dm {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
 
+/* ---- controls ---------------------------------------------------------------------------- */
+/* Outlined square button; hover = invert */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--color-line-strong);
+  background-color: transparent;
+  color: var(--color-fg);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-fg);
+    border-color: var(--color-fg);
+    color: var(--color-bg);
+  }
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-fg-muted);
+    border-color: var(--color-fg-muted);
+    color: var(--color-bg);
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+/* Filled button (APPLY, primary CTAs) */
+@utility btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--color-fg);
+  background-color: var(--color-fg);
+  color: var(--color-bg);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  &:hover:not(:disabled) {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+  }
+  &:active:not(:disabled) {
+    background-color: var(--color-surface-2);
+    color: var(--color-fg);
+  }
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+/* Toggle: aria-pressed / aria-checked = inverted + a red dot in the corner (the "selected" dot) */
+@utility tog {
+  position: relative;
+  &[aria-pressed="true"],
+  &[aria-checked="true"] {
+    background-color: var(--color-fg);
+    border-color: var(--color-fg);
+    color: var(--color-bg);
+    &::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--color-red);
+    }
+  }
+}
+/* Text fields (and wrappers around a bare <input>): hover + focus-within, square, no glow */
+@utility field-focus {
+  border: 1px solid var(--color-line-strong);
+  background-color: var(--color-bg);
+  &:hover {
+    border-color: var(--color-fg-subtle);
+  }
+  &:focus-within {
+    border-color: var(--color-fg);
+    outline: 2px solid var(--color-fg);
+    outline-offset: 1px;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+/* Skeleton = blinking dot grid */
+@utility skeleton {
+  position: relative;
+  border: 1px solid var(--color-line);
+  background-image: radial-gradient(circle, var(--color-line-strong) 1px, transparent 1.6px);
+  background-size: 7px 7px;
+  background-position: 3px 3px;
+  animation: blink 1.2s steps(1) infinite;
+}
+
+/* dot-matrix spinner: 3x3 grid, the 8 outer dots chase around the ring */
+.dot-spinner {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 3px);
+  gap: 2px;
+  vertical-align: middle;
+}
+.dot-spinner > i {
+  display: block;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  opacity: 0.25;
+  animation: chase 0.8s steps(1) infinite;
+  animation-delay: calc(var(--i, 0) * 0.1s);
+}
+.dot-spinner > i.core {
+  opacity: 0.6;
+  animation: none;
+}
+@keyframes chase {
+  0% {
+    opacity: 1;
+  }
+  12.5%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+/* match ring dots: stepped reveal */
+.dot-in {
+  animation: dot-in 0.12s steps(1) backwards;
+  animation-delay: calc(var(--i, 0) * 18ms);
+}
+@keyframes dot-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@utility animate-blink {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@utility animate-fade-in {
+  animation: step-in 150ms steps(3) both;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- base -------------------------------------------------------------------------------- */
 @layer base {
   html {
-    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-bg text-fg font-sans antialiased;
+    font-size: 13px;
+    line-height: 1.5;
     min-height: 100vh;
-    background-image:
-      radial-gradient(1100px 520px at 12% -8%, rgb(139 92 246 / 0.10), transparent 60%),
-      radial-gradient(900px 480px at 100% 0%, rgb(34 211 238 / 0.06), transparent 55%);
-    background-attachment: fixed;
+    /* faint dot grid, 24px pitch, ~6% */
+    background-image: radial-gradient(circle at 12px 12px, color-mix(in srgb, var(--color-fg) 6%, transparent) 1px, transparent 1.4px);
+    background-size: 24px 24px;
   }
   :focus-visible {
-    outline: 2px solid rgb(167 139 250 / 0.95);
+    outline: 2px solid var(--color-fg);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 0;
   }
   button,
   a,
@@ -89,6 +315,7 @@
   textarea,
   [role="button"] {
     -webkit-tap-highlight-color: transparent;
+    border-radius: 0;
   }
   button {
     cursor: pointer;
@@ -96,12 +323,28 @@
   button:disabled {
     cursor: not-allowed;
   }
+  input,
+  select,
+  textarea {
+    color-scheme: inherit;
+  }
   select option {
-    background: #141722;
-    color: #e8eaf2;
+    background: var(--color-surface-2);
+    color: var(--color-fg);
   }
   ::selection {
-    background: rgb(139 92 246 / 0.35);
+    background: var(--color-fg);
+    color: var(--color-bg);
+  }
+  /* lucide icons: square caps and mitred joins read as "pixel" */
+  svg.lucide {
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
   }
 }
 
@@ -114,116 +357,79 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* ---- Components & helpers --------------------------------------------------------------- */
-/* Text fields (and wrappers around a bare <input>): one hover + focus treatment everywhere.
-   The 3px violet ring is the visible focus indicator (>= 3:1 against the near-black surface). */
-@utility field-focus {
-  transition:
-    border-color 150ms,
-    box-shadow 150ms;
-  &:hover {
-    border-color: var(--color-line-strong);
-  }
-  &:focus-within {
-    border-color: rgb(167 139 250 / 0.65);
-    box-shadow: 0 0 0 3px rgb(139 92 246 / 0.28);
+  .dot-spinner > i:not(.core) {
+    opacity: 0.6;
   }
 }
 
-@utility no-scrollbar {
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-@utility thin-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(255 255 255 / 0.16) transparent;
-}
-
-@utility skeleton {
-  position: relative;
-  overflow: hidden;
-  background-color: rgb(255 255 255 / 0.05);
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    transform: translateX(-100%);
-    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.07), transparent);
-    animation: shimmer 1.6s infinite;
-  }
-}
-
-/* <MatchRing/> arc: draw in on mount, ease on score change */
-.match-arc {
-  animation: ring-draw 900ms ease-out backwards; /* backwards: once done, the attribute value + transition take over */
-  transition: stroke-dashoffset 600ms ease-out;
-}
-@keyframes ring-draw {
-  from {
-    stroke-dashoffset: var(--ring-c);
-  }
-  to {
-    stroke-dashoffset: var(--ring-o);
-  }
-}
-
-@utility animate-fade-in {
-  animation: fade-in 600ms ease-out both;
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes shimmer {
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.45;
-    transform: scale(0.8);
-  }
-}
-
-/* range input styled to the accent */
+/* ---- range input: square thumb, solid fill ------------------------------------------------ */
 input[type="range"].range {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--color-accent-from), var(--color-accent-to));
+  height: 10px;
+  border: 1px solid var(--color-line-strong);
+  background-color: var(--color-bg);
+  background-image: linear-gradient(var(--color-fg), var(--color-fg));
   background-size: var(--fill, 0%) 100%;
   background-repeat: no-repeat;
-  background-color: rgb(255 255 255 / 0.12);
 }
 input[type="range"].range::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 999px;
-  background: #fff;
-  border: 2px solid var(--color-accent-from);
-  box-shadow: 0 0 12px rgb(139 92 246 / 0.6);
+  width: 10px;
+  height: 20px;
+  border: 2px solid var(--color-bg);
+  background: var(--color-fg);
+  outline: 1px solid var(--color-fg);
 }
 input[type="range"].range::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: #fff;
-  border: 2px solid var(--color-accent-from);
+  width: 6px;
+  height: 16px;
+  border: 2px solid var(--color-bg);
+  border-radius: 0;
+  background: var(--color-fg);
+  outline: 1px solid var(--color-fg);
+}
+
+/* cmdk group headings read as section labels */
+[cmdk-group-heading]::before {
+  content: "// ";
+}
+
+/* ---- sonner toasts ------------------------------------------------------------------------ */
+[data-sonner-toaster] {
+  --normal-bg: var(--color-bg);
+  --normal-text: var(--color-fg);
+  --normal-border: var(--color-line-strong);
+  --success-bg: var(--color-bg);
+  --success-text: var(--color-fg);
+  --success-border: var(--color-line-strong);
+  --error-bg: var(--color-bg);
+  --error-text: var(--color-fg);
+  --error-border: var(--color-red);
+  --border-radius: 0px;
+  font-family: var(--font-sans);
+}
+[data-sonner-toast] {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+[data-sonner-toast] [data-title] {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+[data-sonner-toast] [data-description] {
+  color: var(--color-fg-muted) !important;
+}
+[data-sonner-toast] [data-button] {
+  border-radius: 0 !important;
+  border: 1px solid var(--color-fg);
+  background: var(--color-fg) !important;
+  color: var(--color-bg) !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-sonner-toast][data-type="error"] [data-icon] {
+  color: var(--color-red);
 }

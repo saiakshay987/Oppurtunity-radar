@@ -1,15 +1,14 @@
-import { motion, useReducedMotion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CountUp } from "./ui/CountUp";
 
+/** Stat tile: a big dot-matrix number, a small-caps label. Hover = invert. */
 export function StatTile({
   label,
   value,
   hint,
   icon: Icon,
   to,
-  tone,
   loading,
 }: {
   label: string;
@@ -17,26 +16,18 @@ export function StatTile({
   hint: string;
   icon: LucideIcon;
   to: string;
-  tone: string; // tailwind text colour class
   loading?: boolean;
 }) {
-  const reduce = useReducedMotion();
   return (
-    <motion.div whileHover={reduce ? undefined : { y: -2 }} transition={{ duration: 0.15 }}>
-      <Link
-        to={to}
-        className="glass group relative flex h-full flex-col gap-2 overflow-hidden rounded-2xl p-4 transition-colors hover:border-line-strong"
-      >
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-medium tracking-wide text-fg-muted uppercase">{label}</span>
-          <Icon className={`size-4 ${tone}`} aria-hidden />
-        </div>
-        <div className="text-3xl leading-none font-semibold">
-          {loading || value === undefined ? <span className="skeleton block h-8 w-14 rounded" aria-label="Loading" /> : <CountUp value={value} />}
-        </div>
-        <p className="text-xs text-fg-subtle">{hint}</p>
-        <span aria-hidden className={`absolute -right-6 -bottom-6 size-20 rounded-full opacity-10 blur-2xl ${tone.replace("text-", "bg-")}`} />
-      </Link>
-    </motion.div>
+    <Link to={to} className="panel group flex h-full flex-col gap-3 p-4 hover:border-fg hover:bg-fg hover:text-bg">
+      <div className="flex items-center justify-between gap-2">
+        <span className="caps text-[10.5px] font-bold text-fg-muted group-hover:text-bg">{label}</span>
+        <Icon className="size-4 shrink-0" aria-hidden />
+      </div>
+      <div className="dm min-h-[48px] text-[48px]">
+        {loading || value === undefined ? <span className="skeleton block h-12 w-20" aria-label="Loading" /> : <CountUp value={value} />}
+      </div>
+      <p className="text-[11.5px] text-fg-subtle group-hover:text-bg">{hint}</p>
+    </Link>
   );
 }

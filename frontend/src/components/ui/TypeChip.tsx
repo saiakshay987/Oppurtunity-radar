@@ -1,14 +1,14 @@
 import type { OppType } from "@/api/types";
-import { TYPE_ICON, TYPE_LABEL, TYPE_STYLE } from "@/lib/meta";
+import { TYPE_LABEL } from "@/lib/meta";
+import { TypeGlyph } from "./TypeGlyph";
 
+/** Glyph + text label. No colour: the shape and the word carry the type. */
 export function TypeChip({ type, className = "" }: { type: OppType; className?: string }) {
-  const Icon = TYPE_ICON[type];
-  const s = TYPE_STYLE[type];
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${s.text} ${s.bg} ${s.border} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border border-line-strong px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.12em] text-fg uppercase ${className}`}
     >
-      <Icon className="size-3" aria-hidden />
+      <TypeGlyph type={type} />
       {TYPE_LABEL[type]}
     </span>
   );

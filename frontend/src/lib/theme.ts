@@ -1,18 +1,33 @@
 import type { OppType } from "@/api/types";
 
-/** Hex colors per type (match --color-* tokens in styles/index.css). Useful for 3D/canvas. */
+/**
+ * Per-type hex colours for canvas / 3D consumers. The UI is strictly black and white, so these are neutral
+ * greys, distinct enough to tell apart on black (the type is also spelled out as glyph + label in the UI).
+ */
 export const TYPE_COLORS: Record<OppType, string> = {
-  hackathon: "#a78bfa",
-  internship: "#22d3ee",
-  job: "#60a5fa",
-  event: "#fbbf24",
+  hackathon: "#ffffff",
+  internship: "#cccccc",
+  job: "#999999",
+  event: "#e6e6e6",
 };
 
-export const ACCENT = { from: "#8b5cf6", to: "#22d3ee" } as const;
+/** Type shapes: the only visual type signal besides the text label (no colour coding). */
+export const TYPE_GLYPH: Record<OppType, string> = {
+  hackathon: "◆",
+  internship: "●",
+  job: "■",
+  event: "▲",
+};
+
+/** Kept for API compatibility: the UI no longer has a gradient accent. */
+export const ACCENT = { from: "#ffffff", to: "#cccccc" } as const;
+
+/** Signal red: urgency, the selected-state dot and errors only. */
+export const RED = "#d71921";
 
 export type DeadlineLevel = "urgent" | "soon" | "ok" | "rolling" | "expired";
 
-/** Deadline badge rule from CLAUDE.md: red < 3 days, amber < 7, green otherwise, grey rolling. */
+/** Urgency levels from CLAUDE.md: < 3 days urgent (red fill), < 7 days soon (outline + blinking dot), otherwise ok; no date = rolling. */
 export function deadlineLevel(deadline: string | null, now: number = Date.now()): DeadlineLevel {
   if (!deadline) return "rolling";
   const days = (Date.parse(deadline) - now) / 86_400_000;

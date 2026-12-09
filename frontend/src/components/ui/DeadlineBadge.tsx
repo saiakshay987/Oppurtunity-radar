@@ -1,4 +1,4 @@
-import { Clock, Infinity as InfinityIcon } from "lucide-react";
+import { Infinity as InfinityIcon } from "lucide-react";
 import type { DeadlineSource } from "@/api/types";
 import { useNow } from "@/lib/clock";
 import { countdown, fullDate } from "@/lib/format";
@@ -15,7 +15,9 @@ interface Props {
   tipAlign?: "left" | "right";
 }
 
-/** Live countdown badge. Red <3d, amber <7d, green otherwise, grey Rolling. Exact date on hover/focus. */
+/** Live countdown badge (digits in the dot-matrix font).
+ *  < 3 days: red fill, white text. < 7 days: white outline + blinking dot. Otherwise a plain outline.
+ *  Rolling: dotted outline. Exact date on hover/focus. `data-level` exposes the level to tests and styling. */
 export function DeadlineBadge({ deadline, source = "explicit", className = "", compact = false, tipAlign = "left" }: Props) {
   const now = useNow();
   const level = deadlineLevel(deadline, now);
@@ -31,36 +33,36 @@ export function DeadlineBadge({ deadline, source = "explicit", className = "", c
     label = "Closed";
     tip = `Closed ${fullDate(deadline)}`;
   } else {
-    label = `${inferred ? "~" : ""}${countdown(deadline, now)}${compact ? "" : " left"}`;
+    label = `${inferred ? "~" : ""}${countdown(deadline, now)}`;
     tip = `${fullDate(deadline)}${inferred ? " (estimated)" : ""}`;
   }
+  const digits = !!deadline && level !== "expired";
 
   return (
     <span className={`group relative inline-flex ${className}`}>
       <span
         tabIndex={0}
-        aria-label={deadline ? `Deadline ${tip}, ${label}` : "Rolling deadline"}
-        className={`tabular inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap ${s.text} ${s.bg} ${s.border}`}
+        data-level={level}
+        aria-label={deadline ? `Deadline ${tip}, ${label}${compact || !digits ? "" : " left"}` : "Rolling deadline"}
+        className={`inline-flex min-h-7 items-center gap-1.5 border px-2 py-0.5 whitespace-nowrap ${s.box}`}
       >
-        {deadline ? (
+        {s.dot !== "none" && (
+          <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${s.dot === "blink" ? "animate-blink bg-current" : "bg-white"}`} />
+        )}
+        {!deadline && <InfinityIcon className="size-3.5" aria-hidden />}
+        {digits ? (
           <>
-            <span className="relative flex size-1.5" aria-hidden>
-              {(level === "urgent" || level === "soon") && (
-                <span className={`absolute inline-flex size-full animate-ping rounded-full opacity-60 ${s.dot}`} />
-              )}
-              <span className={`relative inline-flex size-1.5 rounded-full ${s.dot}`} />
-            </span>
-            <Clock className="size-3" aria-hidden />
+            <span className="dm text-[17px] tracking-wide">{label}</span>
+            {!compact && <span className="text-[10px] font-bold tracking-[0.12em] uppercase">{" left"}</span>}
           </>
         ) : (
-          <InfinityIcon className="size-3" aria-hidden />
+          <span className="text-[10.5px] font-bold tracking-[0.12em] uppercase">{label}</span>
         )}
-        {label}
       </span>
       <span
         role="tooltip"
         // display:none until hover/focus: an invisible nowrap tooltip would still widen the page at the right edge
-        className={`glass-strong pointer-events-none absolute bottom-full ${tipAlign === "right" ? "right-0" : "left-0"} z-30 mb-1.5 hidden rounded-lg px-2.5 py-1.5 text-[11px] whitespace-nowrap text-fg shadow-xl group-focus-within:block group-hover:block`}
+        className={`panel-2 border-line-strong! pointer-events-none absolute bottom-full ${tipAlign === "right" ? "right-0" : "left-0"} z-30 mb-1.5 hidden px-2.5 py-1.5 text-[11px] whitespace-nowrap text-fg group-focus-within:block group-hover:block`}
       >
         {tip}
       </span>

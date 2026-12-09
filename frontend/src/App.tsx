@@ -24,13 +24,11 @@ export default function App() {
           path="*"
           element={
             <EmptyState
+              art="search"
               title="Page not found"
               body="That page doesn't exist — it may have moved. Head back to mission control."
               action={
-                <Link
-                  to="/"
-                  className="bg-accent-gradient inline-flex h-9 items-center rounded-lg px-4 text-sm font-semibold text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
-                >
+                <Link to="/" className="btn-solid">
                   Back to dashboard
                 </Link>
               }

@@ -15,15 +15,11 @@ export function Switch({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className={`inline-flex h-8 items-center gap-2 rounded-xl border px-2.5 text-xs font-medium transition-[background-color,border-color,color,transform] active:scale-[0.97] ${checked ? "border-hackathon/40 bg-hackathon/12 text-fg" : "border-line bg-white/3 text-fg-muted hover:text-fg"} ${className}`}
+      className={`inline-flex h-8 items-center gap-2.5 border px-2.5 text-[11px] font-bold tracking-[0.08em] uppercase hover:bg-fg hover:text-bg ${checked ? "border-fg text-fg" : "border-line-strong text-fg-muted"} ${className}`}
     >
-      <span
-        aria-hidden
-        className={`relative h-4 w-7 rounded-full transition-colors ${checked ? "bg-accent-gradient" : "bg-white/15"}`}
-      >
-        <span
-          className={`absolute top-0.5 left-0.5 size-3 rounded-full bg-white transition-transform ${checked ? "translate-x-3" : ""}`}
-        />
+      {/* square track, round knob: red when on (the selected-state dot) */}
+      <span aria-hidden className="relative h-4 w-8 shrink-0 border border-current">
+        <span className={`absolute top-[2px] size-2 rounded-full ${checked ? "left-[18px] bg-red" : "left-[2px] bg-current"}`} />
       </span>
       {label}
     </button>

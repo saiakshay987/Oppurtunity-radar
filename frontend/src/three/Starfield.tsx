@@ -1,22 +1,22 @@
-// Subtle background star shell (owner: Agent D).
-import { useFrame, useThree } from "@react-three/fiber";
+// Sparse single-pixel star shell; a few stars blink on / off in steps (owner: 3D agent).
+import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
-import { AdditiveBlending, BufferGeometry, Float32BufferAttribute, Group, ShaderMaterial } from "three";
+import { BufferGeometry, Float32BufferAttribute, Group, ShaderMaterial } from "three";
+import { STAR_COUNT } from "./constants";
 import { mulberry32 } from "./layout";
+import { usePixel } from "./pixelContext";
 import { STAR_FRAG, STAR_VERT } from "./shaders";
 
-const COUNT = 1800;
-
 export function Starfield({ reducedMotion }: { reducedMotion: boolean }) {
-  const dpr = useThree((s) => s.viewport.dpr);
+  const shared = usePixel();
   const group = useRef<Group>(null);
 
   const geometry = useMemo(() => {
     const rand = mulberry32(0x5eed);
-    const pos = new Float32Array(COUNT * 3);
-    const seed = new Float32Array(COUNT);
-    for (let i = 0; i < COUNT; i++) {
-      // uniform direction on a sphere, radius 90..160 (beyond the fog, so fog is disabled on the material)
+    const pos = new Float32Array(STAR_COUNT * 3);
+    const seed = new Float32Array(STAR_COUNT);
+    for (let i = 0; i < STAR_COUNT; i++) {
+      // uniform direction on a sphere, radius 90..160 (well beyond the nodes)
       const u = rand() * 2 - 1;
       const a = rand() * Math.PI * 2;
       const s = Math.sqrt(1 - u * u);
@@ -33,16 +33,8 @@ export function Starfield({ reducedMotion }: { reducedMotion: boolean }) {
   }, []);
 
   const material = useMemo(
-    () =>
-      new ShaderMaterial({
-        vertexShader: STAR_VERT,
-        fragmentShader: STAR_FRAG,
-        transparent: true,
-        depthWrite: false,
-        blending: AdditiveBlending,
-        uniforms: { uTime: { value: 0 }, uPR: { value: 1 } },
-      }),
-    [],
+    () => new ShaderMaterial({ vertexShader: STAR_VERT, fragmentShader: STAR_FRAG, uniforms: { uTime: shared.uTime } }),
+    [shared],
   );
 
   useEffect(
@@ -53,9 +45,7 @@ export function Starfield({ reducedMotion }: { reducedMotion: boolean }) {
     [geometry, material],
   );
 
-  useFrame((state, delta) => {
-    material.uniforms.uPR!.value = dpr;
-    material.uniforms.uTime!.value = reducedMotion ? 0 : state.clock.elapsedTime;
+  useFrame((_, delta) => {
     if (group.current && !reducedMotion) group.current.rotation.y += Math.min(delta, 0.1) * 0.004;
   });
 

@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { Save, Sparkles, Undo2 } from "lucide-react";
+import { Save, Undo2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { ApiError, useProfile, useUpdateProfile } from "@/api/client";
@@ -12,16 +12,18 @@ import { ChipInput } from "@/components/ui/ChipInput";
 import { Segmented } from "@/components/ui/Segmented";
 import { ErrorState, PageHeader } from "@/components/ui/States";
 import { Switch } from "@/components/ui/Switch";
+import { TypeGlyph } from "@/components/ui/TypeGlyph";
+import { STEP } from "@/lib/motion";
 import { rescoreToast } from "@/lib/rescore";
-import { TYPE_LABEL_PLURAL, TYPE_STYLE } from "@/lib/meta";
+import { TYPE_LABEL_PLURAL } from "@/lib/meta";
 
 const GH_RE = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 
 function Card({ title, children, aside }: { title: string; children: React.ReactNode; aside?: React.ReactNode }) {
   return (
-    <section className="glass rounded-2xl p-4 sm:p-5">
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="text-base font-semibold">{title}</h2>
+    <section className="panel p-4 sm:p-5">
+      <div className="mb-5 flex items-center justify-between gap-3 border-b border-dotted border-line-strong pb-3">
+        <h2 className="caps slashes text-[12px] font-bold">{title}</h2>
         {aside}
       </div>
       {children}
@@ -35,8 +37,8 @@ export default function ProfilePage() {
   if (isLoading || !profile)
     return (
       <div className="grid gap-5 lg:grid-cols-2" aria-busy="true" aria-label="Loading profile">
-        <div className="skeleton h-80 rounded-2xl" />
-        <div className="skeleton h-80 rounded-2xl" />
+        <div className="skeleton h-80" />
+        <div className="skeleton h-80" />
       </div>
     );
   // key on updated_at so the draft resets after a server-side change (e.g. a new resume)
@@ -106,11 +108,11 @@ function ProfileEditor({ profile }: { profile: Profile }) {
 
           <Card
             title="Detected skills"
-            aside={<span className="tabular text-xs text-fg-subtle">{profile.skills.length} found</span>}
+            aside={<span className="caps text-[10.5px] text-fg-subtle">{profile.skills.length} found</span>}
           >
             {profile.skills.length ? (
               <>
-                <p className="mb-3 text-xs text-fg-muted">
+                <p className="mb-3 text-[12px] text-fg-muted">
                   Merged from your resume and GitHub. Tap a skill to <span className="text-fg">boost</span> it - boosted skills count extra
                   when ranking.
                 </p>
@@ -123,9 +125,8 @@ function ProfileEditor({ profile }: { profile: Profile }) {
                           type="button"
                           aria-pressed={on}
                           onClick={() => toggleBoost(s)}
-                          className={`inline-flex h-7 items-center gap-1 rounded-full border px-2.5 text-xs transition-colors ${on ? "border-hackathon/50 bg-hackathon/18 text-fg" : "border-line bg-white/4 text-fg-muted hover:text-fg"}`}
+                          className="tog inline-flex h-7 items-center gap-1 rounded-full border border-line-strong px-3 text-[12px] text-fg-muted hover:bg-fg hover:text-bg aria-pressed:pr-4"
                         >
-                          {on && <Sparkles className="size-3 text-hackathon" aria-hidden />}
                           {s}
                         </button>
                       </li>
@@ -134,9 +135,9 @@ function ProfileEditor({ profile }: { profile: Profile }) {
                 </ul>
               </>
             ) : (
-              <p className="text-sm text-fg-muted">Upload a resume to detect your skills.</p>
+              <p className="text-[13px] text-fg-muted">Upload a resume to detect your skills.</p>
             )}
-            <div className="mt-4 border-t border-line pt-4">
+            <div className="mt-5 border-t border-dotted border-line-strong pt-5">
               <ChipInput
                 label="Skills you add yourself"
                 value={manual}
@@ -148,11 +149,11 @@ function ProfileEditor({ profile }: { profile: Profile }) {
           </Card>
 
           <Card title="GitHub">
-            <label htmlFor="gh" className="mb-1.5 block text-xs font-medium text-fg-muted">
+            <label htmlFor="gh" className="caps mb-2 block text-[10.5px] font-bold text-fg-subtle">
               Username
             </label>
-            <div className="flex items-center rounded-xl border border-line bg-white/3 field-focus">
-              <span className="pl-3 text-sm text-fg-subtle">github.com/</span>
+            <div className="field-focus flex items-center">
+              <span className="pl-3 text-[13px] text-fg-subtle">github.com/</span>
               <input
                 id="gh"
                 value={gh}
@@ -162,24 +163,25 @@ function ProfileEditor({ profile }: { profile: Profile }) {
                 placeholder="octocat"
                 aria-invalid={!!ghError}
                 aria-describedby={ghError ? "gh-err" : undefined}
-                className="h-10 flex-1 bg-transparent px-1 text-sm placeholder:text-fg-subtle focus:outline-none"
+                className="h-10 flex-1 bg-transparent px-1 text-[13px] placeholder:text-fg-subtle focus:outline-none"
               />
             </div>
             {ghError && (
-              <p id="gh-err" role="alert" className="mt-1 text-xs text-deadline-urgent">
+              <p id="gh-err" role="alert" className="mt-1.5 flex items-center gap-1.5 text-[12px] text-fg">
+                <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-red" />
                 {ghError}
               </p>
             )}
             <div className="mt-4">
-              <h3 className="mb-2 text-xs font-medium tracking-wide text-fg-muted uppercase">Top languages</h3>
+              <h3 className="caps slashes mb-3 text-[11px] font-bold text-fg-muted">Top languages</h3>
               {ghTrim !== (profile.github_username ?? "") && (
-                <p className="mb-2 text-xs text-deadline-soon">Save to sync languages for @{ghTrim || "…"}.</p>
+                <p className="mb-2 text-[12px] text-fg-muted">Save to sync languages for @{ghTrim || "…"}.</p>
               )}
               <LanguageBar languages={profile.github_languages} weights={profile.github?.languages} />
               {profile.github_topics.length > 0 && (
                 <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="GitHub topics">
                   {profile.github_topics.map((t) => (
-                    <li key={t} className="rounded-full border border-line bg-white/4 px-2.5 py-0.5 text-xs text-fg-muted">
+                    <li key={t} className="rounded-full border border-line-strong px-2.5 py-0.5 text-[12px] text-fg-muted">
                       #{t}
                     </li>
                   ))}
@@ -194,7 +196,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
             <ChipInput label="Roles you want" value={prefs.roles} onChange={(roles) => patch({ roles })} normalize={(s) => s.trim()} placeholder="e.g. ML engineer intern" />
 
             <fieldset>
-              <legend className="mb-1.5 text-xs font-medium text-fg-muted">Opportunity types</legend>
+              <legend className="caps mb-2 text-[10.5px] font-bold text-fg-subtle">Opportunity types</legend>
               <div className="flex flex-wrap gap-1.5">
                 {OPP_TYPES.map((t) => {
                   const on = prefs.types.includes(t);
@@ -204,15 +206,15 @@ function ProfileEditor({ profile }: { profile: Profile }) {
                       type="button"
                       aria-pressed={on}
                       onClick={() => toggleType(t)}
-                      className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-3 text-xs font-medium transition-colors ${on ? `${TYPE_STYLE[t].border} ${TYPE_STYLE[t].bg} ${TYPE_STYLE[t].text}` : "border-line bg-white/3 text-fg-muted hover:text-fg"}`}
+                      className="btn tog h-8 rounded-full px-3.5 text-fg-muted aria-pressed:pr-5"
                     >
-                      <span className={`size-1.5 rounded-full ${TYPE_STYLE[t].dot}`} aria-hidden />
+                      <TypeGlyph type={t} className="size-2" />
                       {TYPE_LABEL_PLURAL[t]}
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-1 text-xs text-fg-subtle">None selected means all types.</p>
+              <p className="mt-1.5 text-[12px] text-fg-subtle">None selected means all types.</p>
             </fieldset>
 
             <ChipInput
@@ -234,7 +236,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
             <ChipInput label="Exclude keywords" value={prefs.exclude_keywords} onChange={(exclude_keywords) => patch({ exclude_keywords })} hint="Matches containing these rank lower." />
 
             <div>
-              <span className="mb-1.5 block text-xs font-medium text-fg-muted">Hackathons</span>
+              <span className="caps mb-2 block text-[10.5px] font-bold text-fg-subtle">Hackathons</span>
               <Segmented<HackathonMode>
                 label="Hackathon format"
                 value={prefs.hackathon_mode}
@@ -248,7 +250,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
             </div>
 
             <div>
-              <label htmlFor="stipend" className="mb-1.5 block text-xs font-medium text-fg-muted">
+              <label htmlFor="stipend" className="caps mb-2 block text-[10.5px] font-bold text-fg-subtle">
                 Minimum stipend
               </label>
               <input
@@ -257,13 +259,13 @@ function ProfileEditor({ profile }: { profile: Profile }) {
                 onChange={(e) => patch({ min_stipend: e.target.value })}
                 placeholder="e.g. ₹20,000/month"
                 maxLength={60}
-                className="h-10 w-full max-w-xs rounded-xl border border-line bg-white/3 px-3 text-sm placeholder:text-fg-subtle field-focus focus:outline-none"
+                className="field-focus h-10 w-full max-w-xs px-3 text-[13px] placeholder:text-fg-subtle focus:outline-none"
               />
-              <p className="mt-1 text-xs text-fg-subtle">Internships and jobs paying less rank lower. Leave empty to ignore.</p>
+              <p className="mt-1.5 text-[12px] text-fg-subtle">Internships and jobs paying less rank lower. Leave empty to ignore.</p>
             </div>
 
             <div>
-              <label htmlFor="grad" className="mb-1.5 block text-xs font-medium text-fg-muted">
+              <label htmlFor="grad" className="caps mb-2 block text-[10.5px] font-bold text-fg-subtle">
                 Graduation year
               </label>
               <input
@@ -274,7 +276,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
                 max={2100}
                 value={prefs.graduation_year ?? ""}
                 onChange={(e) => patch({ graduation_year: e.target.value ? Number(e.target.value) : null })}
-                className="tabular h-10 w-32 rounded-xl border border-line bg-white/3 px-3 text-sm field-focus focus:outline-none"
+                className="field-focus tabular h-10 w-32 px-3 text-[13px] focus:outline-none"
               />
             </div>
           </div>
@@ -286,27 +288,27 @@ function ProfileEditor({ profile }: { profile: Profile }) {
         <AnimatePresence>
           {dirty && (
             <motion.div
-              initial={{ y: 80, opacity: 0 }}
+              initial={{ y: 40, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 80, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 420, damping: 36 }}
-              className="glass-strong pointer-events-auto flex w-full max-w-xl items-center gap-3 rounded-2xl px-4 py-3 shadow-2xl"
+              exit={{ y: 40, opacity: 0 }}
+              transition={STEP}
+              className="pointer-events-auto flex w-full max-w-xl items-center gap-3 border border-fg bg-bg px-4 py-3"
               role="region"
               aria-label="Unsaved changes"
             >
-              <p className="flex-1 text-sm text-fg-muted">You have unsaved changes</p>
-              <button
-                onClick={onDiscard}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm text-fg-muted hover:bg-white/8 hover:text-fg"
-              >
-                <Undo2 className="size-4" aria-hidden /> Discard
+              <p className="flex flex-1 items-center gap-2 text-[13px] text-fg">
+                <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-red" />
+                You have unsaved changes
+              </p>
+              <button onClick={onDiscard} className="btn border-transparent text-fg-muted">
+                <Undo2 className="size-3.5" aria-hidden /> Discard
               </button>
               <button
                 onClick={onSave}
                 disabled={save.isPending || !!ghError}
-                className="bg-accent-gradient inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-sm font-semibold text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.98] disabled:opacity-60"
+                className="btn-solid px-4"
               >
-                <Save className="size-4" aria-hidden /> {save.isPending ? "Saving…" : "Save & rescore"}
+                <Save className="size-3.5" aria-hidden /> {save.isPending ? "Saving…" : "Save & rescore"}
               </button>
             </motion.div>
           )}

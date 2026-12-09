@@ -1,5 +1,6 @@
-import { AlertTriangle, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { PixelArt } from "./PixelArt";
 
 interface Props {
   children: ReactNode;
@@ -32,17 +33,17 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!error) return this.props.children;
     if (this.props.fallback !== undefined) return this.props.fallback;
     return (
-      <div role="alert" className="glass mx-auto mt-10 max-w-lg rounded-2xl p-8 text-center">
-        <div className="mx-auto mb-4 grid size-12 place-items-center rounded-full bg-deadline-urgent/15 text-deadline-urgent">
-          <AlertTriangle className="size-6" aria-hidden />
+      <div role="alert" className="mx-auto mt-10 flex max-w-lg flex-col items-center border border-red bg-bg p-8 text-center">
+        <div className="mb-5" aria-hidden>
+          <PixelArt name="alert" />
         </div>
-        <h2 className="text-lg font-semibold">{this.props.label ?? "This page"} hit a snag</h2>
-        <p className="mt-1 text-sm text-fg-muted">{error.message || "Something unexpected happened."}</p>
-        <button
-          onClick={() => this.setState({ error: null })}
-          className="mt-5 inline-flex items-center gap-2 rounded-lg border border-line-strong bg-white/5 px-4 py-2 text-sm font-medium hover:bg-white/10"
-        >
-          <RotateCcw className="size-4" aria-hidden /> Try again
+        <h2 className="flex items-center gap-2 text-sm font-bold tracking-[0.1em] uppercase">
+          <span aria-hidden className="size-2 shrink-0 rounded-full bg-red" />
+          {this.props.label ?? "This page"} hit a snag
+        </h2>
+        <p className="mt-2 text-[13px] text-fg-muted">{error.message || "Something unexpected happened."}</p>
+        <button onClick={() => this.setState({ error: null })} className="btn mt-6">
+          <RotateCcw className="size-3.5" aria-hidden /> Try again
         </button>
       </div>
     );

@@ -4,6 +4,8 @@ import { Link, useLocation, useNavigate, useSearchParams } from "react-router-do
 import { USE_MOCKS } from "@/api/client";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useUi } from "@/store/ui";
+import { ThemeToggle } from "../ThemeToggle";
+import { Wordmark } from "../Wordmark";
 import { RefreshButton } from "./RefreshButton";
 
 const isMac = typeof navigator !== "undefined" && /mac/i.test(navigator.platform);
@@ -44,9 +46,9 @@ export function TopBar() {
   }
 
   return (
-    <header className="glass-strong sticky top-0 z-30 flex h-14 items-center gap-2 border-x-0! border-t-0! px-3 sm:gap-3 sm:px-6">
-      <Link to="/" className="mr-1 flex items-center gap-2 md:hidden" aria-label="OppRadar home">
-        <span className="bg-accent-gradient grid size-8 place-items-center rounded-lg text-sm font-bold text-white">O</span>
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-line bg-bg px-3 sm:gap-3 sm:px-6">
+      <Link to="/" className="mr-1 flex items-center text-[13px] md:hidden" aria-label="OppRadar home">
+        <Wordmark />
       </Link>
 
       <form role="search" onSubmit={submit} className="relative min-w-0 flex-1 sm:max-w-md">
@@ -57,14 +59,14 @@ export function TopBar() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search opportunities…"
           aria-label="Search opportunities"
-          className="h-9 w-full rounded-xl border border-line bg-white/4 pr-3 pl-9 text-sm field-focus placeholder:text-fg-subtle focus:outline-none"
+          className="field-focus h-9 w-full pr-3 pl-9 text-[13px] placeholder:text-fg-subtle focus:outline-none"
         />
       </form>
 
       <div className="ml-auto flex items-center gap-2">
         {USE_MOCKS && (
           <span
-            className="hidden rounded-full border border-deadline-soon/30 bg-deadline-soon/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-deadline-soon uppercase lg:inline"
+            className="caps hidden rounded-full border border-fg-subtle px-2 py-0.5 text-[10px] font-bold text-fg-muted lg:inline"
             title="Serving fixture data - no backend needed"
           >
             Mock data
@@ -76,13 +78,14 @@ export function TopBar() {
           // the accessible name must contain the visible "Ctrl K" text (WCAG 2.5.3 label-in-name)
           aria-label={`${isMac ? "⌘" : "Ctrl"} K, open command palette`}
           title="Command palette"
-          className="inline-flex h-9 items-center gap-2 rounded-xl border border-line bg-white/4 px-2.5 text-sm text-fg-muted transition-colors hover:bg-white/8 hover:text-fg active:bg-white/12"
+          className="btn px-2.5"
         >
           <Command className="size-4" aria-hidden />
-          <kbd className="tabular hidden rounded border border-line-strong px-1.5 py-px text-[10px] sm:inline">
+          <kbd className="tabular hidden border border-current px-1.5 py-px text-[10px] sm:inline">
             {isMac ? "⌘" : "Ctrl"} K
           </kbd>
         </button>
+        <ThemeToggle />
         <RefreshButton />
       </div>
     </header>

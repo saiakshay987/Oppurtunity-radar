@@ -9,8 +9,8 @@ import { TopBar } from "./TopBar";
 function PageFallback(): ReactNode {
   return (
     <div className="space-y-4" aria-busy="true" aria-label="Loading page">
-      <div className="skeleton h-9 w-56 rounded-lg" />
-      <div className="skeleton h-64 rounded-2xl" />
+      <div className="skeleton h-12 w-56" />
+      <div className="skeleton h-64" />
     </div>
   );
 }
@@ -21,7 +21,7 @@ export function AppShell() {
     <div className="min-h-screen md:pl-16">
       <a
         href="#main"
-        className="sr-only z-[70] rounded-lg bg-surface-2 px-3 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="sr-only z-[70] border border-fg bg-bg px-3 py-2 text-fg focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         Skip to content
       </a>
