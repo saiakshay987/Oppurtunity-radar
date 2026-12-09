@@ -34,6 +34,29 @@ let items: OpportunityWithMatch[] = raw.items.map((o) => ({
   state: { ...o.state, updated_at: shift(o.state.updated_at) },
 }));
 
+// Mock-mode stress test (not part of the contract): `?mockn=N` pads the dataset to N items by cloning the fixtures with new
+// ids, spread-out deadlines (~15 % rolling) and scores, so the galaxy cap (top 250 + due this week, 300 max) can be checked.
+const padTo = typeof location === "undefined" ? 0 : Number(new URLSearchParams(location.search).get("mockn")) || 0;
+if (padTo > items.length) {
+  let seed = 12345;
+  const rnd = () => ((seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 4294967296);
+  const base = items;
+  const extra: OpportunityWithMatch[] = [];
+  for (let k = 0; extra.length + base.length < padTo; k++) {
+    const src = base[k % base.length]!;
+    const days = rnd() < 0.15 ? null : -1 + rnd() * 120 * rnd() + rnd() * 20;
+    extra.push({
+      ...src,
+      id: `${src.id}-x${k}`,
+      title: `${src.title} #${k}`,
+      deadline: days === null ? null : iso(Date.now() + days * DAY),
+      match: { ...src.match, score: Math.round(10 + rnd() * 85) },
+      state: { ...src.state, status: "new" },
+    });
+  }
+  items = [...base, ...extra];
+}
+
 // the shared fixture predates min_stipend / hackathon_mode / manual_skills / github
 const rawProfile = fixtureProfile as unknown as Omit<Profile, "manual_skills" | "github"> & Partial<Profile>;
 let profile: Profile = {

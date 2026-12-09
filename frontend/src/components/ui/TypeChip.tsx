@@ -6,7 +6,7 @@ import { TypeGlyph } from "./TypeGlyph";
 export function TypeChip({ type, className = "" }: { type: OppType; className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border border-line-strong px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.12em] text-fg uppercase ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border border-line-strong px-2.5 py-0.5 text-[10.5px] font-medium tracking-[0.06em] text-fg uppercase ${className}`}
     >
       <TypeGlyph type={type} />
       {TYPE_LABEL[type]}

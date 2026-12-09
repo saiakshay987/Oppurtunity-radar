@@ -10,5 +10,6 @@ export { OpportunityGalaxy };
 export { ShapeGlyph, TypeGlyph } from "./TypeGlyph";
 export { TYPE_SHAPE } from "./constants";
 export type { Shape } from "./constants";
+export { GALAXY_MAX, GALAXY_TOP, selectGalaxyItems } from "./select";
 export type { OpportunityGalaxyProps } from "./types";
 export default OpportunityGalaxy;

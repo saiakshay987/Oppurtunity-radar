@@ -28,7 +28,7 @@ export function KanbanCardView({
           <button
             type="button"
             onClick={onOpen}
-            className="line-clamp-2 text-left text-[13px] leading-snug font-bold hover:underline"
+            className="line-clamp-2 text-left text-[13px] leading-snug font-medium hover:underline"
           >
             {item.title}
           </button>

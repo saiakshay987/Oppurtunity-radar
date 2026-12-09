@@ -1,32 +1,26 @@
-// All opportunities as ONE InstancedMesh of pixel-grid glyph sprites (owner: 3D agent).
-// Shape encodes type (diamond / circle / square / triangle), luminance + size encode match score.
-// Per-frame work is a handful of uniform writes; filter / hover / selection never touch the buffers.
+// All opportunities as ONE InstancedMesh of billboard quads (owner: FINAL-UI agent).
+// Each quad is a glowing white orb that revolves on the orbit of its deadline band. The position is computed in the vertex
+// shader from (phase, orbit, uTime), so the per-frame work is a handful of uniform writes: no buffer is re-uploaded to animate.
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useLayoutEffect, useMemo, type MutableRefObject } from "react";
-import { InstancedBufferAttribute, InstancedMesh, Matrix4, PlaneGeometry, ShaderMaterial } from "three";
+import { useEffect, useLayoutEffect, useMemo, useRef, type MutableRefObject } from "react";
+import {
+  AddEquation,
+  CustomBlending,
+  InstancedBufferAttribute,
+  InstancedMesh,
+  OneFactor,
+  OneMinusSrcAlphaFactor,
+  PlaneGeometry,
+  ShaderMaterial,
+  Vector2,
+  Vector4,
+} from "three";
 import type { OppType } from "@/api/types";
 import { approach } from "./anim";
-import {
-  DIM_LUM,
-  FOG_DENSITY,
-  INTRO_SECONDS,
-  INTRO_STEPS,
-  INTRO_WAVES,
-  NODE_DEPTH_MAX,
-  NODE_DEPTH_MIN,
-  NODE_FLOOR_PX,
-  NODE_MAX_PX,
-  NODE_MIN_PX,
-  NODE_REF_DEPTH,
-  NODE_SIZE_MIN,
-  NODE_SIZE_SPAN,
-  TYPE_INDEX,
-  TYPE_SHAPE_IDS,
-} from "./constants";
-import type { GalaxyLayout } from "./layout";
-import { crowdFactor } from "./pixel";
-import { usePixel } from "./pixelContext";
+import { DIM_LUM, DIM_SIZE, HOVER_GROW, INTRO_SECONDS, TYPE_INDEX } from "./constants";
+import { orbitUniforms, type GalaxyLayout } from "./layout";
 import { NODE_FRAG, NODE_VERT } from "./shaders";
+import { useSim } from "./sim";
 
 const nextPow2 = (n: number) => Math.max(64, 2 ** Math.ceil(Math.log2(Math.max(1, n))));
 
@@ -38,54 +32,59 @@ interface Props {
   /** 0..1 intro progress (shared with picking). */
   intro: MutableRefObject<number>;
   reducedMotion: boolean;
+  /** 1 with Bloom, more without (the shader then draws the glow itself). */
+  glow: number;
 }
 
-export function Nodes({ layout, filterType, hoverIdx, selectedIdx, intro, reducedMotion }: Props) {
+export function Nodes({ layout, filterType, hoverIdx, selectedIdx, intro, reducedMotion, glow }: Props) {
   const invalidate = useThree((s) => s.invalidate);
-  const shared = usePixel();
+  const sim = useSim();
   const capacity = nextPow2(layout.count);
 
-  const material = useMemo(
-    () =>
-      new ShaderMaterial({
-        vertexShader: NODE_VERT,
-        fragmentShader: NODE_FRAG,
-        // Opaque pixel art with a depth buffer: nearer glyphs occlude farther ones, no blending.
-        uniforms: {
-          uRes: shared.uRes,
-          uTime: shared.uTime,
-          uIntro: { value: 0 },
-          uHover: { value: -1 },
-          uSel: { value: -1 },
-          uTypeVis: { value: [1, 1, 1, 1] },
-          uShapeOf: { value: [...TYPE_SHAPE_IDS] },
-          uFogDensity: { value: FOG_DENSITY },
-          uCrowd: { value: 1 },
-          uWaves: { value: INTRO_WAVES },
-          uSteps: { value: INTRO_STEPS },
-          uMinPx: { value: NODE_MIN_PX },
-          uMaxPx: { value: NODE_MAX_PX },
-          uFloorPx: { value: NODE_FLOOR_PX },
-          uRefDepth: { value: NODE_REF_DEPTH },
-          uDepthMin: { value: NODE_DEPTH_MIN },
-          uDepthMax: { value: NODE_DEPTH_MAX },
-          uSizeMin: { value: NODE_SIZE_MIN },
-          uSizeSpan: { value: NODE_SIZE_SPAN },
-          uDimLum: { value: DIM_LUM },
-        },
-      }),
-    [shared],
-  );
+  const material = useMemo(() => {
+    const tables = orbitUniforms();
+    return new ShaderMaterial({
+      vertexShader: NODE_VERT,
+      fragmentShader: NODE_FRAG,
+      transparent: true,
+      depthWrite: false,
+      // premultiplied "over": the glow part has alpha 0 (adds), the disc / ring have alpha 1 (replace)
+      blending: CustomBlending,
+      blendEquation: AddEquation,
+      blendSrc: OneFactor,
+      blendDst: OneMinusSrcAlphaFactor,
+      uniforms: {
+        uTime: sim.uTime,
+        uClock: sim.uClock,
+        uCamDist: sim.uCamDist,
+        uOrbA: { value: tables.a.map((v) => new Vector4(...v)) },
+        uOrbB: { value: tables.b.map((v) => new Vector2(...v)) },
+        uIntro: { value: 0 },
+        uHover: { value: -1 },
+        uHoverK: { value: 0 },
+        uSel: { value: -1 },
+        uTypeVis: { value: [1, 1, 1, 1] },
+        uDimLum: { value: DIM_LUM },
+        uDimSize: { value: DIM_SIZE },
+        uHoverGrow: { value: HOVER_GROW },
+        uGlow: { value: 0.55 * glow },
+      },
+    });
+  }, [sim]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    material.uniforms.uGlow!.value = 0.55 * glow;
+    invalidate();
+  }, [glow, material, invalidate]);
 
   const { mesh, geometry } = useMemo(() => {
     const geo = new PlaneGeometry(2, 2);
     geo.setAttribute("aInfo", new InstancedBufferAttribute(new Float32Array(capacity * 4), 4));
-    geo.setAttribute("aFlag", new InstancedBufferAttribute(new Float32Array(capacity), 1));
+    geo.setAttribute("aMeta", new InstancedBufferAttribute(new Float32Array(capacity * 4), 4));
     const m = new InstancedMesh(geo, material, capacity);
     m.count = 0;
-    m.frustumCulled = false; // positions live in the shader; the CPU bounding sphere would be wrong mid-intro
-    m.raycast = () => undefined; // picking is done by projection in GalaxyScene (cheaper + sprite-accurate)
-    m.renderOrder = 1;
+    m.frustumCulled = false; // positions live in the shader; the CPU bounding sphere would be wrong
+    m.raycast = () => undefined; // picking is done by projection (picking.ts), with the same position function
+    m.renderOrder = 3;
     return { mesh: m, geometry: geo };
   }, [capacity, material]);
 
@@ -101,34 +100,31 @@ export function Nodes({ layout, filterType, hoverIdx, selectedIdx, intro, reduce
   // (Re)fill the instance buffers only when the data changes.
   useLayoutEffect(() => {
     const info = geometry.getAttribute("aInfo") as InstancedBufferAttribute;
-    const flag = geometry.getAttribute("aFlag") as InstancedBufferAttribute;
-    const arr = info.array as Float32Array;
-    const m = new Matrix4();
-    const { positions, sizes, brightness, types, urgent, phases, count } = layout;
+    const meta = geometry.getAttribute("aMeta") as InstancedBufferAttribute;
+    const a = info.array as Float32Array;
+    const b = meta.array as Float32Array;
+    const { orbit, phase, sizes, brightness, types, urgent, count } = layout;
     for (let i = 0; i < count; i++) {
-      const s = sizes[i]!;
-      m.makeScale(s, s, s);
-      m.setPosition(positions[i * 3]!, positions[i * 3 + 1]!, positions[i * 3 + 2]!);
-      mesh.setMatrixAt(i, m);
-      arr[i * 4] = brightness[i]!;
-      arr[i * 4 + 1] = types[i]!;
-      arr[i * 4 + 2] = phases[i]!;
-      arr[i * 4 + 3] = i;
-      (flag.array as Float32Array)[i] = urgent[i]!;
+      a[i * 4] = phase[i]!;
+      a[i * 4 + 1] = orbit[i]!;
+      a[i * 4 + 2] = sizes[i]!;
+      a[i * 4 + 3] = brightness[i]!;
+      b[i * 4] = types[i]!;
+      b[i * 4 + 1] = i;
+      b[i * 4 + 2] = urgent[i]!;
     }
     mesh.count = count;
-    material.uniforms.uCrowd!.value = crowdFactor(count);
-    mesh.instanceMatrix.needsUpdate = true;
     info.needsUpdate = true;
-    flag.needsUpdate = true;
+    meta.needsUpdate = true;
     invalidate();
-  }, [layout, mesh, geometry, material, invalidate]);
+  }, [layout, mesh, geometry, invalidate]);
 
   // React prop changes don't touch R3F objects, so wake the demand loop explicitly.
   useEffect(() => {
     invalidate();
   }, [filterType, hoverIdx, selectedIdx, invalidate]);
 
+  const hoverShown = useRef(-1);
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.1);
     const u = material.uniforms;
@@ -140,7 +136,6 @@ export function Nodes({ layout, filterType, hoverIdx, selectedIdx, intro, reduce
     }
     u.uIntro!.value = intro.current;
 
-    // Filter: animate per-type visibility (the shader quantises it into steps; no geometry changes).
     const vis = u.uTypeVis!.value as number[];
     const target = filterType !== undefined ? TYPE_INDEX[filterType] : -1;
     for (let t = 0; t < 4; t++) {
@@ -152,8 +147,21 @@ export function Nodes({ layout, filterType, hoverIdx, selectedIdx, intro, reduce
       }
     }
 
-    // Hover / selection are instant (an inverted block / a blinking ring), not faded.
-    u.uHover!.value = hoverIdx;
+    // Hover grows the orb smoothly; the previous orb keeps its index until it has shrunk back.
+    let k = u.uHoverK!.value as number;
+    if (hoverIdx >= 0) {
+      if (hoverShown.current !== hoverIdx) {
+        hoverShown.current = hoverIdx;
+        k = 0;
+      }
+      k = reducedMotion ? 1 : approach(k, 1, dt, 14);
+    } else {
+      k = reducedMotion ? 0 : approach(k, 0, dt, 14);
+      if (k === 0) hoverShown.current = -1;
+    }
+    if (k !== (hoverIdx >= 0 ? 1 : 0)) busy = true;
+    u.uHoverK!.value = k;
+    u.uHover!.value = hoverShown.current;
     u.uSel!.value = selectedIdx;
 
     if (busy) invalidate(); // keeps `frameloop="demand"` rendering until the animation settles

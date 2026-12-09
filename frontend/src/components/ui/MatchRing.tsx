@@ -17,7 +17,7 @@ export function MatchRing({ score, size = 44 }: { score: number; size?: number }
             <span key={i} style={{ "--i": i } as React.CSSProperties} className={`dot-in size-1.5 rounded-full ${i < lit ? "bg-fg" : "bg-line-strong"}`} />
           ))}
         </span>
-        <span className="dm min-w-[2ch] text-right text-[16px]" style={{ fontWeight: 900 }} aria-hidden>
+        <span className="dm dm-sm min-w-[2ch] text-right text-[16px]" aria-hidden>
           {score}
         </span>
       </div>
@@ -44,7 +44,7 @@ export function MatchRing({ score, size = 44 }: { score: number; size?: number }
           );
         })}
       </svg>
-      <span className="dm absolute inset-0 grid place-items-center text-fg" style={{ fontSize: size * 0.36, fontWeight: 900 }} aria-hidden>
+      <span className="dm dm-sm absolute inset-0 grid place-items-center text-fg" style={{ fontSize: size * 0.36 }} aria-hidden>
         {score}
       </span>
     </div>

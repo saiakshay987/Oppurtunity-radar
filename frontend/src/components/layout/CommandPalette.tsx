@@ -13,7 +13,7 @@ import { NAV } from "./nav";
 // selected row = inverted (cmdk sets aria-selected on the highlighted item)
 const itemCls =
   "group flex cursor-pointer items-center gap-3 px-3 py-2 text-[13px] text-fg-muted aria-selected:bg-fg aria-selected:text-bg";
-const headingCls = "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-[10.5px] [&_[cmdk-group-heading]]:font-bold [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-fg-subtle [&_[cmdk-group-heading]]:uppercase";
+const headingCls = "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-[10.5px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:tracking-[0.06em] [&_[cmdk-group-heading]]:text-fg-subtle [&_[cmdk-group-heading]]:uppercase";
 
 /** Ctrl/⌘+K palette: jump to pages, any opportunity, or run quick actions.
  *  Lazy-loaded by <CommandPaletteHost/> (AppShell) the first time it opens - keeps cmdk off the startup path. */
@@ -99,9 +99,9 @@ export default function CommandPalette() {
                 >
                   <TypeGlyph type={o.type} className="size-2.5" />
                   <span className="min-w-0 flex-1 truncate">
-                    <span className="font-bold text-fg group-aria-selected:text-bg">{o.title}</span> <span className="text-fg-subtle group-aria-selected:text-bg">· {o.org}</span>
+                    <span className="font-medium text-fg group-aria-selected:text-bg">{o.title}</span> <span className="text-fg-subtle group-aria-selected:text-bg">· {o.org}</span>
                   </span>
-                  <span className="dm text-[15px]">{o.match.score}</span>
+                  <span className="dm dm-sm text-[15px]">{o.match.score}</span>
                   <CornerDownLeft className="hidden size-3.5 group-aria-selected:block" aria-hidden />
                 </Command.Item>
               );

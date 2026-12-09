@@ -31,7 +31,7 @@ export function Segmented<T extends string>({
           aria-pressed={o.value === value}
           title={o.title}
           onClick={() => onChange(o.value)}
-          className="tog inline-flex h-8 shrink-0 items-center gap-1.5 border-r border-line-strong px-3 text-[11px] font-bold tracking-[0.08em] whitespace-nowrap text-fg-muted uppercase last:border-r-0 hover:bg-fg hover:text-bg aria-pressed:pr-4"
+          className="tog inline-flex h-8 shrink-0 items-center gap-1.5 border-r border-line-strong px-3 text-[11px] font-medium tracking-[0.05em] whitespace-nowrap text-fg-muted uppercase last:border-r-0 hover:bg-fg hover:text-bg aria-pressed:pr-4"
         >
           {o.label}
         </button>

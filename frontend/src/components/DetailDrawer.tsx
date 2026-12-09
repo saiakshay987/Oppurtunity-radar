@@ -111,7 +111,7 @@ function DrawerBody({ id, onClose }: { id: string; onClose: () => void }) {
   return (
     <>
       <div className="flex items-center justify-between border-b border-dotted border-line-strong px-5 py-3">
-        <span className="caps slashes text-[11px] font-bold text-fg-muted">Opportunity</span>
+        <span className="caps slashes text-[11px] font-medium text-fg-muted">Opportunity</span>
         <button onClick={onClose} aria-label="Close details (Esc)" className="btn size-8 px-0">
           <X className="size-4" aria-hidden />
         </button>
@@ -150,7 +150,7 @@ function DrawerSkeleton() {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="px-5 py-4">
-      <h3 className="caps slashes mb-3 text-[11px] font-bold text-fg-muted">{title}</h3>
+      <h3 className="caps slashes mb-3 text-[11px] font-medium text-fg-muted">{title}</h3>
       {children}
     </section>
   );
@@ -184,14 +184,14 @@ function DrawerContent({ item }: { item: OpportunityWithMatch }) {
           <OrgLogo org={item.org} src={item.org_logo} size="lg" />
           <div className="min-w-0 flex-1">
             <TypeChip type={item.type} />
-            <h2 className="mt-2 text-[17px] leading-snug font-bold">{item.title}</h2>
+            <h2 className="mt-2 text-[17px] leading-snug font-medium">{item.title}</h2>
             <p className="text-[13px] text-fg-muted">{item.org}</p>
           </div>
           <MatchRing score={item.match.score} size={56} />
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-fg-muted">
           {item.is_remote && (
-            <span className="caps inline-flex items-center gap-1 border border-current px-1.5 py-0.5 text-[10px] font-bold text-fg">
+            <span className="caps inline-flex items-center gap-1 border border-current px-1.5 py-0.5 text-[10px] font-medium text-fg">
               <Wifi className="size-3" aria-hidden /> Remote
             </span>
           )}

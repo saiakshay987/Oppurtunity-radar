@@ -2,19 +2,26 @@
 
 /* ---- OppRadar "Nothing" tokens (CLAUDE.md "UI direction") ------------------------------------
    Black / white / greys + ONE signal red (#D71921: urgency, the selected-state dot, errors).
+   Calm, not harsh: no pure #000 / #fff surfaces or text (the big dot-matrix numerals use --color-display).
    Every colour is a CSS variable, so the white theme is just a second set of values for the same
-   Tailwind tokens: bg-bg, bg-surface, text-fg, text-fg-muted, border-line, bg-red ...
+   Tailwind tokens: bg-bg (page), bg-surface (panel), bg-surface-2 (raised), text-fg, text-fg-muted,
+   text-fg-subtle, border-line, border-line-strong, bg-red ...
    `@theme static` keeps the variables on :root even when no utility reads them (they are overridden below). */
 @theme static {
-  --color-bg: #000;
-  --color-surface: #111;
-  --color-surface-2: #1a1a1a;
-  --color-line: #333;
-  --color-line-strong: #666;
-  --color-fg: #fff;
-  --color-fg-muted: #ccc;
-  --color-fg-subtle: #999;
+  --color-bg: #0a0a0a;
+  --color-surface: #101010;
+  --color-surface-2: #161616;
+  --color-line: #262626;
+  --color-line-strong: #3a3a3a;
+  --color-fg: #e8e8e8;
+  --color-fg-muted: #a0a0a0;
+  --color-fg-subtle: #8a8a8a;
+  --color-display: #f2f2f2;
+  --color-on-red: #f5f5f5;
   --color-red: #d71921;
+  /* utilities such as text-white / bg-white / bg-black/70 resolve to soft tones: the app never shows pure #fff or #000 */
+  --color-white: #f5f5f5;
+  --color-black: #0a0a0a;
 
   --font-sans: "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --font-mono: "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -27,65 +34,70 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #000;
-  --color-surface: #111;
-  --color-surface-2: #1a1a1a;
-  --color-line: #333;
-  --color-line-strong: #666; /* 3.7:1 on black: input / button borders must be >= 3:1 */
-  --color-fg: #fff;
-  --color-fg-muted: #ccc;
-  --color-fg-subtle: #999; /* 6.9:1 on black, 6.1:1 on #1a1a1a */
+  --color-bg: #0a0a0a; /* page */
+  --color-surface: #101010; /* panel */
+  --color-surface-2: #161616; /* raised */
+  --color-line: #262626;
+  --color-line-strong: #3a3a3a;
+  --color-fg: #e8e8e8; /* primary text: 15.9:1 on the page */
+  --color-fg-muted: #a0a0a0; /* secondary: 7.6:1 on the panel */
+  --color-fg-subtle: #8a8a8a; /* muted: 5.5:1 on the panel, 5.2:1 on raised */
+  --color-display: #f2f2f2;
 }
 [data-theme="light"] {
   color-scheme: light;
-  --color-bg: #fff;
-  --color-surface: #f4f4f4;
-  --color-surface-2: #e9e9e9;
-  --color-line: #ccc;
-  --color-line-strong: #888; /* 3.5:1 on white */
-  --color-fg: #000;
-  --color-fg-muted: #333;
-  --color-fg-subtle: #666; /* 5.7:1 on white, 4.9:1 on #e9e9e9 */
+  --color-bg: #f3f3f1;
+  --color-surface: #fafaf8;
+  --color-surface-2: #ededea;
+  --color-line: #d4d4d0;
+  --color-line-strong: #bdbdb8;
+  --color-fg: #1a1a1a;
+  --color-fg-muted: #555555;
+  --color-fg-subtle: #686868; /* 4.9:1 on the page, 4.6:1 on raised */
+  --color-display: #111111;
 }
 
-/* Invert-on-hover: swap the token set inside the element, so everything in it (borders, buttons, glyphs) flips together. */
+/* Soft invert-on-hover: swap the token set inside the element, so everything in it (borders, buttons, glyphs) flips together.
+   Dark -> #e8e8e8 with #0a0a0a text; light -> #1a1a1a with #f3f3f1 text. Never pure white / black. */
 [data-theme="dark"] .flip:hover {
-  --color-bg: #fff;
-  --color-surface: #f4f4f4;
-  --color-surface-2: #e9e9e9;
-  --color-line: #ccc;
-  --color-line-strong: #888;
-  --color-fg: #000;
-  --color-fg-muted: #333;
-  --color-fg-subtle: #666;
+  --color-bg: #e8e8e8;
+  --color-surface: #dedede;
+  --color-surface-2: #d2d2d2;
+  --color-line: #b4b4b4;
+  --color-line-strong: #8c8c8c;
+  --color-fg: #0a0a0a;
+  --color-fg-muted: #404040;
+  --color-fg-subtle: #505050;
+  --color-display: #0a0a0a;
 }
 [data-theme="light"] .flip:hover {
-  --color-bg: #000;
-  --color-surface: #111;
-  --color-surface-2: #1a1a1a;
-  --color-line: #333;
-  --color-line-strong: #666;
-  --color-fg: #fff;
-  --color-fg-muted: #ccc;
-  --color-fg-subtle: #999;
+  --color-bg: #1a1a1a;
+  --color-surface: #202020;
+  --color-surface-2: #272727;
+  --color-line: #3a3a3a;
+  --color-line-strong: #555555;
+  --color-fg: #f3f3f1;
+  --color-fg-muted: #bcbcb8;
+  --color-fg-subtle: #a0a09c;
+  --color-display: #f3f3f1;
 }
 
 /* ---- surfaces ---------------------------------------------------------------------------- */
 @utility panel {
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-line);
 }
 @utility panel-2 {
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-2);
   border: 1px solid var(--color-line);
 }
 /* kept for the 3D layer (tooltip, reset button): flat bordered surfaces, no blur */
 @utility glass {
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
   border: 1px solid var(--color-line);
 }
 @utility glass-strong {
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-2);
   border: 1px solid var(--color-line-strong);
 }
 
@@ -96,7 +108,7 @@
 /* small-caps label: letter-spaced, uppercase */
 @utility caps {
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 /* "// SECTION" label prefix, drawn in CSS so the DOM text stays clean */
@@ -105,10 +117,13 @@
     content: "// ";
   }
 }
-/* dot-matrix display type */
+/* dot-matrix display type: 600 for headings / numerals; small sizes (<= 20px) add dm-sm (850) because thin dots wash out */
+.dm.dm-sm {
+  font-weight: 850;
+}
 @utility dm {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1;
 }
@@ -126,8 +141,8 @@
   background-color: transparent;
   color: var(--color-fg);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
   &:hover:not(:disabled, [aria-disabled="true"]) {
@@ -156,16 +171,16 @@
   background-color: var(--color-fg);
   color: var(--color-bg);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
   &:hover:not(:disabled) {
-    background-color: var(--color-bg);
+    background-color: var(--color-surface-2);
     color: var(--color-fg);
   }
   &:active:not(:disabled) {
-    background-color: var(--color-surface-2);
+    background-color: var(--color-surface);
     color: var(--color-fg);
   }
   &:disabled {
@@ -299,8 +314,8 @@
     font-size: 13px;
     line-height: 1.5;
     min-height: 100vh;
-    /* faint dot grid, 24px pitch, ~6% */
-    background-image: radial-gradient(circle at 12px 12px, color-mix(in srgb, var(--color-fg) 6%, transparent) 1px, transparent 1.4px);
+    /* faint dot grid, 24px pitch, ~3.5% */
+    background-image: radial-gradient(circle at 12px 12px, color-mix(in srgb, var(--color-fg) 3.5%, transparent) 1px, transparent 1.4px);
     background-size: 24px 24px;
   }
   :focus-visible {
@@ -344,7 +359,7 @@
   h1,
   h2,
   h3 {
-    font-weight: 700;
+    font-weight: 500;
   }
 }
 
@@ -415,8 +430,8 @@ input[type="range"].range::-moz-range-thumb {
   backdrop-filter: none !important;
 }
 [data-sonner-toast] [data-title] {
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.03em;
 }
 [data-sonner-toast] [data-description] {
   color: var(--color-fg-muted) !important;
@@ -426,10 +441,27 @@ input[type="range"].range::-moz-range-thumb {
   border: 1px solid var(--color-fg);
   background: var(--color-fg) !important;
   color: var(--color-bg) !important;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 [data-sonner-toast][data-type="error"] [data-icon] {
   color: var(--color-red);
+}
+
+/* ---- 2D galaxy fallback (three/GalaxyFallback.tsx): each orbit group revolves around the centre of the 100x100 viewBox */
+.galaxy-orbit {
+  transform-origin: 50px 50px;
+  animation: galaxy-spin linear infinite;
+}
+@keyframes galaxy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.galaxy-ring {
+  animation: blink 0.9s steps(1) infinite;
+}
+.galaxy-orb:hover circle:nth-of-type(2) {
+  fill-opacity: 1;
 }

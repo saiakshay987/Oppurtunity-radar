@@ -15,7 +15,7 @@ export function OrgLogo({ org, src, size = "md" }: { org: string; src: string | 
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setBroken(true)}
-        className={`${box} bg-white object-contain p-1 grayscale contrast-125`}
+        className={`${box} bg-[#e8e8e8] object-contain p-1 grayscale contrast-125`}
       />
     );
   }

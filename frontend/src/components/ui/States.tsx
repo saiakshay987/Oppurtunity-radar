@@ -36,7 +36,7 @@ export function ErrorState({ error, onRetry, title = "Couldn't load this" }: { e
       <div className="mb-5" aria-hidden>
         <PixelArt name="alert" />
       </div>
-      <h3 className="flex items-center gap-2 text-sm font-bold tracking-[0.1em] uppercase">
+      <h3 className="flex items-center gap-2 text-sm font-medium tracking-[0.05em] uppercase">
         <span aria-hidden className="size-2 shrink-0 rounded-full bg-red" />
         {title}
       </h3>

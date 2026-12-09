@@ -44,7 +44,7 @@ export function NotesField({ id, initial }: { id: string; initial: string }) {
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between">
-        <label htmlFor={`notes-${id}`} className="caps slashes text-[11px] font-bold text-fg-muted">
+        <label htmlFor={`notes-${id}`} className="caps slashes text-[11px] font-medium text-fg-muted">
           Notes
         </label>
         <span className="caps flex items-center gap-1.5 text-[10.5px] text-fg-subtle" aria-live="polite">

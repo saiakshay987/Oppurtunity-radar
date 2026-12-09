@@ -21,7 +21,7 @@ export function StatusSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as Status)}
-        className={`peer h-8 max-w-[10.5rem] cursor-pointer appearance-none border border-line-strong bg-bg pr-7 pl-2.5 text-[11px] font-bold tracking-[0.08em] uppercase hover:bg-fg hover:text-bg ${value === "new" || value === "hidden" ? "text-fg-subtle hover:text-bg" : "text-fg"}`}
+        className={`peer h-8 max-w-[10.5rem] cursor-pointer appearance-none border border-line-strong bg-bg pr-7 pl-2.5 text-[11px] font-medium tracking-[0.05em] uppercase hover:bg-fg hover:text-bg ${value === "new" || value === "hidden" ? "text-fg-subtle hover:text-bg" : "text-fg"}`}
       >
         {STATUSES.map((s) => (
           <option key={s} value={s}>

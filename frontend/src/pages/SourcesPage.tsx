@@ -101,7 +101,7 @@ export default function SourcesPage() {
               { label: "Items (last run)", value: String(totalItems), icon: Database },
             ].map(({ label, value, icon: Icon }) => (
               <div key={label} className={`panel p-3.5 ${label === "Failing" && failing ? "border-red!" : ""}`}>
-                <div className="caps flex items-center justify-between gap-2 text-[10px] font-bold text-fg-muted">
+                <div className="caps flex items-center justify-between gap-2 text-[10px] font-medium text-fg-muted">
                   {label}
                   <Icon className="hidden size-4 shrink-0 sm:block" aria-hidden />
                 </div>
@@ -139,7 +139,7 @@ export default function SourcesPage() {
                         <span className={`block size-2.5 rounded-full ${DOT[h].cls}`} role="img" aria-label={DOT[h].label} title={DOT[h].label} />
                       </td>
                       <td className="px-3 py-3">
-                        <div className="font-bold">{s.name}</div>
+                        <div className="font-medium">{s.name}</div>
                         <div className="tabular text-[12px] text-fg-subtle">{s.key}</div>
                       </td>
                       <td className="px-3 py-3">

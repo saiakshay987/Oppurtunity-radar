@@ -1,45 +1,64 @@
-// Scene graph + interaction (hover, click, camera, auto-rotate) (owner: 3D agent).
+// Scene graph + interaction (hover, click, camera, time scale) (owner: FINAL-UI agent).
+//
+// Time: orbs move with scene time (sim.time). Hovering an orb eases the time scale to HOVER_TIME_SCALE so it is easy to
+// click; while an orb is selected the scale eases to 0 and the camera glides to the orb's resting position; clearing the
+// selection resumes the motion. The camera never auto-rotates: it drifts a few degrees back and forth when idle.
 import { CameraControls } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Vector3 } from "three";
 import type { OppType } from "@/api/types";
 import { Core } from "./Core";
 import { HoverTooltip } from "./HoverTooltip";
 import { Nodes } from "./Nodes";
-import { Rings } from "./Rings";
+import { Orbits } from "./Orbits";
 import { Starfield } from "./Starfield";
-import { DEFAULT_CAMERA, MAX_DISTANCE, MIN_DISTANCE, TYPE_INDEX } from "./constants";
-import type { GalaxyLayout } from "./layout";
-import { pickNode } from "./picking";
-import { usePixel } from "./pixelContext";
+import {
+  CAMERA_ELEVATION_DEG,
+  DEFAULT_TARGET,
+  HOVER_TIME_SCALE,
+  MAX_DISTANCE,
+  MIN_DISTANCE,
+  TIME_SCALE_RATE,
+  TYPE_INDEX,
+} from "./constants";
+import { fitDistance } from "./fit";
+import { layoutPosition, type GalaxyLayout } from "./layout";
+import { pickNode, projectToScreen } from "./picking";
+import { settledTime, useSim } from "./sim";
 
-const IDLE_BEFORE_ROTATE_MS = 2500;
-const AUTO_ROTATE_RAD_PER_S = 0.05;
+const IDLE_BEFORE_DRIFT_MS = 2500;
 const CLICK_MAX_MOVE_PX = 6;
 const CLICK_MAX_MS = 600;
-/** Quantised snap at the end of a camera glide: fractions of the final distance, applied in discrete jumps. */
-const SETTLE_STEPS = [0.03, -0.022, 0.012, 0] as const;
-const SETTLE_STEP_MS = 70;
+const REPICK_MS = 150;
+const DEG = Math.PI / 180;
 
 interface Props {
   layout: GalaxyLayout;
   selectedId?: string;
   onSelect(id: string): void;
   filterType?: OppType;
+  /** Static scene: no motion, no drift, instant camera moves. */
   reducedMotion: boolean;
+  /** Extra glow in the shaders when Bloom is off. */
+  glow: number;
   /** Incremented by the parent to request "back to overview". */
   resetToken: number;
   /** Called once per measured slow window; the parent lowers quality. */
   onSlow(): void;
 }
 
-export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedMotion, resetToken, onSlow }: Props) {
+/** Camera distance that fits the whole system (perspective included) for a canvas of this size. */
+export function overviewDistance(width: number, height: number): number {
+  return fitDistance(width, height, CAMERA_ELEVATION_DEG * DEG, 0.94, 0.82, 22, MAX_DISTANCE - 5);
+}
+
+export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedMotion, glow, resetToken, onSlow }: Props) {
   const gl = useThree((s) => s.gl);
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   const invalidate = useThree((s) => s.invalidate);
-  const pixel = usePixel();
+  const sim = useSim();
 
   const controls = useRef<CameraControls>(null);
   const intro = useRef(reducedMotion ? 1 : 0);
@@ -52,8 +71,9 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
   // Latest values for the long-lived DOM listeners / frame loop (avoids re-subscribing).
   const live = useRef({ layout, filterType, size, onSelect, reducedMotion, selectedIdx });
   live.current = { layout, filterType, size, onSelect, reducedMotion, selectedIdx };
+  sim.still = reducedMotion;
 
-  const pointer = useRef({ x: 0, y: 0, inside: false, down: false, dx: 0, dy: 0, t: 0 });
+  const pointer = useRef({ x: 0, y: 0, inside: false, down: false, dx: 0, dy: 0, t: 0, dirty: false, lastPick: 0 });
   const interacting = useRef(false);
   const lastInteraction = useRef(performance.now());
 
@@ -64,100 +84,95 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
 
   const pickAt = useCallback(
     (x: number, y: number) => {
-      if (intro.current < 0.98) return -1;
+      if (intro.current < 0.9) return -1;
       const { layout: l, size: s } = live.current;
-      return pickNode(l, camera, s.width, s.height, x, y, isActive, pixel.grid.current.cellCss);
+      return pickNode(l, camera, s.width, s.height, x, y, { time: sim.time, isActive });
     },
-    [camera, isActive, pixel],
+    [camera, isActive, sim],
   );
 
-  const setHoverIdx = useCallback((idx: number) => {
-    if (hoverRef.current === idx) return;
-    hoverRef.current = idx;
-    setHover(idx);
-    invalidate();
-  }, [invalidate]);
-
-  // ---- camera moves -------------------------------------------------------------------------
-  // Glides stay smooth (they are UX); when one ends the camera does a short quantised snap (3 stepped jumps).
-  const moveToken = useRef(0);
-  const settleTimer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(settleTimer.current), []);
-
-  const settle = useCallback(
-    (token: number) => {
-      const c = controls.current;
-      if (!c || live.current.reducedMotion) return;
-      const d0 = c.distance;
-      let i = 0;
-      const tick = () => {
-        if (token !== moveToken.current || interacting.current || !controls.current) return;
-        void c.dollyTo(d0 * (1 - SETTLE_STEPS[i]!), false);
-        invalidate();
-        if (++i < SETTLE_STEPS.length) settleTimer.current = window.setTimeout(tick, SETTLE_STEP_MS);
-      };
-      tick();
+  const setHoverIdx = useCallback(
+    (idx: number) => {
+      if (hoverRef.current === idx) return;
+      hoverRef.current = idx;
+      setHover(idx);
+      invalidate();
     },
     [invalidate],
   );
 
+  // ---- camera moves ---------------------------------------------------------------------------
   const glideTo = useCallback(
     (c: CameraControls, pos: readonly [number, number, number], target: readonly [number, number, number]) => {
-      const animate = !live.current.reducedMotion;
-      const token = ++moveToken.current;
-      window.clearTimeout(settleTimer.current);
-      const done = c.setLookAt(pos[0], pos[1], pos[2], target[0], target[1], target[2], animate);
-      if (animate) void done.then(() => settle(token));
+      void c.setLookAt(pos[0], pos[1], pos[2], target[0], target[1], target[2], !live.current.reducedMotion);
     },
-    [settle],
+    [],
   );
 
-  const flyToOverview = useCallback((animate: boolean) => {
-    const c = controls.current;
-    if (!c) return;
-    const p = DEFAULT_CAMERA.position;
-    const t = DEFAULT_CAMERA.target;
-    // Narrow / portrait canvases need the camera further back to keep the whole galaxy in view.
+  const overviewPosition = useCallback((): [number, number, number] => {
     const { width, height } = live.current.size;
-    const k = Math.min(1.7, Math.max(1, 1.3 / Math.max(0.2, width / Math.max(1, height))));
-    const pos = [t[0] + (p[0] - t[0]) * k, t[1] + (p[1] - t[1]) * k, t[2] + (p[2] - t[2]) * k] as const;
-    if (animate) glideTo(c, pos, t);
-    else {
-      moveToken.current++;
-      void c.setLookAt(pos[0], pos[1], pos[2], t[0], t[1], t[2], false);
-    }
-    focusedId.current = null;
-  }, [glideTo]);
+    const d = overviewDistance(width, height);
+    const e = CAMERA_ELEVATION_DEG * DEG;
+    const t = DEFAULT_TARGET;
+    return [t[0], t[1] + d * Math.sin(e), t[2] + d * Math.cos(e)];
+  }, []);
 
-  const flyToNode = useCallback((idx: number) => {
-    const c = controls.current;
-    const { layout: l } = live.current;
-    if (!c || idx < 0 || idx >= l.count) return;
-    const x = l.positions[idx * 3]!;
-    const y = l.positions[idx * 3 + 1]!;
-    const z = l.positions[idx * 3 + 2]!;
-    // Approach from the outside of the ring (core behind the node), slightly raised.
-    const dir = new Vector3(x, y, z);
-    if (dir.lengthSq() < 1e-4) dir.set(0, 0, 1);
-    dir.normalize().multiplyScalar(8.5);
-    glideTo(c, [x + dir.x, y + dir.y + 2.5, z + dir.z], [x, y, z]);
-    focusedId.current = l.items[idx]!.id;
-  }, [glideTo]);
+  const flyToOverview = useCallback(
+    (animate: boolean) => {
+      const c = controls.current;
+      if (!c) return;
+      const t = DEFAULT_TARGET;
+      const pos = overviewPosition();
+      if (animate) glideTo(c, pos, t);
+      else void c.setLookAt(pos[0], pos[1], pos[2], t[0], t[1], t[2], false);
+      focusedId.current = null;
+    },
+    [glideTo, overviewPosition],
+  );
+
+  const flyToNode = useCallback(
+    (idx: number) => {
+      const c = controls.current;
+      const { layout: l } = live.current;
+      if (!c || idx < 0 || idx >= l.count) return;
+      // The orb is about to stop: aim for where it will be at rest, not where it is now.
+      const p = new Float32Array(3);
+      layoutPosition(l, idx, settledTime(sim, TIME_SCALE_RATE), p);
+      const orb = new Vector3(p[0], p[1], p[2]);
+      const radial = orb.clone().normalize();
+      const towardCam = camera.position.clone().sub(orb).normalize();
+      const dir = radial.multiplyScalar(0.5).add(towardCam.multiplyScalar(0.5)).normalize();
+      glideTo(c, [orb.x + dir.x * 17, orb.y + dir.y * 17 + 2.5, orb.z + dir.z * 17], [orb.x, orb.y, orb.z]);
+      focusedId.current = l.items[idx]!.id;
+    },
+    [camera, glideTo, sim],
+  );
 
   // Initial camera: dolly in from far away (or jump when reduced motion is on).
   useEffect(() => {
     const c = controls.current;
     if (!c) return;
     const A = (c.constructor as unknown as { ACTION: Record<string, number> }).ACTION;
-    c.mouseButtons.right = A.NONE as typeof c.mouseButtons.right; // keep the galaxy centred; "reset" recentres
+    c.mouseButtons.right = A.NONE as typeof c.mouseButtons.right; // keep the system centred; "reset" recentres
     c.minDistance = MIN_DISTANCE;
     c.maxDistance = MAX_DISTANCE;
-    c.smoothTime = 0.45;
+    c.smoothTime = 0.5;
     c.draggingSmoothTime = 0.12;
-    const s = DEFAULT_CAMERA.introPosition;
-    if (!live.current.reducedMotion) void c.setLookAt(s[0], s[1], s[2], 0, 0, 0, false);
-    flyToOverview(true);
-  }, [flyToOverview]);
+    if (!live.current.reducedMotion) {
+      const p = overviewPosition();
+      void c.setLookAt(p[0], p[1] + 14, p[2] * 1.9, 0, 0, 0, false);
+    }
+    flyToOverview(!live.current.reducedMotion);
+  }, [flyToOverview, overviewPosition]);
+
+  // Re-fit when the canvas is resized (only while the user has not moved the camera).
+  const lastFit = useRef({ w: size.width, h: size.height });
+  useEffect(() => {
+    const prev = lastFit.current;
+    lastFit.current = { w: size.width, h: size.height };
+    if (prev.w === size.width && prev.h === size.height) return;
+    if (!focusedId.current && !interacting.current) flyToOverview(false);
+  }, [size.width, size.height, flyToOverview]);
 
   // External selection (e.g. clicking a card in the list) -> glide there; deselect -> back to overview.
   useEffect(() => {
@@ -169,7 +184,7 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
     if (resetToken > 0) flyToOverview(true);
   }, [resetToken, flyToOverview]);
 
-  // ---- pointer input (listeners on the canvas element; no R3F raycasting needed) -------------
+  // ---- pointer input (listeners on the canvas element; picking is by projection, not raycasting) ----
   useEffect(() => {
     const el = gl.domElement;
     const local = (e: PointerEvent) => {
@@ -182,8 +197,9 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
       p.x = x;
       p.y = y;
       p.inside = true;
+      p.dirty = true; // re-pick on the next frame (picking is throttled to pointer moves)
       if (e.buttons !== 0) setHoverIdx(-1); // dragging the camera
-      else invalidate(); // let the next frame re-pick
+      else invalidate();
     };
     const onLeave = () => {
       pointer.current.inside = false;
@@ -238,18 +254,70 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
     if (hoverRef.current >= layout.count || (hoverRef.current >= 0 && !isActive(layout.types[hoverRef.current]!))) setHoverIdx(-1);
   }, [layout, filterType, isActive, setHoverIdx]);
 
-  // ---- per-frame: hover picking, idle auto-rotate, slow-frame detection ----------------------
-  const perf = useRef({ acc: 0, frames: 0, slowWindows: 0 });
-  useFrame((_, delta) => {
-    const p = pointer.current;
-    if (p.inside && !p.down) setHoverIdx(pickAt(p.x, p.y));
+  // Dev only: lets the screenshot / perf scripts find an orb on screen and read the scene time.
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const p = new Float32Array(3);
+    (window as unknown as Record<string, unknown>).__galaxy = {
+      count: layout.count,
+      time: () => sim.time,
+      timeScale: () => sim.timeScale,
+      hover: () => hoverRef.current,
+      project: (i: number): [number, number] | null => {
+        layoutPosition(layout, i, sim.time, p);
+        const s = live.current.size;
+        return projectToScreen(camera, s.width, s.height, p[0]!, p[1]!, p[2]!);
+      },
+      item: (i: number) => ({ id: layout.items[i]!.id, orbit: layout.orbit[i], urgent: layout.urgent[i], score: layout.items[i]!.match.score, type: layout.items[i]!.type }),
+    };
+  }, [layout, camera, sim]);
 
+  // ---- per-frame -------------------------------------------------------------------------------
+  const lastCalls = useRef(0);
+  // Scene clock first (priority -2), so every other frame callback sees one consistent `sim.time`.
+  useFrame((state, delta) => {
+    const dt = Math.min(delta, 0.1);
+    const l = live.current;
+    sim.still = l.reducedMotion;
+    sim.uCamDist.value = state.camera.position.length();
+    if (sim.still) {
+      sim.time = 0;
+      sim.clock = 0;
+      sim.timeScale = 1;
+    } else {
+      sim.timeTarget = l.selectedIdx >= 0 ? 0 : hoverRef.current >= 0 ? HOVER_TIME_SCALE : 1;
+      const k = 1 - Math.exp(-TIME_SCALE_RATE * dt);
+      sim.timeScale += (sim.timeTarget - sim.timeScale) * k;
+      if (Math.abs(sim.timeTarget - sim.timeScale) < 0.001) sim.timeScale = sim.timeTarget;
+      sim.time += dt * sim.timeScale;
+      sim.clock = state.clock.elapsedTime;
+    }
+    sim.uTime.value = sim.time;
+    sim.uClock.value = sim.clock;
+    // diagnostics: draw calls of the previous frame (autoReset is off, see GalaxyCanvas), then reset for this one
+    lastCalls.current = state.gl.info.render.calls;
+    state.gl.info.reset();
+  }, -2);
+
+  const perf = useRef({ acc: 0, frames: 0, slowWindows: 0 });
+  useFrame((state, delta) => {
+    const p = pointer.current;
+    const now = performance.now();
+    // Picking is throttled to pointer moves (plus a slow refresh so an orb that drifted away from a still pointer lets go).
+    if (p.inside && !p.down && (p.dirty || now - p.lastPick > REPICK_MS)) {
+      p.dirty = false;
+      p.lastPick = now;
+      setHoverIdx(pickAt(p.x, p.y));
+    }
+
+    // Gentle camera drift (not a rotation): a few degrees of azimuth / elevation back and forth while idle.
     const c = controls.current;
     const l = live.current;
-    const idle = !interacting.current && performance.now() - lastInteraction.current > IDLE_BEFORE_ROTATE_MS;
-    // Auto-rotate when idle; paused while hovering a node or while one is selected/focused.
+    const idle = !interacting.current && now - lastInteraction.current > IDLE_BEFORE_DRIFT_MS;
     if (c && idle && !l.reducedMotion && hoverRef.current < 0 && l.selectedIdx < 0 && !focusedId.current && intro.current >= 1) {
-      void c.rotate(Math.min(delta, 0.1) * AUTO_ROTATE_RAD_PER_S, 0, false);
+      const dt = Math.min(delta, 0.1);
+      const t = state.clock.elapsedTime;
+      void c.rotate(dt * 0.016 * Math.cos(t * 0.12), dt * 0.006 * Math.cos(t * 0.083 + 1), false);
     }
 
     // Quality watchdog (only meaningful in the continuous loop): ~1.5 s windows, ignoring hitches.
@@ -262,6 +330,10 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
       pf.frames++;
       if (pf.acc >= 1.5) {
         const fps = pf.frames / pf.acc;
+        const ds = state.gl.domElement.dataset;
+        ds.galaxyFps = fps.toFixed(1); // diagnostics
+        ds.galaxyCalls = String(lastCalls.current);
+        ds.galaxyTimescale = sim.timeScale.toFixed(2);
         pf.slowWindows = fps < 38 ? pf.slowWindows + 1 : 0;
         pf.acc = 0;
         pf.frames = 0;
@@ -273,11 +345,8 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
     }
   });
 
-  const hovered = hover >= 0 && hover < layout.count ? layout.items[hover] : undefined;
-  const hoverPos = useMemo<[number, number, number] | null>(
-    () => (hovered ? [layout.positions[hover * 3]!, layout.positions[hover * 3 + 1]!, layout.positions[hover * 3 + 2]!] : null),
-    [hovered, hover, layout],
-  );
+  const shown = hover >= 0 && hover < layout.count ? hover : selectedIdx;
+  const shownItem = shown >= 0 && shown < layout.count ? layout.items[shown] : undefined;
 
   return (
     <>
@@ -292,11 +361,11 @@ export function GalaxyScene({ layout, selectedId, onSelect, filterType, reducedM
           lastInteraction.current = performance.now();
         }}
       />
-      <Starfield reducedMotion={reducedMotion} />
-      <Rings />
-      <Core />
-      <Nodes layout={layout} filterType={filterType} hoverIdx={hover} selectedIdx={selectedIdx} intro={intro} reducedMotion={reducedMotion} />
-      {hovered && hoverPos ? <HoverTooltip item={hovered} position={hoverPos} /> : null}
+      <Starfield />
+      <Orbits selectedOrbit={selectedIdx >= 0 ? layout.orbit[selectedIdx]! : -1} />
+      <Core glow={glow} />
+      <Nodes layout={layout} filterType={filterType} hoverIdx={hover} selectedIdx={selectedIdx} intro={intro} reducedMotion={reducedMotion} glow={glow} />
+      {shownItem ? <HoverTooltip key={shownItem.id} layout={layout} index={shown} item={shownItem} /> : null}
     </>
   );
 }

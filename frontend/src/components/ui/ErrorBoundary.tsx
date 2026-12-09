@@ -37,7 +37,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="mb-5" aria-hidden>
           <PixelArt name="alert" />
         </div>
-        <h2 className="flex items-center gap-2 text-sm font-bold tracking-[0.1em] uppercase">
+        <h2 className="flex items-center gap-2 text-sm font-medium tracking-[0.05em] uppercase">
           <span aria-hidden className="size-2 shrink-0 rounded-full bg-red" />
           {this.props.label ?? "This page"} hit a snag
         </h2>

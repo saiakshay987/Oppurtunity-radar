@@ -66,7 +66,7 @@ export function TopBar() {
       <div className="ml-auto flex items-center gap-2">
         {USE_MOCKS && (
           <span
-            className="caps hidden rounded-full border border-fg-subtle px-2 py-0.5 text-[10px] font-bold text-fg-muted lg:inline"
+            className="caps hidden rounded-full border border-fg-subtle px-2 py-0.5 text-[10px] font-medium text-fg-muted lg:inline"
             title="Serving fixture data - no backend needed"
           >
             Mock data

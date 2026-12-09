@@ -15,7 +15,7 @@ export function Switch({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className={`inline-flex h-8 items-center gap-2.5 border px-2.5 text-[11px] font-bold tracking-[0.08em] uppercase hover:bg-fg hover:text-bg ${checked ? "border-fg text-fg" : "border-line-strong text-fg-muted"} ${className}`}
+      className={`inline-flex h-8 items-center gap-2.5 border px-2.5 text-[11px] font-medium tracking-[0.05em] uppercase hover:bg-fg hover:text-bg ${checked ? "border-fg text-fg" : "border-line-strong text-fg-muted"} ${className}`}
     >
       {/* square track, round knob: red when on (the selected-state dot) */}
       <span aria-hidden className="relative h-4 w-8 shrink-0 border border-current">

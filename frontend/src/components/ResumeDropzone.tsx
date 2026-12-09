@@ -81,7 +81,7 @@ export function ResumeDropzone({ profile }: { profile: Profile }) {
         {busy ? (
           <div className="w-full max-w-xs">
             <DotSpinner className="mx-auto mb-3" />
-            <p className="caps text-[11px] font-bold">{pct < 100 ? "Uploading…" : "Extracting skills…"}</p>
+            <p className="caps text-[11px] font-medium">{pct < 100 ? "Uploading…" : "Extracting skills…"}</p>
             {/* segmented progress: 20 blocks */}
             <div
               role="progressbar"
@@ -95,12 +95,12 @@ export function ResumeDropzone({ profile }: { profile: Profile }) {
                 <span key={i} className={`h-2.5 flex-1 ${i < Math.round(pct / 5) ? "bg-current" : "border border-current opacity-40"}`} />
               ))}
             </div>
-            <p className="dm mt-2 text-[20px]">{pct}%</p>
+            <p className="dm dm-sm mt-2 text-[20px]">{pct}%</p>
           </div>
         ) : (
           <>
             <PixelArt name="upload" cell={5} />
-            <p className="mt-1 text-[13px] font-bold">{over ? "Drop it!" : "Drag & drop your resume PDF"}</p>
+            <p className="mt-1 text-[13px] font-medium">{over ? "Drop it!" : "Drag & drop your resume PDF"}</p>
             <p className={`text-[12px] ${over ? "text-bg" : "text-fg-subtle"}`}>or click to browse · PDF up to 10 MB</p>
           </>
         )}
@@ -110,7 +110,7 @@ export function ResumeDropzone({ profile }: { profile: Profile }) {
         <div className="mt-4 flex items-start gap-3 border border-line p-3">
           <FileText className="mt-0.5 size-5 shrink-0 text-fg-muted" aria-hidden />
           <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1.5 truncate text-[13px] font-bold">
+            <p className="flex items-center gap-1.5 truncate text-[13px] font-medium">
               {profile.resume_filename}
               <Check className="size-3.5 shrink-0" aria-label="Parsed" />
             </p>

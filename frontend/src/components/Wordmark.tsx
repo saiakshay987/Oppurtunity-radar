@@ -3,7 +3,7 @@ export function Wordmark({ vertical = false, className = "" }: { vertical?: bool
   return (
     <span className={`inline-flex items-center gap-1.5 ${vertical ? "flex-col-reverse" : ""} ${className}`}>
       <span
-        className="dm tracking-[0.08em] text-fg"
+        className="dm tracking-[0.05em] text-fg"
         style={vertical ? { writingMode: "vertical-rl", transform: "rotate(180deg)" } : undefined}
       >
         OPPRADAR

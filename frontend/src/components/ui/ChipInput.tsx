@@ -48,7 +48,7 @@ export function ChipInput({
 
   return (
     <div>
-      <label htmlFor={id} className="caps mb-2 block text-[10.5px] font-bold text-fg-subtle">
+      <label htmlFor={id} className="caps mb-2 block text-[10.5px] font-medium text-fg-subtle">
         {label}
       </label>
       <div

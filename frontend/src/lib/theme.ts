@@ -5,10 +5,10 @@ import type { OppType } from "@/api/types";
  * greys, distinct enough to tell apart on black (the type is also spelled out as glyph + label in the UI).
  */
 export const TYPE_COLORS: Record<OppType, string> = {
-  hackathon: "#ffffff",
-  internship: "#cccccc",
-  job: "#999999",
-  event: "#e6e6e6",
+  hackathon: "#e8e8e8",
+  internship: "#c4c4c4",
+  job: "#8f8f8f",
+  event: "#dcdcdc",
 };
 
 /** Type shapes: the only visual type signal besides the text label (no colour coding). */
@@ -20,7 +20,7 @@ export const TYPE_GLYPH: Record<OppType, string> = {
 };
 
 /** Kept for API compatibility: the UI no longer has a gradient accent. */
-export const ACCENT = { from: "#ffffff", to: "#cccccc" } as const;
+export const ACCENT = { from: "#e8e8e8", to: "#c4c4c4" } as const;
 
 /** Signal red: urgency, the selected-state dot and errors only. */
 export const RED = "#d71921";

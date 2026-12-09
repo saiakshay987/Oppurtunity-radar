@@ -23,7 +23,7 @@ function Card({ title, children, aside }: { title: string; children: React.React
   return (
     <section className="panel p-4 sm:p-5">
       <div className="mb-5 flex items-center justify-between gap-3 border-b border-dotted border-line-strong pb-3">
-        <h2 className="caps slashes text-[12px] font-bold">{title}</h2>
+        <h2 className="caps slashes text-[12px] font-medium">{title}</h2>
         {aside}
       </div>
       {children}
@@ -149,7 +149,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
           </Card>
 
           <Card title="GitHub">
-            <label htmlFor="gh" className="caps mb-2 block text-[10.5px] font-bold text-fg-subtle">
+            <label htmlFor="gh" className="caps mb-2 block text-[10.5px] font-medium text-fg-subtle">
               Username
             </label>
             <div className="field-focus flex items-center">
@@ -173,7 +173,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
               </p>
             )}
             <div className="mt-4">
-              <h3 className="caps slashes mb-3 text-[11px] font-bold text-fg-muted">Top languages</h3>
+              <h3 className="caps slashes mb-3 text-[11px] font-medium text-fg-muted">Top languages</h3>
               {ghTrim !== (profile.github_username ?? "") && (
                 <p className="mb-2 text-[12px] text-fg-muted">Save to sync languages for @{ghTrim || "…"}.</p>
               )}
@@ -196,7 +196,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
             <ChipInput label="Roles you want" value={prefs.roles} onChange={(roles) => patch({ roles })} normalize={(s) => s.trim()} placeholder="e.g. ML engineer intern" />
 
             <fieldset>
-              <legend className="caps mb-2 text-[10.5px] font-bold text-fg-subtle">Opportunity types</legend>
+              <legend className="caps mb-2 text-[10.5px] font-medium text-fg-subtle">Opportunity types</legend>
               <div className="flex flex-wrap gap-1.5">
                 {OPP_TYPES.map((t) => {
                   const on = prefs.types.includes(t);
@@ -236,7 +236,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
             <ChipInput label="Exclude keywords" value={prefs.exclude_keywords} onChange={(exclude_keywords) => patch({ exclude_keywords })} hint="Matches containing these rank lower." />
 
             <div>
-              <span className="caps mb-2 block text-[10.5px] font-bold text-fg-subtle">Hackathons</span>
+              <span className="caps mb-2 block text-[10.5px] font-medium text-fg-subtle">Hackathons</span>
               <Segmented<HackathonMode>
                 label="Hackathon format"
                 value={prefs.hackathon_mode}
@@ -250,7 +250,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
             </div>
 
             <div>
-              <label htmlFor="stipend" className="caps mb-2 block text-[10.5px] font-bold text-fg-subtle">
+              <label htmlFor="stipend" className="caps mb-2 block text-[10.5px] font-medium text-fg-subtle">
                 Minimum stipend
               </label>
               <input
@@ -265,7 +265,7 @@ function ProfileEditor({ profile }: { profile: Profile }) {
             </div>
 
             <div>
-              <label htmlFor="grad" className="caps mb-2 block text-[10.5px] font-bold text-fg-subtle">
+              <label htmlFor="grad" className="caps mb-2 block text-[10.5px] font-medium text-fg-subtle">
                 Graduation year
               </label>
               <input

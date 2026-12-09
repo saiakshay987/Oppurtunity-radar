@@ -18,7 +18,7 @@ const SORTS: { value: SortKey; label: string }[] = [
   { value: "posted", label: "Newest" },
 ];
 
-const selectCls = "field-focus h-8 cursor-pointer px-2.5 text-[11px] font-bold tracking-[0.06em] text-fg uppercase";
+const selectCls = "field-focus h-8 cursor-pointer px-2.5 text-[11px] font-medium tracking-[0.06em] text-fg uppercase";
 
 export default function FeedPage() {
   const { filters, set, reset, query, activeCount } = useFeedFilters();
@@ -142,7 +142,7 @@ export default function FeedPage() {
               className="range w-32"
               aria-valuetext={`${filters.min} out of 100`}
             />
-            <output className="dm w-8 text-right text-[16px] text-fg">{filters.min}</output>
+            <output className="dm dm-sm w-8 text-right text-[16px] text-fg">{filters.min}</output>
           </label>
 
           <div className="caps flex items-center gap-2 text-[10.5px] text-fg-subtle" role="group" aria-label="Due within">

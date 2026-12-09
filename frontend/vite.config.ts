@@ -12,7 +12,7 @@ export default defineConfig({
     },
   },
   build: {
-    chunkSizeWarningLimit: 700, // only the lazy three.js chunk (~686 kB, Dashboard galaxy only) is above the default 500 kB
+    chunkSizeWarningLimit: 1000, // only the lazy galaxy chunk (three.js + postprocessing Bloom, ~945 kB / 248 kB gz, Dashboard only) is above the default 500 kB
     rolldownOptions: {
       output: {
         // Split the vendor code that every page needs into long-cacheable chunks so the entry chunk stays small

@@ -25,5 +25,5 @@ export function CountUp({ value, duration = 0.6 }: { value: number; duration?: n
     return () => controls.stop();
   }, [value, duration, reduce]);
 
-  return <span className="tabular">{shown}</span>;
+  return <span className="tabular-nums">{shown}</span>;
 }

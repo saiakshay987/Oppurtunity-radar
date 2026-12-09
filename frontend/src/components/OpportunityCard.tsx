@@ -53,7 +53,7 @@ function OpportunityCardImpl({ item, layout = false, className = "" }: Props) {
         <div className="flex items-start gap-3">
           <OrgLogo org={item.org} src={item.org_logo} />
           <div className="min-w-0 flex-1">
-            <h3 className="line-clamp-2 text-[14px] leading-snug font-bold">
+            <h3 className="line-clamp-2 text-[14px] leading-snug font-medium">
               {/* stretched button: whole card opens the drawer, but real buttons below stay independent */}
               <button
                 type="button"
@@ -70,7 +70,7 @@ function OpportunityCardImpl({ item, layout = false, className = "" }: Props) {
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-fg-muted">
           {item.is_remote && (
-            <span className="caps inline-flex items-center gap-1 border border-current px-1.5 py-0.5 text-[10px] font-bold text-fg">
+            <span className="caps inline-flex items-center gap-1 border border-current px-1.5 py-0.5 text-[10px] font-medium text-fg">
               <Wifi className="size-3" aria-hidden /> Remote
             </span>
           )}

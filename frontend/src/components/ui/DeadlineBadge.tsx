@@ -52,11 +52,11 @@ export function DeadlineBadge({ deadline, source = "explicit", className = "", c
         {!deadline && <InfinityIcon className="size-3.5" aria-hidden />}
         {digits ? (
           <>
-            <span className="dm text-[17px] tracking-wide">{label}</span>
-            {!compact && <span className="text-[10px] font-bold tracking-[0.12em] uppercase">{" left"}</span>}
+            <span className="dm dm-sm text-[17px] tracking-wide">{label}</span>
+            {!compact && <span className="text-[10px] font-medium tracking-[0.06em] uppercase">{" left"}</span>}
           </>
         ) : (
-          <span className="text-[10.5px] font-bold tracking-[0.12em] uppercase">{label}</span>
+          <span className="text-[10.5px] font-medium tracking-[0.06em] uppercase">{label}</span>
         )}
       </span>
       <span

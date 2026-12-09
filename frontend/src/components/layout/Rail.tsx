@@ -27,7 +27,7 @@ export function Rail() {
                 <Icon className="size-5" aria-hidden />
                 <span
                   role="tooltip"
-                  className="panel-2 caps pointer-events-none absolute left-full z-50 ml-3 hidden border-line-strong! px-2.5 py-1 text-[11px] font-bold whitespace-nowrap text-fg group-hover:block group-focus-visible:block"
+                  className="panel-2 caps pointer-events-none absolute left-full z-50 ml-3 hidden border-line-strong! px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-fg group-hover:block group-focus-visible:block"
                 >
                   {label}
                 </span>
@@ -45,7 +45,7 @@ export function Rail() {
             to={to}
             end={end}
             className={({ isActive }) =>
-              `relative flex flex-1 flex-col items-center gap-1 py-2 text-[9.5px] font-bold tracking-[0.04em] uppercase ${isActive ? "text-fg" : "text-fg-subtle"}`
+              `relative flex flex-1 flex-col items-center gap-1 py-2 text-[9.5px] font-medium tracking-[0.04em] uppercase ${isActive ? "text-fg" : "text-fg-subtle"}`
             }
           >
             {({ isActive }) => (

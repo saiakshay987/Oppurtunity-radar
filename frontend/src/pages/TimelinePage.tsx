@@ -148,7 +148,7 @@ export default function TimelinePage() {
                       <div
                         key={m.label}
                         style={{ width: m.count * COL_W }}
-                        className="caps sticky left-0 overflow-hidden border-r border-line px-3 py-1.5 text-[11px] font-bold text-fg-muted last:border-r-0"
+                        className="caps sticky left-0 overflow-hidden border-r border-line px-3 py-1.5 text-[11px] font-medium text-fg-muted last:border-r-0"
                       >
                         {m.label}
                       </div>
@@ -174,7 +174,7 @@ export default function TimelinePage() {
                             className="relative flex w-full flex-col items-center py-2 hover:bg-fg hover:text-bg"
                           >
                             <span className="caps text-[10px] text-fg-subtle">{format(d, "EEE")}</span>
-                            <span className={`dm mt-1 grid size-7 place-items-center text-[18px] ${isToday ? "bg-fg text-bg" : "text-fg"}`}>
+                            <span className={`dm dm-sm mt-1 grid size-7 place-items-center text-[18px] ${isToday ? "bg-fg text-bg" : "text-fg"}`}>
                               {format(d, "d")}
                             </span>
                             {on && <span aria-hidden className="absolute top-1.5 right-1.5 size-1.5 rounded-full bg-red" />}
@@ -211,7 +211,7 @@ export default function TimelinePage() {
           {/* agenda */}
           <section aria-labelledby="agenda-h" className="mt-12">
             <div className="mb-5 flex items-center gap-3 border-b border-dotted border-line-strong pb-2.5">
-              <h2 id="agenda-h" className="caps slashes text-[12px] font-bold">
+              <h2 id="agenda-h" className="caps slashes text-[12px] font-medium">
                 {selected ? format(selected, "EEEE, d MMMM") : "Agenda"}
               </h2>
               {selected && (
@@ -236,7 +236,7 @@ export default function TimelinePage() {
                   if (!items.length) return null;
                   return (
                     <li key={dayKey(d)}>
-                      <h3 className="dm mb-3 text-[18px] uppercase">
+                      <h3 className="dm dm-sm mb-3 text-[18px] uppercase">
                         {isSameDay(d, today) ? "Today · " : ""}
                         {format(d, "EEE d MMM")}
                       </h3>
@@ -250,7 +250,7 @@ export default function TimelinePage() {
                               // min width: on phones the status + countdown wrap below instead of crushing the title to "Full-Sta…"
                               className="min-w-[11rem] flex-1 text-left"
                             >
-                              <span className="block truncate text-[13px] font-bold hover:underline">{o.title}</span>
+                              <span className="block truncate text-[13px] font-medium hover:underline">{o.title}</span>
                               <span className="block truncate text-[12px] text-fg-muted">{o.org}</span>
                             </button>
                             <div className="ml-auto flex items-center gap-2">
@@ -341,7 +341,7 @@ function MonthGrid({
                   e.stopPropagation();
                   onPick(d);
                 }}
-                className={`dm grid size-5 place-items-center text-[13px] ${isToday ? "bg-fg text-bg" : inWindow ? "text-fg" : "text-fg-subtle"}`}
+                className={`dm dm-sm grid size-5 place-items-center text-[13px] ${isToday ? "bg-fg text-bg" : inWindow ? "text-fg" : "text-fg-subtle"}`}
               >
                 {format(d, "d")}
               </button>

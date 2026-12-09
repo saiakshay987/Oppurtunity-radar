@@ -44,8 +44,8 @@ function Section({ status, items }: { status: Status; items: OpportunityWithMatc
       <header className="mb-3 flex items-center gap-2 border-b border-dotted border-line-strong px-1 pb-2.5">
         {/* hollow dot normally; the red "active" dot while a card is dragged over this column */}
         <span className={`size-2 shrink-0 rounded-full ${isOver ? "bg-red" : "border border-fg-subtle"}`} aria-hidden />
-        <h2 className="caps slashes text-[11px] font-bold">{col.title}</h2>
-        <span className="dm ml-auto text-[20px]">{items.length}</span>
+        <h2 className="caps slashes text-[11px] font-medium">{col.title}</h2>
+        <span className="dm dm-sm ml-auto text-[20px]">{items.length}</span>
       </header>
       <div className="flex flex-1 flex-col gap-2.5">
         {items.map((o) => (
