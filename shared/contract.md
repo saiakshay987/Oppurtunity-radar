@@ -118,6 +118,8 @@ All `Opportunity` fields **flattened at top level**, plus:
 | `keywords` | string[] | boost terms |
 | `exclude_keywords` | string[] | penalize/hide terms |
 | `graduation_year` | integer \| null | |
+| `min_stipend` | string \| null | free text, e.g. `"₹30,000/month"`; internships/jobs below it rank lower |
+| `hackathon_mode` | `"online"` \| `"offline"` \| `"both"` | default `"both"` |
 
 ### Profile
 | field | type | nullable | notes |
@@ -127,8 +129,10 @@ All `Opportunity` fields **flattened at top level**, plus:
 | `resume_uploaded_at` | datetime | yes | |
 | `resume_text_preview` | string | yes | first ≤ 500 chars of extracted text |
 | `skills` | string[] | no | normalized skills (resume ∪ GitHub ∪ manual) |
+| `manual_skills` | string[] | no | the user-added subset of `skills` (edited with `PUT skills`) |
 | `github_languages` | string[] | no | |
 | `github_topics` | string[] | no | |
+| `github` | `{languages: {name: string, weight: number}[]}` | yes | `null` until GitHub data exists. `name` = slug as in `github_languages`; `weight` = share (0–1) of the listed languages' code bytes, weights sum to ≈1, ordered desc |
 | `preferences` | Preferences | no | |
 | `updated_at` | datetime | yes | |
 
@@ -154,6 +158,7 @@ All `Opportunity` fields **flattened at top level**, plus:
 | `last_run` | datetime | yes | |
 | `last_count` | integer | no | items returned by the last run (0 if never) |
 | `last_error` | string | yes | `null` when the last run succeeded |
+| `partial_errors` | `{[sub_source]: string}` | no | boards/endpoints that failed in the last run although the collector succeeded; `{}` if none |
 
 ### RefreshRun
 ```jsonc
@@ -170,7 +175,8 @@ All `Opportunity` fields **flattened at top level**, plus:
   "new_count": 3
 }
 ```
-`per_source[*]`: `{status: SourceRunStatus, count: int, new: int, error: string | null}`.
+`per_source[*]`: `{status: SourceRunStatus, count: int, new: int, error: string | null, partial_errors: {[sub_source]: string}}`.
+`partial_errors` lists sub-sources (e.g. ATS board tokens) that failed while the collector as a whole succeeded (`{}` if none).
 
 ## 3. Endpoints
 
@@ -184,8 +190,10 @@ All `Opportunity` fields **flattened at top level**, plus:
 ### PUT /api/profile
 Partial update. Omitted keys are unchanged. `preferences`, when present, is **merged** key by key.
 ```json
-{ "github_username": "octo-dev", "preferences": { "remote_ok": true, "countries": ["IN"] } }
+{ "github_username": "octo-dev", "skills": ["rust"], "preferences": { "remote_ok": true, "countries": ["IN"] } }
 ```
+`skills`, when present, **replaces** the manual skill list (`manual_skills`); skills detected from the resume / GitHub are not
+affected. Manual skills are used by scoring like any other skill.
 `200` → `Profile` (updated). Changing the profile triggers rescoring (async; may lag a few seconds).
 
 ### POST /api/profile/resume
@@ -260,7 +268,7 @@ Both keys optional; omitted keys unchanged. `updated_at` is set to now.
 
 ### POST /api/refresh
 Body optional: `{"sources": ["devpost", "greenhouse"]}` (omit/`null` = all enabled sources).
-`202` → `{"run_id": "r_20261209_060000_ab12"}` · `409` `{"detail": "A refresh is already running"}`
+`202` → `{"run_id": "r_20261209_060000_ab12"}` · `409` `{"detail": "A refresh is already running", "run_id": "r_…"}` (`run_id` = the run in progress, so clients can attach to it)
 
 ### GET /api/refresh/{run_id}
 `200` → `RefreshRun` · `404` `{"detail": "Refresh run not found"}`
@@ -287,5 +295,5 @@ One all-day-less `VEVENT` per opportunity with `state.status ∈ {saved, applied
 - `shared/fixtures/opportunities.json`:
   `{"anchor": "<datetime>", "items": OpportunityWithMatch[]}` — 40 clearly fake items (org names end in "(Fake Co)" / `.example` domains).
   **Mock layers rebase every datetime by `floor_days(now − anchor)`** so deadlines stay in the future relative to today.
-  Both `backend/app/mock_data.py` and `frontend/src/api/mocks.ts` implement this.
+  `backend/app/seed.py` (fixture mode) and `frontend/src/api/mocks.ts` implement this.
 - `shared/fixtures/profile.json`: a `Profile`.

@@ -1,0 +1,636 @@
+{
+ "groww": {
+  "jobs": [
+   {
+    "absolute_url": "https://job-boards.eu.greenhouse.io/groww/jobs/5049076101",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": false
+     }
+    ],
+    "internal_job_id": 4657018101,
+    "location": {
+     "name": "Bengaluru, India"
+    },
+    "metadata": [
+     {
+      "id": 9193480101,
+      "name": "Designation",
+      "value": "Intern",
+      "value_type": "short_text"
+     }
+    ],
+    "id": 5049076101,
+    "updated_at": "2026-11-26T07:22:28-05:00",
+    "requisition_id": "GRID-18015",
+    "title": "Content - Intern",
+    "company_name": "Groww",
+    "first_published": "2026-11-26T07:19:15-05:00",
+    "language": "en",
+    "application_deadline": null,
+    "content": "&lt;div&gt;&lt;strong&gt;About Groww:&lt;/strong&gt;&lt;/div&gt;\n&lt;div&gt;We are a passionate group of people focused on making financial services accessible to every Indian through a multi-product platform. Each day, we help millions of customers take charge of their financial journey. Customer obsession is in our DNA. Every product, every design, every algorithm down to the tiniest detail is executed keeping the customers’ needs and convenience in mind. Our people are our greatest strength. Everyone at Groww is driven by ownership, customer-centricity, integrity and the passion to constantly challenge the status quo.&lt;/div&gt;\n&lt;div&gt;&amp;nbsp;&lt;/div&gt;\n&lt;div&gt;Are you as passionate about defying conventions and creating something extraordinary as we are? Let’s chat.&lt;/div&gt;\n&lt;div&gt;&amp;nbsp;&lt;/div&gt;\n&lt;div&gt;&lt;strong&gt;Our Vision&lt;/strong&gt;&lt;/div&gt;\n&lt;div&gt;Every individual deserves the knowledge, tools, and confidence to make informed financial decisions. At Groww, we are making sure every Indian feels empowered to do so through a cutting-edge multi-product platform offering a variety of financial services. Our long-term vision is to become the trusted financial partner for millions of Indians.&lt;/div&gt;\n&lt;div&gt;&amp;nbsp;&lt;/div&gt;\n&lt;div&gt;&lt;strong&gt;Our Values&lt;/strong&gt;&lt;/div&gt;\n&lt;div&gt;Our culture enables us to be what we are — India’s fastest-growing financial services company. It fosters an environment where collaboration, transparency, and open communication take center-stage and hierarchies fade away. There is space for every individual to be themselves and feel motivated to bring their best to the table, as well as craft a promising career for themselves.&lt;/div&gt;\n&lt;div&gt;The values that form our foundation are:&lt;/div&gt;\n&lt;ul&gt;\n&lt;li&gt;Radical customer centricity&lt;/li&gt;\n&lt;li&gt;Ownership-driven culture&lt;/li&gt;\n&lt;li&gt;Keeping everything simple&lt;/li&gt;\n&lt;li&gt;Long-term thinking&lt;/li&gt;\n&lt;li&gt;Complete transparency&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;About the Role: &lt;/strong&gt;We’re looking for a YouTube &amp;amp; Content Intern to manage and grow the YouTube presence.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Key Responsibilities:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Manage day-to-day YouTube channel operations, including publishing and content scheduling.&lt;/li&gt;\n&lt;li&gt;Research&amp;nbsp;guests&amp;nbsp;and&amp;nbsp;topics&amp;nbsp;for&amp;nbsp;upcoming&amp;nbsp;episodes.&lt;/li&gt;\n&lt;li&gt;Coordinate with editors and designers on video edits, thumbnails, and post-production.&lt;/li&gt;\n&lt;li&gt;Review videos, share edit notes, and identify highlights and timestamps for Shorts/clips.&lt;/li&gt;\n&lt;li&gt;Manage YouTube SEO and optimize content based on performance.&lt;/li&gt;\n&lt;li&gt;Create supporting carousel and social media content.&lt;/li&gt;\n&lt;li&gt;Publish content across YouTube, Instagram, and Medium.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Ideal Candidate:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Strong interest in YouTube, content, and digital media.&lt;/li&gt;\n&lt;li&gt;Should&amp;nbsp;know&amp;nbsp;any&amp;nbsp;two&amp;nbsp;regional&amp;nbsp;south&amp;nbsp;languages:&amp;nbsp;Tamil,&amp;nbsp;Kannada,&amp;nbsp;Telugu&amp;nbsp;or&amp;nbsp;Malayalam.&lt;/li&gt;\n&lt;li&gt;Good&amp;nbsp;understanding&amp;nbsp;of&amp;nbsp;YouTube&amp;nbsp;SEO&amp;nbsp;and&amp;nbsp;content&amp;nbsp;performance.&lt;/li&gt;\n&lt;li&gt;Strong&amp;nbsp;communication&amp;nbsp;and&amp;nbsp;coordination&amp;nbsp;skills.&lt;/li&gt;\n&lt;li&gt;Detail-oriented&amp;nbsp;and&amp;nbsp;comfortable&amp;nbsp;managing&amp;nbsp;multiple&amp;nbsp;content&amp;nbsp;pieces.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;",
+    "departments": [
+     {
+      "id": 4033749101,
+      "name": "Growth",
+      "child_ids": [
+       4092641101,
+       4092642101,
+       4037712101,
+       4037713101,
+       4033753101,
+       4033750101,
+       4033755101,
+       4033754101,
+       4033752101,
+       4033751101
+      ],
+      "parent_id": null
+     }
+    ],
+    "offices": [
+     {
+      "id": 4018978101,
+      "name": "Bengaluru-VTP",
+      "location": "Bengaluru-VTP, India",
+      "child_ids": [],
+      "parent_id": 4018977101
+     }
+    ],
+    "ai_disclaimer": null,
+    "include_ai_disclaimer": null,
+    "ai_opt_out_request_url": "http://s101.recruiting.eu.greenhouse.io/ai_opt_out_request/job_post/5049076101/ai_opt_out"
+   }
+  ],
+  "meta": {
+   "total": 1
+  }
+ },
+ "druva": {
+  "jobs": [
+   {
+    "absolute_url": "https://www.druva.com/why-druva/explore/careers/jobs/8923932002/?gh_jid=8923932002",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": false
+     }
+    ],
+    "internal_job_id": 6575969002,
+    "location": {
+     "name": "Remote, UK"
+    },
+    "metadata": null,
+    "id": 8923932002,
+    "updated_at": "2026-11-12T12:21:33-05:00",
+    "requisition_id": "2912",
+    "title": "Senior Solution Architect, MSP",
+    "company_name": "Druva",
+    "first_published": "2026-11-12T12:21:33-05:00",
+    "language": "en",
+    "application_deadline": null,
+    "content": "&lt;p&gt;&lt;strong&gt;About Druva&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises, endpoint, and edge environments. Powered by Dru MetaGraph, Druva’s graph-powered intelligence layer, the platform connects critical business context so customers can understand risk, respond faster, recover cleanly, and govern data with greater confidence.&lt;br&gt;&lt;br&gt;Trusted by nearly 7,500 customers, including 75 of the Fortune 500, Druva helps safeguard the critical information and systems businesses depend on in an increasingly connected world.&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Visit&lt;a href=&quot;https://www.druva.com/&quot;&gt;&amp;nbsp;druva.com&lt;/a&gt;&amp;nbsp;and follow us on&amp;nbsp;&lt;a href=&quot;https://www.linkedin.com/company/druva/mycompany/&quot;&gt;LinkedIn&lt;/a&gt;,&amp;nbsp;&lt;a href=&quot;https://twitter.com/druvainc&quot;&gt;X&lt;/a&gt;&amp;nbsp;and&amp;nbsp;&lt;a href=&quot;https://www.facebook.com/DruvaInc/&quot;&gt;Facebook&lt;/a&gt;.&lt;/p&gt;\n&lt;h4&gt;About the Team&lt;/h4&gt;\n&lt;p&gt;This role sits on a highly collaborative, performance-driven Channel &amp;amp; MSP SE team supporting Druva’s Strategic MSP’s across our International Territory. The team is focused on enabling our partners and service providers to modernize data protection and cyber resiliency for their customers with Druva’s 100% SaaS platform.&amp;nbsp;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;You will collaborate with our MSP team as a dedicated Solutions Architect to drive deep discovery, strong partner engagement, and a consultative sales motion across the full lifecycle. This is a high-impact role for someone who thrives on strategic partner ownership, values teamwork, and enjoys building durable channel partner relationships while driving new growth.&amp;nbsp;&lt;/p&gt;\n&lt;h4&gt;Role Purpose &amp;amp; Impact&lt;/h4&gt;\n&lt;p&gt;We are seeking an experienced MSP Solutions Architect to amplify Druva’s strategic capabilities and support Druva’s Channel growth trajectory across our International Business. You will be a critical role to your MSP Sales team, collaborating with cross-functional teams to drive strategy, execution, and process excellence.&amp;nbsp;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;You will work alongside your MSP Sales team to develop technical business plans for partners to grow their practice, conduct technical workshops and deep-dive demo sessions to ensure our partners are self-sufficient.&amp;nbsp; The MSP SA is expected to help partners discover Druva solutions that positively affect their customers, and your efforts will directly contribute to operational efficiency, revenue growth, customer satisfaction, and service excellence&amp;nbsp;&lt;/p&gt;\n&lt;h4&gt;What You’ll Do&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;Build and manage the technical relationships within Druva’s Strategic MSP’s to help drive incremental revenue.&lt;/li&gt;\n&lt;li&gt;Assist MSP’s with prospects and customers interested in adopting the Druva products&lt;/li&gt;\n&lt;li&gt;Evangelise selling of Druva based on value propositions, competitive differentiators, and advantages&lt;/li&gt;\n&lt;li&gt;Provide oversight, guidance, and assistance during the MSP sales process to ensure mutual success&lt;/li&gt;\n&lt;li&gt;Lead technical discussions on the value Druva can provide to their clients&lt;/li&gt;\n&lt;li&gt;Develop and execute enablement plans with joint executive support and budgets&lt;/li&gt;\n&lt;li&gt;Gather, track, and translate partner feedback and help steer the Druva product roadmap&lt;/li&gt;\n&lt;li&gt;Develop domain expertise and thought leadership regarding the MSP’s current areas of focus, as well as in new areas for expansion&lt;/li&gt;\n&lt;li&gt;Define and deliver formal and informal technical training sessions for MSP resources&lt;/li&gt;\n&lt;li&gt;Establish and maintain technical expertise on current and developing Druva products and technology&lt;/li&gt;\n&lt;li&gt;Execute business initiatives to produce incremental revenue streams&lt;/li&gt;\n&lt;li&gt;Help develop partner collateral material in cooperation with sales and marketing&lt;/li&gt;\n&lt;li&gt;Maintain field-level relationships with partners to ensure effective positioning of Druva’s solutions&lt;/li&gt;\n&lt;li&gt;Create technical content to show MSP’s how to implement specific use cases or best practices for new technologies&lt;/li&gt;\n&lt;li&gt;Distill and communicate customer needs and product feedback to Product Management, Engineering, Marketing, and Sales working closely alongside the wider PreSales Team and Technical Leads&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;What Makes You a Great Fit&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;4+ years in technical customer-facing roles with at least 3+ years as a Sales Engineer&lt;/li&gt;\n&lt;li&gt;3+ years of experience in a pre-sales role working with enterprise software solutions (Backup and SaaS experience a plus)&lt;/li&gt;\n&lt;li&gt;Existing technical relationships within UK Tier 1 VARs and/or UK MSP’s (highly recommended)&lt;/li&gt;\n&lt;li&gt;Experience with Cloud Providers, Virtual environments (VMWare, Hyper-V, Nutanix, Proxmox), Storage Technologies (SAN/NAS)&lt;/li&gt;\n&lt;li&gt;Knowledge of Networking concepts (TCP/IP, DNS, Bandwidth Management, Firewalls)&lt;/li&gt;\n&lt;li&gt;Fast Learner in a dynamic environment with changing priorities&lt;/li&gt;\n&lt;li&gt;Results-oriented with the ability to prioritize activities, plan, and organize focus to meet commitments&lt;/li&gt;\n&lt;li&gt;Excellent high energy presentation, communication (verbal &amp;amp; written), and relationship-building skills, across all levels of management, including negotiations and risk abatement&lt;/li&gt;\n&lt;li&gt;Experience with a SaaS company or demonstrable deep knowledge of SaaS practices&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Strong knowledge of enterprise server backup technology&lt;/li&gt;\n&lt;li&gt;Competence with competitive data protection platforms and services inclusive of Disaster Recovery and Recovery from a ransomware event&lt;/li&gt;\n&lt;li&gt;Basic understanding of introductory security principles&lt;/li&gt;\n&lt;li&gt;Knowledge and practical experience with VMware &amp;amp; Hyper-V administration&lt;/li&gt;\n&lt;li&gt;Backup &amp;amp; Restore of file systems and databases&lt;/li&gt;\n&lt;li&gt;Exposure to AWS services - mainly EC2, RDS, S3, IAM, &amp;amp; VPC.&lt;/li&gt;\n&lt;li&gt;Exposure to Azure services - mainly Azure VM, Azure SQL, Azure File, and Azure Blob&lt;/li&gt;\n&lt;li&gt;Understanding of Network Technologies and protocols – TCP/IP, VLAN, DNS, switches, firewalls, routers&lt;/li&gt;\n&lt;li&gt;Travel at least 40% of the year (business days)&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;What Success Looks Like in the Role&amp;nbsp;&lt;/strong&gt;&lt;em&gt;&lt;br&gt;&lt;/em&gt;&lt;em&gt;&lt;br&gt;&lt;/em&gt;This role is all about exciting our partners &amp;amp; MSP’s, and evangelising them to lead with Druva. Being visible, out with our teams, partners, MSP’s and distributors is key to success. KPI’s will focus on visibility and activity. In the first 6 months we expect this role to be at the core of our UKI success plan growing the MSP RTM alongside the wider Sales teams, working hand in hand with our other SE’s. In this role you will own the technical relationships with MSP’s in the UK and will be given the freedom to build these relationships with full control over how they develop.&lt;/p&gt;\n&lt;h4&gt;Why You’ll Love Working Here&lt;/h4&gt;\n&lt;p&gt;Innovation is how we operate, not a side project. You’ll work in a culture that values bold thinking and continuous improvement, where global teams experiment, iterate, and turn new ideas into products customers can rely on.&amp;nbsp;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;If you’re looking for high-ownership work, visible impact, and a culture that values innovation, collaboration, accountability, and growth—where you’ll be trusted to lead and empowered to build—you’ll thrive at Druva.&lt;/p&gt;",
+    "departments": [
+     {
+      "id": 4049394002,
+      "name": "Sales Engineering",
+      "child_ids": [],
+      "parent_id": 4049384002
+     }
+    ],
+    "offices": [
+     {
+      "id": 4048037002,
+      "name": "Remote, UK",
+      "location": null,
+      "child_ids": [],
+      "parent_id": 4027432002
+     }
+    ],
+    "ai_disclaimer": "<p>We use Greenhouse’s AI-powered Talent Matching tool to compare your application against our job requirements.</p>",
+    "include_ai_disclaimer": false,
+    "ai_opt_out_request_url": "http://app2.greenhouse.io/ai_opt_out_request/job_post/8923932002/ai_opt_out"
+   },
+   {
+    "absolute_url": "https://www.druva.com/why-druva/explore/careers/jobs/8814777002/?gh_jid=8814777002",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": false
+     }
+    ],
+    "internal_job_id": 6527812002,
+    "location": {
+     "name": "Pune, Maharashtra, India"
+    },
+    "metadata": null,
+    "id": 8814777002,
+    "updated_at": "2026-11-04T16:41:47-05:00",
+    "requisition_id": "2892",
+    "title": "Senior Staff Engineer, Product Security",
+    "company_name": "Druva",
+    "first_published": "2026-10-01T01:44:31-04:00",
+    "language": "en",
+    "application_deadline": null,
+    "content": "&lt;h3&gt;&amp;nbsp;&lt;/h3&gt;\n&lt;p&gt;&lt;strong&gt;About Druva&lt;br&gt;&lt;/strong&gt;Druva is the resilience foundation for the AI enterprise, helping organizations secure and recover from connected risk across data, cyber, identity, and AI. The Resilience Cloud is a fully managed, cloud-native SaaS platform that delivers air-gapped and immutable protection across cloud, SaaS, on-premises, endpoint, and edge environments. Powered by Dru MetaGraph, Druva’s graph-powered intelligence layer, the platform connects critical business context so customers can understand risk, respond faster, recover cleanly, and govern data with greater confidence.&lt;br&gt;&lt;br&gt;Trusted by nearly 7,500 customers, including 75 of the Fortune 500, Druva helps safeguard the critical information and systems businesses depend on in an increasingly connected world.&lt;strong&gt;&lt;br&gt;&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;Visit&lt;a href=&quot;https://www.druva.com/&quot;&gt;&amp;nbsp;druva.com&lt;/a&gt;&amp;nbsp;and follow us on&amp;nbsp;&lt;a href=&quot;https://www.linkedin.com/company/druva/mycompany/&quot;&gt;LinkedIn&lt;/a&gt;,&amp;nbsp;&lt;a href=&quot;https://twitter.com/druvainc&quot;&gt;X&lt;/a&gt;&amp;nbsp;and&amp;nbsp;&lt;a href=&quot;https://www.facebook.com/DruvaInc/&quot;&gt;Facebook&lt;/a&gt;.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Experience Level:&lt;/strong&gt; 6–10 Years&lt;br&gt;&lt;strong&gt;Domain:&lt;/strong&gt; Product Security / AppSec / DevSecOps / AI Security / AI-First SDLC&lt;/p&gt;\n&lt;h4&gt;Role Summary&lt;/h4&gt;\n&lt;p&gt;We are looking for a hands-on &lt;strong&gt;Senior Staff Product Security Engineer&lt;/strong&gt; to join and lead initiatives across our product security landscape. In this role, you will redefine modern Product Security by architecting an AI-first SDLC seamlessly integrating traditional AppSec with advanced AI security practices, automating shift-left pipelines, conducting rigorous threat models for core services and complex AI architectures, and leveraging cutting-edge AI tools to accelerate vulnerability remediation. You will partner directly with engineering leadership, Information Security, GRC, BuildOps, and DevOps teams to secure our SaaS products and safely enable cutting-edge agentic features.&lt;/p&gt;\n&lt;h4&gt;Role &amp;amp; Responsibilities&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;AI-First SDLC &amp;amp; Shift-Left Automation:&lt;/strong&gt; Architect and embed AI-driven security controls (SAST, DAST, SCA, Container, Secrets Detection) directly into CI/CD build pipelines and developer workflows, establishing an intelligent, highly automated AI-first SDLC.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Operational &amp;amp; Strategic AI Security:&lt;/strong&gt; Leverage AI tooling operationally (e.g., auto-triage, threat-model drafting, fix generation) while strategizing security controls for product-facing AI features.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;AI &amp;amp; Emerging Tech Threat Modeling:&lt;/strong&gt; Assess risks specific to Generative and Agentic AI architectures, including MCP integrations, autonomous agents, tool-calling interfaces, multi-agent communication, prompt injections, and memory/context poisoning (OWASP Top 10 for LLMs / Agentic Apps).&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Developer Guidance &amp;amp; Vulnerability Remediation:&lt;/strong&gt; Review code (Python, Go, Javascript, etc), triage findings, and partner with engineering to implement robust short and long-term security fixes.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Supply Chain &amp;amp; Software Integrity:&lt;/strong&gt; Manage third-party open-source risks, open-source dependency tracking, Software Bills of Materials (SBOMs), and secure MCP/agent server ecosystems.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Enablement &amp;amp; Champions Program:&lt;/strong&gt; Conduct secure coding workshops, train developers on secure AI usage, and help grow an active Security Champions network.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h4&gt;Skills &amp;amp; Qualifications&lt;/h4&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Experience:&lt;/strong&gt; 6–10 years of product security engineering experience in a SaaS environment, with a proven track record of technical leadership.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;AppSec Fundamentals:&lt;/strong&gt; Deep expertise in OWASP Top 10, CWE 25, threat modeling, cryptography, container security, and secure SDLC frameworks (SAMM, Microsoft SDL).&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;AI Security &amp;amp; AI-First SDLC Expertise:&lt;/strong&gt; Strong hands-on expertise with AI-first SDLC methodologies and reviewing AI security risks specifically around Agentic AI systems, MCP security (authorization, tool poisoning, confused deputy risks), and LLM security controls.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Operational AI Use-Cases:&lt;/strong&gt; Experience using AI tools to optimize security engineering workflows (e.g., automating root-cause analysis, threat modeling assistance, automated policy generation).&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Programming &amp;amp; Tooling:&lt;/strong&gt; Proficient in code review and scripting with Python, Go, or Javascript (hands-on development experience is a major plus). Hands-on with tools like Burp Suite, Snyk, OWASP ZAP, and CI/CD security scanners.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Education &amp;amp; Certifications:&lt;/strong&gt; Bachelor’s degree in CS/IT or equivalent. Relevant certifications (OSCP, OSWE, CSSLP, GIAC) or active community contributions (OWASP, BSides, NullCon, Black Hat, etc) are a plus.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;",
+    "departments": [
+     {
+      "id": 4067471002,
+      "name": "Engineering Product Security",
+      "child_ids": [],
+      "parent_id": 4049345002
+     }
+    ],
+    "offices": [
+     {
+      "id": 4027430002,
+      "name": "Pune, Maharashtra, India",
+      "location": "Pune, Maharashtra, India",
+      "child_ids": [],
+      "parent_id": 4027429002
+     }
+    ],
+    "ai_disclaimer": "<p>We use Greenhouse’s AI-powered Talent Matching tool to compare your application against our job requirements.</p>",
+    "include_ai_disclaimer": false,
+    "ai_opt_out_request_url": "http://app2.greenhouse.io/ai_opt_out_request/job_post/8814777002/ai_opt_out"
+   }
+  ],
+  "meta": {
+   "total": 2
+  }
+ },
+ "databricks": {
+  "jobs": [
+   {
+    "absolute_url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8829033002",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": false
+     }
+    ],
+    "internal_job_id": 6534134002,
+    "location": {
+     "name": "Costa Rica"
+    },
+    "metadata": [
+     {
+      "id": 9740521002,
+      "name": "Company Assignment",
+      "value": "Databricks Costa Rica SRL",
+      "value_type": "single_select"
+     },
+     {
+      "id": 24059030002,
+      "name": "Career Page Posting Category",
+      "value": [
+       "IT"
+      ],
+      "value_type": "multi_select"
+     }
+    ],
+    "id": 8829033002,
+    "updated_at": "2026-12-04T04:21:30-05:00",
+    "requisition_id": "GAQ427R224",
+    "title": "AI Automation Engineer",
+    "company_name": "Databricks",
+    "first_published": "2026-10-12T15:17:57-04:00",
+    "language": "en",
+    "application_deadline": null,
+    "content": "&lt;p data-pm-slice=&quot;1 1 []&quot;&gt;GAQ427R224&lt;/p&gt;\n&lt;p&gt;We&#39;re hiring an AI Automation Engineer to build the next generation of IT automations to improve the employee experience at Databricks.&lt;/p&gt;\n&lt;p&gt;You&#39;ll be building production-grade AI agents and automation services that understand employee requests, retrieve enterprise context, reason across systems, invoke tools and APIs, and take action safely. The goal isn&#39;t to automate existing workflows the same way we&#39;ve done it for the past decade. It&#39;s to reimagine how employees interact with IT through intelligent, contextual, and increasingly agentic experiences and to do it on Databricks.&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;What you will do&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Build AI agents and automations: Design, deploy, and run AI agents that support all of our employees. The agents interpret natural-language requests, gather context, select tools, execute actions, and communicate outcomes.&lt;/li&gt;\n&lt;li&gt;Maintain MCP servers across our AI tools portfolio.&lt;/li&gt;\n&lt;li&gt;Build agentic workflows that decompose goals into steps, handle failures, pause for human approval as needed, and resume their workflows.&lt;/li&gt;\n&lt;li&gt;Ground agents&lt;strong&gt; &lt;/strong&gt;in trusted internal knowledge (policies, runbooks, system documentation, SOPs, etc).&lt;/li&gt;\n&lt;li&gt;Turn high-volume support CUJs into self-service experiences: Identify repetitive, high-friction IT interactions and convert them into reliable AI automation experiences.&lt;/li&gt;\n&lt;li&gt;Instrument AI automations with logs, metrics, and feedback loops.&lt;/li&gt;\n&lt;li&gt;Design and implement AI automations with identity governance, tools RBAC, human-in-the-loop approvals where applicable, audit trails, and failure handling.&lt;/li&gt;\n&lt;li&gt;Create shared automation infrastructure (credential vaults, event ingestion, scheduling, approval workflows, cache/state stores) that other teams can build on.&lt;/li&gt;\n&lt;li&gt;Work with IT Support, Employee Experience, Security, IAM, Infrastructure, and Engineering to identify automation opportunities and take solutions from prototype to production.&lt;/li&gt;\n&lt;li&gt;Write and maintain high-quality technical/engineering documentation that clearly communicates system designs, operational procedures, and architectural decisions.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;What we are looking for&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Proficiency in Python or Go [3yrs].&lt;/li&gt;\n&lt;li&gt;Experience with Git-based development, automated testing, and CI/CD.&lt;/li&gt;\n&lt;li&gt;Strong experience with REST APIs, OAuth2/authentication frameworks, event-driven integrations, and enterprise system integrations.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Shipped production LLM-powered applications or AI agents.&lt;/li&gt;\n&lt;li&gt;Experience with agent patterns: tool/function calling, multi-step workflows, context management, RAG, structured outputs, and plan decomposition.&lt;/li&gt;\n&lt;li&gt;Understanding of LLM failure modes: hallucination, incorrect tool use, ambiguous intent, prompt injection, excessive permissions, and non-deterministic behavior.&lt;/li&gt;\n&lt;li&gt;Experience evaluating and improving AI systems using automated evals, traces, test datasets, human feedback, or similar approaches.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;ul&gt;\n&lt;li&gt;Ability to translate ambiguous employee friction problems into simple, reliable technical solutions.&lt;/li&gt;\n&lt;li&gt;Strong judgment around security, privacy, least privilege, and safe automation in an enterprise environment.&lt;/li&gt;\n&lt;li&gt;Strong collaboration and communication skills. You will work cross-functionally to plan, design, and implement automation together.&lt;/li&gt;\n&lt;li&gt;Experience with automation or integration platforms (Tines, MuleSoft, Workato, etc.).&lt;/li&gt;\n&lt;li&gt;Experience with MCP (Model Context Protocol) server development.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;Nice to have&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Experience building agents on Databricks (Agent Bricks) or with frameworks such as OpenAI Agents SDK or LangGraph/LangChain.&lt;/li&gt;\n&lt;li&gt;Experience with MLflow tracing/evaluation, vector search, and LLM observability.&lt;/li&gt;\n&lt;li&gt;Experience integrating IT platforms: Okta/Microsoft Entra ID, Google Workspace, Jira, Slack, Jamf, GitHub, Workday, or SaaS administration APIs.&lt;/li&gt;\n&lt;li&gt;Familiarity with identity lifecycle, access management, device management, and software provisioning.&lt;/li&gt;\n&lt;/ul&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;About Databricks&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: arial, sans-serif;&quot;&gt;Databricks is the Data and AI company. More than 20,000 organizations worldwide — including adidas, AT&amp;amp;T, Bayer, Block, Mastercard, Rivian, Unilever, and 70% of the Fortune 500 — rely on the Databricks Data + AI Platform to build and scale data and AI apps, analytics and agents. Headquartered in San Francisco with 30+ offices around the globe, Databricks offers a unified platform that includes Genie, Lakebase, Agent Bricks, Lakeflow, Lakehouse, and Unity Catalog. To learn more, follow Databricks on &lt;a href=&quot;https://www.linkedin.com/company/databricks&quot;&gt;LinkedIn&lt;/a&gt;, &lt;a href=&quot;https://x.com/databricks&quot;&gt;X&lt;/a&gt;, &lt;a href=&quot;https://www.youtube.com/@Databricks&quot;&gt;YouTube&lt;/a&gt;, and &lt;a href=&quot;https://www.instagram.com/databricksinc/?hl=en&quot;&gt;Instagram&lt;/a&gt;.&lt;br&gt;&lt;br&gt;&lt;strong&gt;Benefits&lt;br&gt;&lt;br&gt;&lt;/strong&gt;&lt;/span&gt;At Databricks, we strive to provide comprehensive benefits and perks that meet the needs of all of our employees. For specific details on the benefits offered in your region click &lt;a href=&quot;https://docs.google.com/document/d/154un3e8Xav4BceOSlcYFZRGEuQI54xMxVydRwQn54eQ/edit?usp=sharing&quot;&gt;here&lt;/a&gt;.&lt;br&gt;&lt;br&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Our Commitment to Diversity and Inclusion&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;At Databricks, we are committed to fostering a diverse and inclusive culture where everyone can excel. We take great care to ensure that our hiring practices are inclusive and meet equal employment opportunity standards. Individuals looking for employment at Databricks are considered without regard to age, color, disability, ethnicity, family or marital status, gender identity or expression, language, national origin, physical and mental ability, political affiliation, race, religion, sexual orientation, socio-economic status, veteran status, and other protected characteristics.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Compliance&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;If access to export-controlled technology or source code is required for performance of job duties, it is within Employer&#39;s discretion whether to apply for a U.S. government license for such positions, and Employer may decline to proceed with an applicant on this basis alone.&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;",
+    "departments": [
+     {
+      "id": 4095717002,
+      "name": "Infrastructure",
+      "child_ids": [],
+      "parent_id": 4001022002
+     }
+    ],
+    "offices": [
+     {
+      "id": 4056203002,
+      "name": "Costa Rica",
+      "location": "Costa Rica",
+      "child_ids": [
+       4057115002,
+       4057122002
+      ],
+      "parent_id": 4104404002
+     }
+    ],
+    "ai_disclaimer": null,
+    "include_ai_disclaimer": null,
+    "ai_opt_out_request_url": null
+   },
+   {
+    "absolute_url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8574655002",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": false
+     }
+    ],
+    "internal_job_id": 6424906002,
+    "location": {
+     "name": "Seoul, South Korea"
+    },
+    "metadata": [
+     {
+      "id": 9740521002,
+      "name": "Company Assignment",
+      "value": "Databricks Korea LLC",
+      "value_type": "single_select"
+     },
+     {
+      "id": 24059030002,
+      "name": "Career Page Posting Category",
+      "value": [
+       "Forward Deployed Engineering"
+      ],
+      "value_type": "multi_select"
+     }
+    ],
+    "id": 8574655002,
+    "updated_at": "2026-12-04T04:21:30-05:00",
+    "requisition_id": "CSQ427R171",
+    "title": "AI Engineer - FDE (Forward Deployed Engineer)",
+    "company_name": "Databricks",
+    "first_published": "2026-06-04T02:43:16-04:00",
+    "language": "en",
+    "application_deadline": null,
+    "content": "&lt;p data-pm-slice=&quot;1 1 []&quot;&gt;CSQ427R171&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Mission&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;The AI Forward Deployed Engineering (AI FDE) team is a highly specialized customer-facing AI team at Databricks. We deliver professional services engagements to help our customers build and productionize first-of-its-kind AI applications. We work cross-functionally to shape long-term strategic priorities and initiatives alongside engineering, product, and developer relations, as well as support internal subject matter expert (SME) teams. We view our team as an ensemble: we look for individuals with strong, unique specializations to improve the overall strength of the team. This team is the right fit for you if you love working with customers, teammates, and fueling your curiosity for the latest trends in GenAI, LLMOps, and ML more broadly.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;The impact you will have:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Develop cutting-edge GenAI solutions, incorporating the latest techniques from &lt;a href=&quot;https://www.databricks.com/blog/category/databricks-ai?categories=databricks-ai%2Cai-research%2Cai-engineering&quot;&gt;Databricks AI research&lt;/a&gt; to solve customer problems&lt;/li&gt;\n&lt;li&gt;Own production rollouts of consumer and internally facing GenAI applications&lt;/li&gt;\n&lt;li&gt;Serve as a trusted technical advisor to customers across a variety of domains&lt;/li&gt;\n&lt;li&gt;Present at conferences such as Data + AI Summit, recognized as a thought leader internally and externally&lt;/li&gt;\n&lt;li&gt;Collaborate cross-functionally with the product and engineering teams to influence priorities and shape the product roadmap&amp;nbsp;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;What we look for:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;7+ years of experience building GenAI applications, including RAG, multi-agent systems, Text2SQL, fine-tuning, etc., with tools such as HuggingFace, LangChain, and DSPy&lt;/li&gt;\n&lt;li&gt;Expertise in deploying production-grade GenAI applications, including evaluation and optimizations&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Extensive years of hands-on industry data science experience, leveraging common machine learning and data science tools, i.e. pandas, scikit-learn, PyTorch, etc.&lt;/li&gt;\n&lt;li&gt;Experience building production-grade machine learning deployments on AWS, Azure, or GCP&lt;/li&gt;\n&lt;li&gt;Graduate degree in a quantitative discipline (Computer Science, Engineering, Statistics, Operations Research, etc.) or equivalent practical experience&lt;/li&gt;\n&lt;li&gt;Experience communicating and/or teaching technical concepts to non-technical and technical audiences alike&lt;/li&gt;\n&lt;li&gt;Passion for collaboration, life-long learning, and driving business value through AI&lt;/li&gt;\n&lt;li&gt;[Preferred] Experience using the Databricks Intelligence Platform and Apache Spark™ to process large-scale distributed datasets&lt;/li&gt;\n&lt;li&gt;Willing to travel once every 4-8 weeks to see customers (as needed)&lt;/li&gt;\n&lt;li&gt;Language Proficiency: Native-level fluency in Korean and professional working proficiency in English (both written and verbal).&lt;/li&gt;\n&lt;/ul&gt;&lt;div class=&quot;content-conclusion&quot;&gt;&lt;p&gt;&lt;strong&gt;About Databricks&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;span style=&quot;font-family: arial, sans-serif;&quot;&gt;Databricks is the Data and AI company. More than 20,000 organizations worldwide — including adidas, AT&amp;amp;T, Bayer, Block, Mastercard, Rivian, Unilever, and 70% of the Fortune 500 — rely on the Databricks Data + AI Platform to build and scale data and AI apps, analytics and agents. Headquartered in San Francisco with 30+ offices around the globe, Databricks offers a unified platform that includes Genie, Lakebase, Agent Bricks, Lakeflow, Lakehouse, and Unity Catalog. To learn more, follow Databricks on &lt;a href=&quot;https://www.linkedin.com/company/databricks&quot;&gt;LinkedIn&lt;/a&gt;, &lt;a href=&quot;https://x.com/databricks&quot;&gt;X&lt;/a&gt;, &lt;a href=&quot;https://www.youtube.com/@Databricks&quot;&gt;YouTube&lt;/a&gt;, and &lt;a href=&quot;https://www.instagram.com/databricksinc/?hl=en&quot;&gt;Instagram&lt;/a&gt;.&lt;br&gt;&lt;br&gt;&lt;strong&gt;Benefits&lt;br&gt;&lt;br&gt;&lt;/strong&gt;&lt;/span&gt;At Databricks, we strive to provide comprehensive benefits and perks that meet the needs of all of our employees. For specific details on the benefits offered in your region click &lt;a href=&quot;https://docs.google.com/document/d/154un3e8Xav4BceOSlcYFZRGEuQI54xMxVydRwQn54eQ/edit?usp=sharing&quot;&gt;here&lt;/a&gt;.&lt;br&gt;&lt;br&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Our Commitment to Diversity and Inclusion&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;At Databricks, we are committed to fostering a diverse and inclusive culture where everyone can excel. We take great care to ensure that our hiring practices are inclusive and meet equal employment opportunity standards. Individuals looking for employment at Databricks are considered without regard to age, color, disability, ethnicity, family or marital status, gender identity or expression, language, national origin, physical and mental ability, political affiliation, race, religion, sexual orientation, socio-economic status, veteran status, and other protected characteristics.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Compliance&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;&lt;span style=&quot;font-weight: 400;&quot;&gt;If access to export-controlled technology or source code is required for performance of job duties, it is within Employer&#39;s discretion whether to apply for a U.S. government license for such positions, and Employer may decline to proceed with an applicant on this basis alone.&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;",
+    "departments": [
+     {
+      "id": 4070291002,
+      "name": "Professional Services Operations",
+      "child_ids": [],
+      "parent_id": 4001269002
+     }
+    ],
+    "offices": [
+     {
+      "id": 4056349002,
+      "name": "Seoul, South Korea",
+      "location": "Seoul, South Korea",
+      "child_ids": [],
+      "parent_id": 4033552002
+     }
+    ],
+    "ai_disclaimer": null,
+    "include_ai_disclaimer": null,
+    "ai_opt_out_request_url": null
+   }
+  ],
+  "meta": {
+   "total": 2
+  }
+ },
+ "stripe": {
+  "jobs": [
+   {
+    "absolute_url": "https://stripe.com/jobs/search?gh_jid=8332467",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": false
+     }
+    ],
+    "education": "education_required",
+    "internal_job_id": 3601697,
+    "location": {
+     "name": "San Francisco, CA"
+    },
+    "metadata": null,
+    "id": 8332467,
+    "updated_at": "2026-11-19T12:12:30-05:00",
+    "requisition_id": "See Opening ID",
+    "title": "Account Executive, AI Sales",
+    "company_name": "Stripe",
+    "first_published": "2026-11-06T10:32:55-05:00",
+    "language": "en",
+    "application_deadline": null,
+    "content": "&lt;h2&gt;Who we are&lt;/h2&gt;\n&lt;h3&gt;About Stripe&lt;/h3&gt;\n&lt;p&gt;Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone&#39;s reach while doing the most important work of your career.&lt;/p&gt;\n&lt;h3&gt;About the team&lt;/h3&gt;\n&lt;p&gt;The AI team is focused on one of Stripe’s most strategic growth areas: enabling the monetization and scaling of AI-native and AI-enabled businesses. We’re in a unique position – partnering with the world’s most ambitious AI companies (the likes of OpenAI, Anthropic, NVIDIA, etc) building on the frontier of artificial intelligence -- across infrastructure, foundation models, agents, and applications -- to help them grow and commercialize globally using Stripe’s full financial stack.&lt;/p&gt;\n&lt;p&gt;As part of Stripe’s GTM / Sales organization, this team works closely with Product, Engineering, and Marketing to shape Stripe’s AI GTM strategy and ensure that the world’s leading AI companies -- from early-stage innovators to the largest public players -- choose Stripe as their monetization platform.&lt;/p&gt;\n&lt;h3&gt;What you’ll do&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Work with existing Stripe customers in the AI Industry to develop and execute long-term sales strategies to expand Stripe’s revenue&lt;/li&gt;\n&lt;li&gt;Own the full sales cycle, from business case development, to deal structuring and negotiating, to close&lt;/li&gt;\n&lt;li&gt;Develop account plans and cross sell into your list of strategic AI customers, driving growth through expansion and new revenue streams&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Drive deal strategy and commercial negotiations for large, complex renewals&lt;/li&gt;\n&lt;li&gt;Develop relationships with executive stakeholders within your book of business, deeply understanding problems they are solving and helping drive to solutions&lt;/li&gt;\n&lt;li&gt;Be responsible for account mapping and coordinating effective meetings with the appropriate external stakeholders expanding the customer relationship&lt;/li&gt;\n&lt;li&gt;Lead and contribute to team projects to develop and refine our sales process and help shape the Stripe sales culture&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;Minimum requirements&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;8+ years of sales experience, preferably selling a technical product, with a track record of top performance&lt;/li&gt;\n&lt;li&gt;2+ years leading complex sales cycles with AI Native or Enterprise organizations required&lt;/li&gt;\n&lt;li&gt;Ability to understand technical requirements and craft solutions across multiple products&lt;/li&gt;\n&lt;li&gt;Ability to develop and execute account plans spanning multiple business units across complex organizations&lt;/li&gt;\n&lt;li&gt;A knack for working well with a wide range of people, both internally and externally&lt;/li&gt;\n&lt;li&gt;Strong presentation skills, particularly for in-person meetings with multiple stakeholders&lt;/li&gt;\n&lt;li&gt;Proven ability to lead complex negotiations involving bespoke commercial agreements&lt;/li&gt;\n&lt;li&gt;Superior verbal and written communication skills&lt;/li&gt;\n&lt;li&gt;Ability to operate in a highly ambiguous and fast-paced environment&lt;/li&gt;\n&lt;li&gt;Strong interest in technology and a deep understanding of the space&lt;/li&gt;\n&lt;/ul&gt;",
+    "departments": [
+     {
+      "id": 380786,
+      "name": "1654 Account Executives (AI)",
+      "child_ids": [],
+      "parent_id": 297997
+     }
+    ],
+    "offices": [
+     {
+      "id": 65234,
+      "name": "US",
+      "location": null,
+      "child_ids": [
+       89623,
+       249942,
+       249943,
+       230657,
+       433358,
+       61413,
+       80440,
+       344486,
+       83778,
+       61414,
+       83767,
+       83768,
+       83776,
+       83769,
+       83770,
+       83771,
+       83772,
+       83773,
+       83774,
+       89624,
+       83789,
+       83775,
+       83777,
+       83779,
+       83780,
+       83820,
+       83781,
+       83782,
+       83783,
+       83784,
+       83785,
+       83786,
+       83787,
+       83821,
+       83788,
+       83790,
+       83791,
+       83792,
+       83793,
+       83794,
+       83854,
+       83861,
+       83795,
+       83796,
+       83797,
+       83831,
+       83798,
+       83799,
+       83856,
+       83800,
+       83801,
+       83819,
+       83802,
+       83850,
+       83803,
+       83804,
+       83805,
+       83806,
+       83807,
+       83808,
+       83809,
+       83810,
+       83811,
+       83812,
+       83813,
+       83815,
+       83817,
+       83822,
+       83824,
+       83846,
+       83825,
+       83829,
+       83830,
+       65238,
+       83834,
+       83849,
+       83859,
+       83835,
+       83836,
+       83837,
+       83839,
+       83840,
+       83841,
+       83842,
+       83843,
+       83844,
+       83847,
+       83848,
+       83851,
+       83852,
+       83853,
+       83855,
+       83857,
+       83858,
+       83860,
+       83862,
+       83814,
+       83818,
+       83823,
+       83826,
+       83827,
+       83828,
+       83832,
+       83833,
+       83816,
+       85342,
+       83838,
+       83845,
+       223073,
+       265365,
+       16654
+      ],
+      "parent_id": 673
+     }
+    ],
+    "ai_disclaimer": null,
+    "include_ai_disclaimer": false,
+    "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/8332467/ai_opt_out"
+   },
+   {
+    "absolute_url": "https://stripe.com/jobs/search?gh_jid=8138044",
+    "data_compliance": [
+     {
+      "type": "gdpr",
+      "requires_consent": false,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": null,
+      "demographic_data_consent_applies": false
+     }
+    ],
+    "education": "education_required",
+    "internal_job_id": 3522152,
+    "location": {
+     "name": "San Francisco, CA"
+    },
+    "metadata": null,
+    "id": 8138044,
+    "updated_at": "2026-11-19T12:12:23-05:00",
+    "requisition_id": "See Opening ID",
+    "title": "Account Executive, AI Sales",
+    "company_name": "Stripe",
+    "first_published": "2026-09-18T13:27:51-04:00",
+    "language": "en",
+    "application_deadline": null,
+    "content": "&lt;div class=&quot;JobPostPage-content ⚙ ⚙1opjj73&quot;&gt;\n&lt;h3 id=&quot;about-stripe&quot;&gt;About Stripe&lt;/h3&gt;\n&lt;p&gt;Stripe is a financial infrastructure platform for businesses. Millions of companies - from the world’s largest enterprises to the most ambitious startups - use Stripe to accept payments, grow their revenue, and accelerate new business opportunities. Our mission is to increase the GDP of the internet, and we have a staggering amount of work ahead. That means you have an unprecedented opportunity to put the global economy within everyone&#39;s reach while doing the most important work of your career.&lt;/p&gt;\n&lt;h3 id=&quot;about-the-team&quot;&gt;About the team&lt;/h3&gt;\n&lt;p&gt;The AI team is focused on one of Stripe’s most strategic growth areas: enabling the monetization and scaling of AI-native and AI-enabled businesses. We’re in a unique position – partnering with the world’s most ambitious AI companies (the likes of OpenAI, Anthropic, NVIDIA, etc) building on the frontier of artificial intelligence -- across infrastructure, foundation models, agents, and applications -- to help them grow and commercialize globally using Stripe’s full financial stack.&lt;/p&gt;\n&lt;p&gt;As part of Stripe’s GTM / Sales organization, this team works closely with Product, Engineering, and Marketing to shape Stripe’s AI GTM strategy and ensure that the world’s leading AI companies -- from early-stage innovators to the largest public players -- choose Stripe as their monetization platform.&lt;/p&gt;\n&lt;h3 id=&quot;what-youll-do&quot;&gt;What you’ll do&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;Work with existing Stripe customers in the AI Industry to develop and execute long-term sales strategies to expand Stripe’s revenue&lt;/li&gt;\n&lt;li&gt;Own the full sales cycle, from business case development, to deal structuring and negotiating, to close&lt;/li&gt;\n&lt;li&gt;Develop account plans and cross sell into your list of strategic AI customers, driving growth through expansion and new revenue streams&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;Drive deal strategy and commercial negotiations for large, complex renewals&lt;/li&gt;\n&lt;li&gt;Develop relationships with executive stakeholders within your book of business, deeply understanding problems they are solving and helping drive to solutions&lt;/li&gt;\n&lt;li&gt;Be responsible for account mapping and coordinating effective meetings with the appropriate external stakeholders expanding the customer relationship&lt;/li&gt;\n&lt;li&gt;Lead and contribute to team projects to develop and refine our sales process and help shape the Stripe sales culture&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3 id=&quot;minimum-requirements&quot;&gt;Minimum requirements&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;* 8+ years of sales experience, preferably selling a technical product, with a track record of top performance&lt;br&gt;\n&lt;ul&gt;\n&lt;li&gt;4+ years leading complex sales cycles with Enterprise organizations required&lt;/li&gt;\n&lt;li&gt;Ability to understand technical requirements and craft solutions across multiple products&lt;/li&gt;\n&lt;li&gt;Ability to develop and execute account plans spanning multiple business units across complex organizations&lt;/li&gt;\n&lt;li&gt;A knack for working well with a wide range of people, both internally and externally&lt;/li&gt;\n&lt;li&gt;Strong presentation skills, particularly for in-person meetings with multiple stakeholders&lt;/li&gt;\n&lt;li&gt;Proven ability to lead complex negotiations involving bespoke commercial agreements&lt;/li&gt;\n&lt;li&gt;Superior verbal and written communication skills&lt;/li&gt;\n&lt;li&gt;Ability to operate in a highly ambiguous and fast-paced environment&lt;/li&gt;\n&lt;li&gt;Strong interest in technology and a deep understanding of the space&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/li&gt;\n&lt;/ul&gt;\n&lt;/div&gt;",
+    "departments": [
+     {
+      "id": 380786,
+      "name": "1654 Account Executives (AI)",
+      "child_ids": [],
+      "parent_id": 297997
+     }
+    ],
+    "offices": [
+     {
+      "id": 65234,
+      "name": "US",
+      "location": null,
+      "child_ids": [
+       89623,
+       249942,
+       249943,
+       230657,
+       433358,
+       61413,
+       80440,
+       344486,
+       83778,
+       61414,
+       83767,
+       83768,
+       83776,
+       83769,
+       83770,
+       83771,
+       83772,
+       83773,
+       83774,
+       89624,
+       83789,
+       83775,
+       83777,
+       83779,
+       83780,
+       83820,
+       83781,
+       83782,
+       83783,
+       83784,
+       83785,
+       83786,
+       83787,
+       83821,
+       83788,
+       83790,
+       83791,
+       83792,
+       83793,
+       83794,
+       83854,
+       83861,
+       83795,
+       83796,
+       83797,
+       83831,
+       83798,
+       83799,
+       83856,
+       83800,
+       83801,
+       83819,
+       83802,
+       83850,
+       83803,
+       83804,
+       83805,
+       83806,
+       83807,
+       83808,
+       83809,
+       83810,
+       83811,
+       83812,
+       83813,
+       83815,
+       83817,
+       83822,
+       83824,
+       83846,
+       83825,
+       83829,
+       83830,
+       65238,
+       83834,
+       83849,
+       83859,
+       83835,
+       83836,
+       83837,
+       83839,
+       83840,
+       83841,
+       83842,
+       83843,
+       83844,
+       83847,
+       83848,
+       83851,
+       83852,
+       83853,
+       83855,
+       83857,
+       83858,
+       83860,
+       83862,
+       83814,
+       83818,
+       83823,
+       83826,
+       83827,
+       83828,
+       83832,
+       83833,
+       83816,
+       85342,
+       83838,
+       83845,
+       223073,
+       265365,
+       16654
+      ],
+      "parent_id": 673
+     }
+    ],
+    "ai_disclaimer": null,
+    "include_ai_disclaimer": false,
+    "ai_opt_out_request_url": "http://app.greenhouse.io/ai_opt_out_request/job_post/8138044/ai_opt_out"
+   }
+  ],
+  "meta": {
+   "total": 2
+  }
+ }
+}

@@ -1,10 +1,14 @@
 """Smoke tests for the fixture-backed API (foundation)."""
+import pytest
 from fastapi.testclient import TestClient
 
+from app.config import settings
 from app.main import app
 
 
-def test_api_smoke() -> None:
+def test_api_smoke(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fixture mode (USE_FIXTURES=true): the DB is seeded from shared/fixtures at startup."""
+    monkeypatch.setattr(settings, "USE_FIXTURES", True)
     with TestClient(app) as c:
         assert c.get("/api/health").json()["status"] == "ok"
         r = c.get("/api/opportunities", params={"limit": 5})

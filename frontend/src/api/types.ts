@@ -100,6 +100,16 @@ export interface Preferences {
   keywords: string[];
   exclude_keywords: string[];
   graduation_year: number | null;
+  min_stipend: string | null;
+  hackathon_mode: HackathonMode;
+}
+
+export type HackathonMode = "online" | "offline" | "both";
+export const HACKATHON_MODES: readonly HackathonMode[] = ["online", "offline", "both"];
+
+export interface LanguageWeight {
+  name: string; // same slug as in github_languages
+  weight: number; // 0-1 share of the listed languages' code bytes
 }
 
 export interface Profile {
@@ -107,15 +117,18 @@ export interface Profile {
   resume_filename: string | null;
   resume_uploaded_at: ISODateTime | null;
   resume_text_preview: string | null;
-  skills: string[];
+  skills: string[]; // resume + GitHub + manual
+  manual_skills: string[]; // user-added subset, edited via ProfileUpdate.skills
   github_languages: string[];
   github_topics: string[];
+  github: { languages: LanguageWeight[] } | null;
   preferences: Preferences;
   updated_at: ISODateTime | null;
 }
 
 export interface ProfileUpdate {
   github_username?: string;
+  skills?: string[]; // replaces the manual skill list
   preferences?: Partial<Preferences>;
 }
 
@@ -136,6 +149,7 @@ export interface SourceStatus {
   last_run: ISODateTime | null;
   last_count: number;
   last_error: string | null;
+  partial_errors: Record<string, string>; // boards that failed although the collector succeeded
 }
 
 export interface SourceList {
@@ -147,6 +161,7 @@ export interface SourceRunResult {
   count: number;
   new: number;
   error: string | null;
+  partial_errors: Record<string, string>;
 }
 
 export interface RefreshRun {
@@ -170,4 +185,5 @@ export interface Health {
 
 export interface ApiErrorBody {
   detail: string;
+  run_id?: string | null; // 409 from POST /refresh: the run in progress
 }

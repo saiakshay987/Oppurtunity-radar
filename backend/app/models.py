@@ -1,4 +1,4 @@
-"""SQLModel tables. Datetimes are stored naive and always mean UTC.
+"""SQLModel tables. Datetimes are timezone-aware UTC (sqlmodel's UTCDateTime column type rejects naive values).
 
 List / dict fields are JSON columns. Enum-like fields are plain str (values from schemas enums).
 """
@@ -7,13 +7,13 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from sqlalchemy import JSON, Column
+from sqlalchemy import JSON, Column, LargeBinary
 from sqlmodel import Field, SQLModel
 
 
 def utcnow() -> datetime:
-    """Naive UTC now (what we store in SQLite)."""
-    return datetime.now(timezone.utc).replace(tzinfo=None)
+    """Aware UTC now (what we store in SQLite)."""
+    return datetime.now(timezone.utc)
 
 
 class Opportunity(SQLModel, table=True):
@@ -50,6 +50,8 @@ class MatchRow(SQLModel, table=True):
     llm_summary: str | None = None
     profile_hash: str | None = None  # profile version the score was computed for
     computed_at: datetime = Field(default_factory=utcnow)
+    llm_adjust: int = 0  # optional LLM re-rank adjustment (-10..10), already included in `score`
+    llm_key: str | None = None  # profile_hash + opportunity text hash the LLM verdict belongs to
 
 
 class UserState(SQLModel, table=True):
@@ -71,6 +73,19 @@ class Profile(SQLModel, table=True):
     github_topics: list[str] = Field(default_factory=list, sa_column=Column(JSON))
     preferences: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
     updated_at: datetime | None = None
+    # internal (not in the API): parsed resume info {skills, graduation_year, sections, projects},
+    # cached GitHub data {username, fetched_at, language_bytes, topics, repos, readmes, skills}
+    resume_meta: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+    github_data: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+
+
+class EmbeddingRow(SQLModel, table=True):
+    """Cached sentence embedding, keyed by opportunity id; valid while text_hash + model match."""
+    opportunity_id: str = Field(primary_key=True)
+    text_hash: str
+    model: str
+    dim: int
+    vector: bytes = Field(sa_column=Column(LargeBinary))
 
 
 class SourceStatus(SQLModel, table=True):
@@ -81,6 +96,7 @@ class SourceStatus(SQLModel, table=True):
     last_run: datetime | None = None
     last_count: int = 0
     last_error: str | None = None
+    partial_errors: dict[str, Any] | None = Field(default=None, sa_column=Column(JSON))  # sub-source -> error (run ok)
 
 
 class RefreshRun(SQLModel, table=True):

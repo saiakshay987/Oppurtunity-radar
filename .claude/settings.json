@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(py *)",
+      "Bash(python *)",
+      "Bash(pip *)",
+      "Bash(pytest *)",
+      "Bash(uvicorn *)",
+      "Bash(python -m *)",
+      "Bash(.venv/Scripts/python *)",
+      "Bash(backend/.venv/Scripts/python *)",
+      "Bash(backend/.venv/Scripts/pip *)",
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(node *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(ls *)",
+      "Bash(dir *)",
+      "Bash(mkdir *)",
+      "Bash(cat *)",
+      "Bash(curl *)",
+      "Bash(powershell -File scripts/*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File scripts/*)",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(rm -rf *)",
+      "Bash(Remove-Item -Recurse -Force *)",
+      "Bash(del /s *)",
+      "Read(./backend/.env)",
+      "Read(./.env)"
+    ]
+  }
+}

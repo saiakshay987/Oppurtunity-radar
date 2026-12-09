@@ -134,6 +134,8 @@ directly, except the owner listed in the prompt.
 score = 0.55·semantic similarity(profile, opportunity) + 0.25·keyword/skill overlap + 0.20·preference fit,
 then modifiers: +5 if deadline in 2–14 days, −15 if "senior"/"5+ years"/"staff" in title,
 −25 if not eligible by country and not remote, hidden if status=hidden. Clamp 0–100.
+*Integration amendment:* the country penalty also applies to remote items whose country list is known and excludes the user
+("Remote in USA"); remote items with no / GLOBAL country list stay eligible.
 Reasons come from rules ("Matches your Python, PyTorch", "Remote · open to India", "Closes in 4 days").
 LLM is **optional**: OpenAI-compatible endpoint via env `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`
 (works with Groq, Gemini's OpenAI-compat endpoint, OpenRouter, or local Ollama). If unset, skip it.

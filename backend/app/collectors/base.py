@@ -22,12 +22,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, ClassVar, Literal
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
-from urllib.robotparser import RobotFileParser
 
 import httpx
 
 from ..config import settings
 from ..schemas import OppType, Opportunity
+from .robots import Robots
 
 log = logging.getLogger("oppradar.collectors")
 
@@ -131,7 +131,7 @@ class PoliteClient:
         )
         self._host_locks: dict[str, asyncio.Lock] = {}
         self._host_last: dict[str, float] = {}
-        self._robots: dict[str, RobotFileParser | None] = {}
+        self._robots: dict[str, Robots | None] = {}
 
     async def __aenter__(self) -> "PoliteClient":
         return self
@@ -231,14 +231,12 @@ class PoliteClient:
         parts = urlsplit(url)
         base = f"{parts.scheme}://{parts.netloc}"
         if base not in self._robots:
-            rp: RobotFileParser | None = RobotFileParser()
+            rp: Robots | None
             try:
-                text = await self.get_text(base + "/robots.txt")
-                rp.parse(text.splitlines())  # type: ignore[union-attr]
+                rp = Robots.parse(await self.get_text(base + "/robots.txt"))
             except httpx.HTTPStatusError as e:
-                rp = None if e.response.status_code in (404, 410) else rp
-                if rp is not None:  # 401/403 etc. => treat as disallow all
-                    rp.parse(["User-agent: *", "Disallow: /"])
+                # 404/410 => no robots.txt => allowed; 401/403 etc. => treat as disallow all
+                rp = None if e.response.status_code in (404, 410) else Robots.deny_all()
             except httpx.HTTPError:
                 rp = None
             self._robots[base] = rp

@@ -12,7 +12,13 @@ createRoot(document.getElementById("root") as HTMLElement).render(
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <App />
-        <Toaster theme="dark" position="bottom-right" />
+        <Toaster
+          theme="dark"
+          position="bottom-right"
+          offset={20}
+          mobileOffset={{ bottom: 76, left: 12, right: 12 }}
+          toastOptions={{ classNames: { toast: "!border !border-line-strong !bg-surface-2/90 !backdrop-blur-xl" } }}
+        />
       </BrowserRouter>
     </QueryClientProvider>
   </StrictMode>,

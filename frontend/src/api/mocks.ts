@@ -34,19 +34,63 @@ let items: OpportunityWithMatch[] = raw.items.map((o) => ({
   state: { ...o.state, updated_at: shift(o.state.updated_at) },
 }));
 
-const rawProfile = fixtureProfile as unknown as Profile;
+// the shared fixture predates min_stipend / hackathon_mode / manual_skills / github
+const rawProfile = fixtureProfile as unknown as Omit<Profile, "manual_skills" | "github"> & Partial<Profile>;
 let profile: Profile = {
   ...rawProfile,
+  manual_skills: rawProfile.manual_skills ?? [],
+  github: rawProfile.github ?? null,
+  preferences: {
+    ...rawProfile.preferences,
+    min_stipend: rawProfile.preferences.min_stipend ?? null,
+    hackathon_mode: rawProfile.preferences.hackathon_mode ?? "both",
+  },
   resume_uploaded_at: shift(rawProfile.resume_uploaded_at),
   updated_at: shift(rawProfile.updated_at),
 };
-const runs = new Map<string, RefreshRun>();
+// Mock refresh runs are computed from elapsed time so the UI can show per-source progress.
+const runs = new Map<string, { startedAt: number; keys: string[] }>();
+const SOURCE_STEP_MS = 700;
+const SOURCE_BASE_MS = 900;
+
+function runSnapshot(run_id: string): RefreshRun {
+  const r = runs.get(run_id) as { startedAt: number; keys: string[] };
+  const elapsed = Date.now() - r.startedAt;
+  let newCount = 0;
+  const per_source: RefreshRun["per_source"] = {};
+  r.keys.forEach((k, i) => {
+    const doneAt = SOURCE_BASE_MS + i * SOURCE_STEP_MS;
+    if (elapsed >= doneAt) {
+      const n = i % 3 === 0 ? 1 : 0; // deterministic fake "new" counts (mock only)
+      newCount += n;
+      per_source[k] = { status: "ok", count: 0, new: n, error: null, partial_errors: {} };
+    } else
+      per_source[k] = {
+        status: elapsed >= doneAt - SOURCE_STEP_MS ? "running" : "pending",
+        count: 0,
+        new: 0,
+        error: null,
+        partial_errors: {},
+      };
+  });
+  const done = elapsed >= SOURCE_BASE_MS + r.keys.length * SOURCE_STEP_MS;
+  if (done) lastRefreshAt = iso(r.startedAt + elapsed);
+  return {
+    run_id,
+    status: done ? "done" : "running",
+    started_at: iso(r.startedAt),
+    finished_at: done ? iso(r.startedAt + SOURCE_BASE_MS + r.keys.length * SOURCE_STEP_MS) : null,
+    per_source,
+    new_count: newCount,
+  };
+}
 let lastRefreshAt = iso(Date.now() - 2 * 3600_000);
 
 class MockError extends Error {
   constructor(
     public status: number,
     public detail: string,
+    public runId?: string,
   ) {
     super(detail);
   }
@@ -128,6 +172,7 @@ function sources(): SourceList {
       last_run: lastRefreshAt,
       last_count: e.n,
       last_error: null,
+      partial_errors: (key === "greenhouse" ? { "acme-co": "HTTPStatusError: HTTP 404" } : {}) as Record<string, string>, // demo of per-board failures
     }));
   return { items: list };
 }
@@ -169,6 +214,12 @@ export async function mockRequest<T>(method: string, path: string, body?: unknow
       profile = {
         ...profile,
         ...(upd.github_username !== undefined ? { github_username: upd.github_username } : {}),
+        ...(upd.skills !== undefined
+          ? {
+              manual_skills: upd.skills,
+              skills: [...new Set([...profile.skills.filter((s) => !profile.manual_skills.includes(s)), ...upd.skills])].sort(),
+            }
+          : {}),
         preferences: { ...profile.preferences, ...(upd.preferences ?? {}) },
         updated_at: iso(Date.now()),
       };
@@ -182,39 +233,21 @@ export async function mockRequest<T>(method: string, path: string, body?: unknow
     } else if (route === "GET /stats") result = stats(p);
     else if (route === "GET /sources") result = sources();
     else if (route === "POST /refresh") {
+      const running = [...runs.keys()].find((id) => runSnapshot(id).status === "running");
+      if (running) throw new MockError(409, "A refresh is already running", running);
       const now = Date.now();
       const run_id = `r_mock_${now}`;
-      const keys = ((body as { sources?: string[] } | undefined)?.sources ?? sources().items.map((s) => s.key));
-      runs.set(run_id, {
-        run_id,
-        status: "running",
-        started_at: iso(now),
-        finished_at: null,
-        per_source: Object.fromEntries(keys.map((k) => [k, { status: "running", count: 0, new: 0, error: null }])),
-        new_count: 0,
-      });
-      // finish after ~3s so the UI can show progress
-      setTimeout(() => {
-        const r = runs.get(run_id);
-        if (!r) return;
-        lastRefreshAt = iso(Date.now());
-        runs.set(run_id, {
-          ...r,
-          status: "done",
-          finished_at: lastRefreshAt,
-          per_source: Object.fromEntries(keys.map((k) => [k, { status: "ok", count: 0, new: 0, error: null }])),
-        });
-      }, 3000);
+      const keys = (body as { sources?: string[] } | undefined)?.sources ?? sources().items.map((s) => s.key);
+      runs.set(run_id, { startedAt: now, keys });
       result = { run_id };
     } else if (method === "GET" && seg[0] === "refresh" && seg.length === 2) {
-      const r = runs.get(seg[1] as string);
-      if (!r) throw new MockError(404, "Refresh run not found");
-      result = r;
+      if (!runs.has(seg[1] as string)) throw new MockError(404, "Refresh run not found");
+      result = runSnapshot(seg[1] as string);
     } else throw new MockError(404, `Mock route not found: ${route}`);
   } catch (e) {
     if (e instanceof MockError) {
       const { ApiError } = await import("./client");
-      throw new ApiError(e.status, e.detail);
+      throw new ApiError(e.status, e.detail, e.runId);
     }
     throw e;
   }

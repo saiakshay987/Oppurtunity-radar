@@ -141,6 +141,17 @@ class Preferences(_Base):
     keywords: list[str] = Field(default_factory=list)
     exclude_keywords: list[str] = Field(default_factory=list)
     graduation_year: int | None = None
+    min_stipend: str | None = None  # free text, e.g. "₹30,000/month"
+    hackathon_mode: Literal["online", "offline", "both"] = "both"
+
+
+class LanguageWeight(_Base):
+    name: str  # same slug as in `github_languages`
+    weight: float = Field(ge=0, le=1)  # share of the listed languages' code bytes; weights sum to ~1
+
+
+class GithubInfo(_Base):
+    languages: list[LanguageWeight] = Field(default_factory=list)  # ordered by weight, desc
 
 
 class Profile(_Base):
@@ -148,9 +159,11 @@ class Profile(_Base):
     resume_filename: str | None = None
     resume_uploaded_at: UTCDateTime | None = None
     resume_text_preview: str | None = None
-    skills: list[str] = Field(default_factory=list)
+    skills: list[str] = Field(default_factory=list)  # resume ∪ GitHub ∪ manual_skills
+    manual_skills: list[str] = Field(default_factory=list)  # the user-added subset (editable via PUT `skills`)
     github_languages: list[str] = Field(default_factory=list)
     github_topics: list[str] = Field(default_factory=list)
+    github: GithubInfo | None = None  # null until a GitHub profile has been fetched
     preferences: Preferences = Field(default_factory=Preferences)
     updated_at: UTCDateTime | None = None
 
@@ -158,6 +171,7 @@ class Profile(_Base):
 class ProfileUpdate(_Base):
     """PUT /profile body. Omitted keys unchanged; preferences merged key by key."""
     github_username: str | None = None
+    skills: list[str] | None = None  # replaces the manual skill list (resume/GitHub skills are unaffected)
     preferences: dict[str, Any] | None = None
 
 
@@ -178,6 +192,7 @@ class SourceStatusOut(_Base):
     last_run: UTCDateTime | None = None
     last_count: int = 0
     last_error: str | None = None
+    partial_errors: dict[str, str] = Field(default_factory=dict)  # sub-source (e.g. board token) -> error, run still ok
 
 
 class SourceList(_Base):
@@ -197,6 +212,7 @@ class SourceRunResult(_Base):
     count: int = 0
     new: int = 0
     error: str | None = None
+    partial_errors: dict[str, str] = Field(default_factory=dict)
 
 
 class RefreshRunOut(_Base):

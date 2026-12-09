@@ -1,7 +1,88 @@
-# Company job boards to poll (owner: Agent A).
-# greenhouse: board token from https://boards.greenhouse.io/<token>
-# lever:      company slug from https://jobs.lever.co/<slug>
-# ashby:      org slug from https://jobs.ashbyhq.com/<slug>
-greenhouse: []
-lever: []
-ashby: []
+# Company job boards polled by the greenhouse / lever / ashby collectors (owner: Agent A).
+# Format: {name, board: greenhouse|lever|ashby, token, logo?}. `jobs` = open postings when last verified (2026-12-09).
+# Mix: Indian startups / India-heavy teams + remote-friendly global startups (AI/ML-heavy). Every token returned HTTP 200
+# with >= 1 posting on its board; tokens that exist but belong to a different company were removed on purpose.
+# Re-verify:  python -m app.collectors.verify_companies --recheck      Extend: add candidates, run with --candidates.
+companies:
+  - {name: "1Password", board: ashby, token: 1password, jobs: 72}
+  - {name: "Airbyte", board: ashby, token: airbyte, jobs: 11}
+  - {name: "Anyscale", board: ashby, token: anyscale, jobs: 24}
+  - {name: "Astronomer", board: ashby, token: astronomer, jobs: 22}
+  - {name: "Atlan", board: ashby, token: atlan, jobs: 9}
+  - {name: "Baseten", board: ashby, token: baseten, jobs: 114}
+  - {name: "Cartesia", board: ashby, token: cartesia, jobs: 23}
+  - {name: "Cohere", board: ashby, token: cohere, jobs: 110}
+  - {name: "Cribl", board: ashby, token: cribl, jobs: 72}
+  - {name: "Decagon", board: ashby, token: decagon, jobs: 90}
+  - {name: "Deepgram", board: ashby, token: deepgram, jobs: 38}
+  - {name: "ElevenLabs", board: ashby, token: elevenlabs, jobs: 91}
+  - {name: "Encord", board: ashby, token: encord, jobs: 29}
+  - {name: "Harvey", board: ashby, token: harvey, jobs: 351}
+  - {name: "Hex", board: ashby, token: hex, jobs: 46}
+  - {name: "LangChain", board: ashby, token: langchain, jobs: 104}
+  - {name: "Linear", board: ashby, token: linear, jobs: 31}
+  - {name: "Modal", board: ashby, token: modal, jobs: 63}
+  - {name: "Notion", board: ashby, token: notion, jobs: 174}
+  - {name: "OpenAI", board: ashby, token: openai, jobs: 883}
+  - {name: "Perplexity", board: ashby, token: perplexity, jobs: 145}
+  - {name: "Pika", board: ashby, token: pika, jobs: 17}
+  - {name: "Pinecone", board: ashby, token: pinecone, jobs: 9}
+  - {name: "PostHog", board: ashby, token: posthog, jobs: 11}
+  - {name: "Ramp", board: ashby, token: ramp, jobs: 184}
+  - {name: "Render", board: ashby, token: render, jobs: 40}
+  - {name: "Replit", board: ashby, token: replit, jobs: 37}
+  - {name: "Resend", board: ashby, token: resend, jobs: 8}
+  - {name: "Roboflow", board: ashby, token: roboflow, jobs: 37}
+  - {name: "Sarvam AI", board: ashby, token: sarvam, jobs: 48}
+  - {name: "Sierra", board: ashby, token: sierra, jobs: 199}
+  - {name: "Suno", board: ashby, token: suno, jobs: 51}
+  - {name: "Supabase", board: ashby, token: supabase, jobs: 81}
+  - {name: "Synthesia", board: ashby, token: synthesia, jobs: 22}
+  - {name: "Temporal", board: ashby, token: temporal, jobs: 98}
+  - {name: "Writer", board: ashby, token: writer, jobs: 47}
+  - {name: "Zapier", board: ashby, token: zapier, jobs: 6}
+  - {name: "Anthropic", board: greenhouse, token: anthropic, jobs: 675}
+  - {name: "AssemblyAI", board: greenhouse, token: assemblyai, jobs: 17}
+  - {name: "Canonical", board: greenhouse, token: canonical, jobs: 319}
+  - {name: "Chainguard", board: greenhouse, token: chainguard, jobs: 101}
+  - {name: "ClearTax", board: greenhouse, token: clear, jobs: 59}
+  - {name: "Cloudflare", board: greenhouse, token: cloudflare, jobs: 541}
+  - {name: "Cockroach Labs", board: greenhouse, token: cockroachlabs, jobs: 7}
+  - {name: "Databricks", board: greenhouse, token: databricks, jobs: 822}
+  - {name: "Datadog", board: greenhouse, token: datadog, jobs: 395}
+  - {name: "Druva", board: greenhouse, token: druva, jobs: 15}
+  - {name: "Figma", board: greenhouse, token: figma, jobs: 139}
+  - {name: "GitLab", board: greenhouse, token: gitlab, jobs: 230}
+  - {name: "Glance", board: greenhouse, token: glance, jobs: 21}
+  - {name: "Grafana Labs", board: greenhouse, token: grafanalabs, jobs: 119}
+  - {name: "Groww", board: greenhouse, token: groww, jobs: 10}
+  - {name: "InMobi", board: greenhouse, token: inmobi, jobs: 65}
+  - {name: "Labelbox", board: greenhouse, token: labelbox, jobs: 14}
+  - {name: "LaunchDarkly", board: greenhouse, token: launchdarkly, jobs: 35}
+  - {name: "Lightning AI", board: greenhouse, token: lightningai, jobs: 51}
+  - {name: "MongoDB", board: greenhouse, token: mongodb, jobs: 434}
+  - {name: "Mozilla", board: greenhouse, token: mozilla, jobs: 175}
+  - {name: "Netradyne", board: greenhouse, token: netradyne, jobs: 34}
+  - {name: "Observe.AI", board: greenhouse, token: observeai, jobs: 10}
+  - {name: "Razorpay", board: greenhouse, token: razorpaysoftwareprivatelimited, jobs: 14}
+  - {name: "Scale AI", board: greenhouse, token: scaleai, jobs: 160}
+  - {name: "Sigmoid", board: greenhouse, token: sigmoid, jobs: 48}
+  - {name: "Snorkel AI", board: greenhouse, token: snorkelai, jobs: 39}
+  - {name: "Stripe", board: greenhouse, token: stripe, jobs: 737}
+  - {name: "Tailscale", board: greenhouse, token: tailscale, jobs: 89}
+  - {name: "Together AI", board: greenhouse, token: togetherai, jobs: 87}
+  - {name: "Truecaller", board: greenhouse, token: truecaller, jobs: 34}
+  - {name: "Turing", board: greenhouse, token: turing, jobs: 31}
+  - {name: "Vercel", board: greenhouse, token: vercel, jobs: 83}
+  - {name: "You.com", board: greenhouse, token: youcom, jobs: 8}
+  - {name: "Yugabyte", board: greenhouse, token: yugabyte, jobs: 19}
+  - {name: "Zenoti", board: greenhouse, token: zenoti, jobs: 50}
+  - {name: "CRED", board: lever, token: cred, jobs: 10}
+  - {name: "Dozee", board: lever, token: dozee, jobs: 35}
+  - {name: "Hevo Data", board: lever, token: hevodata, jobs: 41}
+  - {name: "Meesho", board: lever, token: meesho, jobs: 61}
+  - {name: "Mindtickle", board: lever, token: mindtickle, jobs: 16}
+  - {name: "Paytm", board: lever, token: paytm, jobs: 189}
+  - {name: "Pocket FM", board: lever, token: pocketfm, jobs: 14}
+  - {name: "Zeta", board: lever, token: zeta, jobs: 37}
+  - {name: "Zomato (Eternal)", board: lever, token: eternal, jobs: 4}

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -26,7 +27,8 @@ class Settings(BaseSettings):
     LLM_MODEL: str | None = None
 
     REFRESH_INTERVAL_HOURS: float = 6
-    ENABLE_SCHEDULER: bool = False
+    ENABLE_SCHEDULER: bool = True  # only ever started when USE_FIXTURES is false
+    EMBEDDING_BACKEND: Literal["auto", "tfidf"] = "auto"  # "tfidf" skips sentence-transformers entirely
     DATA_DIR: Path = Path("var")
     USE_FIXTURES: bool = True
 
@@ -42,7 +44,8 @@ class Settings(BaseSettings):
 
     @property
     def db_path(self) -> Path:
-        return self.data_dir / "oppradar.db"
+        """Fixture mode uses its own DB file so the seeded mock data never mixes with real data."""
+        return self.data_dir / ("oppradar_mock.db" if self.USE_FIXTURES else "oppradar.db")
 
     @property
     def cache_dir(self) -> Path:

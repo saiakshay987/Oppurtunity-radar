@@ -72,6 +72,33 @@
   body {
     @apply bg-bg text-fg font-sans antialiased;
     min-height: 100vh;
+    background-image:
+      radial-gradient(1100px 520px at 12% -8%, rgb(139 92 246 / 0.10), transparent 60%),
+      radial-gradient(900px 480px at 100% 0%, rgb(34 211 238 / 0.06), transparent 55%);
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(167 139 250 / 0.95);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button,
+  a,
+  select,
+  input,
+  textarea,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  select option {
+    background: #141722;
+    color: #e8eaf2;
   }
   ::selection {
     background: rgb(139 92 246 / 0.35);
@@ -87,4 +114,77 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---- Components & helpers --------------------------------------------------------------- */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.16) transparent;
+}
+
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(255 255 255 / 0.05);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.07), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* range input styled to the accent */
+input[type="range"].range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-accent-from), var(--color-accent-to));
+  background-size: var(--fill, 0%) 100%;
+  background-repeat: no-repeat;
+  background-color: rgb(255 255 255 / 0.12);
+}
+input[type="range"].range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-accent-from);
+  box-shadow: 0 0 12px rgb(139 92 246 / 0.6);
+}
+input[type="range"].range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-accent-from);
 }
